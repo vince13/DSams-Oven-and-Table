@@ -1,0 +1,58 @@
+{
+  "batch": "batch-18.json",
+  "status": "in_progress",
+  "inspection_method": "Native full-resolution contiguous JPEG tiles viewed using read_file, at most three images per group; no thumbnails or other images inspected.",
+  "coordinate_convention": "Source-image pixels; bounds are half-open [x0,y0,x1,y1]. Finding coordinates are approximate.",
+  "tiles_seen": 6,
+  "groups_completed": 2,
+  "tiles": [
+    {
+      "tile": "65-y12000.jpg", "number": 65,
+      "source": "pages-page-health-and-visual-evidence-products-mobile-375/products.png",
+      "source_dimensions": [375, 21821], "bounds": [0, 12000, 375, 13000],
+      "findings": ["Roasted Chicken Wings card tail, complete Avocado Toast & Fried Egg card, and French toast photograph render clearly. Text, prices and Add controls stay within the mobile card gutters; no visible layout defect."],
+      "tile_edge_cuts": ["Chicken card begins above the top boundary; French toast metadata continues below the bottom boundary. These are tile cuts, not page clipping."],
+      "defects": []
+    },
+    {
+      "tile": "65-y13000.jpg", "number": 65,
+      "source": "pages-page-health-and-visual-evidence-products-mobile-375/products.png",
+      "source_dimensions": [375, 21821], "bounds": [0, 13000, 375, 14000],
+      "findings": ["Golden French Toast details and complete Golden Potato Bites card have readable wrapping, aligned prices and unobstructed Add buttons. Orange juice photograph begins below; no visible layout defect."],
+      "tile_edge_cuts": ["French toast category row crosses the top boundary, continuing the preceding tile. Orange juice photograph crosses the bottom boundary."],
+      "defects": []
+    },
+    {
+      "tile": "65-y14000.jpg", "number": 65,
+      "source": "pages-page-health-and-visual-evidence-products-mobile-375/products.png",
+      "source_dimensions": [375, 21821], "bounds": [0, 14000, 375, 15000],
+      "findings": ["Fresh Orange Juice details and complete Berry Smoothie card render cleanly; labels, prices and buttons are contained. Coffee photograph starts at the bottom; no visible layout defect."],
+      "tile_edge_cuts": ["Orange juice photograph continues across the top boundary from the preceding tile. Coffee photograph continues below the bottom boundary."],
+      "defects": []
+    },
+    {
+      "tile": "65-y15000.jpg", "number": 65,
+      "source": "pages-page-health-and-visual-evidence-products-mobile-375/products.png",
+      "source_dimensions": [375, 21821], "bounds": [0, 15000, 375, 16000],
+      "findings": ["House Coffee details and complete Rustic Round Loaf card render cleanly. Sliced Seeded Loaf begins with a readable Limited badge. No visible layout defect."],
+      "tile_edge_cuts": ["Coffee photograph continues at the top; seeded loaf photograph continues below the bottom. Both are normal tile cuts."],
+      "defects": []
+    },
+    {
+      "tile": "65-y16000.jpg", "number": 65,
+      "source": "pages-page-health-and-visual-evidence-products-mobile-375/products.png",
+      "source_dimensions": [375, 21821], "bounds": [0, 16000, 375, 17000],
+      "findings": ["Sliced Seeded Loaf details are readable, but the following bread card is interrupted inside the tile by a demonstration banner, site header and introductory hero."],
+      "tile_edge_cuts": ["Seeded loaf photograph at the top and hero photograph beginning at the bottom are tile-boundary continuations."],
+      "defects": [{"id": "mobile-interior-content-discontinuity", "severity": "high", "approx_source_bounds": [0, 16384, 375, 16495], "observation": "A bread product photograph ends abruptly at approximately source y=16384, replaced by the demonstration banner and site header, followed by the From the oven. From the heart. hero. The product card has no visible details before this reset.", "interpretation": "Visible internal evidence discontinuity, not a tile-edge cut. A capture/compositing artifact is possible; these images alone cannot establish whether the live page duplicates or interrupts content."}]
+    },
+    {
+      "tile": "65-y17000.jpg", "number": 65,
+      "source": "pages-page-health-and-visual-evidence-products-mobile-375/products.png",
+      "source_dimensions": [375, 21821], "bounds": [0, 17000, 375, 18000],
+      "findings": ["Hero photograph and its overlay, feature list, search field, and filter section are visible after the preceding internal reset. Most filter labels are legible."],
+      "tile_edge_cuts": ["Hero photograph continues from the preceding tile. Bottom category chips continue below this tile; that cut is not a defect."],
+      "defects": [{"id": "mobile-blank-filter-labels", "severity": "medium", "approx_source_bounds": [16, 17577, 92, 17762], "observation": "The first meal-time pill (approximately y=17577-17622) and first category pill (approximately y=17718-17762) appear blank/white-on-white while neighboring Breakfast, Lunch and category labels are visible.", "interpretation": "Visible filter-label contrast or missing-label concern; selected state and exact hidden text cannot be verified from this image."}]
+    }
+  ]
+}

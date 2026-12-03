@@ -1,0 +1,29 @@
+{
+  "scope": "Prior screenshots 61–71 only; native JPEG tiles visually read with read_file. Tile boundaries are not page clipping. Static visual review, not interaction testing.",
+  "reviews": [
+    {
+      "number": 61,
+      "source": "pages-page-health-and-visual-evidence-enquiries-tablet-768/enquiries.png",
+      "source_dimensions": {"width": 768, "height": 4069},
+      "tiles_seen": ["61-y00000.jpg", "61-y01000.jpg", "61-y02000.jpg", "61-y03000.jpg", "61-y04000.jpg"],
+      "findings": ["No visible page-edge clipping or overlap; tablet chips, two-column form fields and footer columns align and text wraps within containers.", "Demo/fictitious-data/local-only notices are explicit in hero, form, consent and footer; no broken image visible."],
+      "completion": true
+    },
+    {
+      "number": 62,
+      "source": "pages-page-health-and-visual-evidence-order-confirmation-mobile-375/order-confirmation.png",
+      "source_dimensions": {"width": 375, "height": 2815},
+      "tiles_seen": ["62-y00000.jpg", "62-y01000.jpg", "62-y02000.jpg"],
+      "findings": ["No visible clipping or overlap; progress steps wrap onto two rows, actions stack and footer is single-column at 375px.", "Missing demo reference state is clearly explained, with cart/menu recovery actions and privacy deletion control. Local-only/no-payment/demo labels are prominent; icons render."],
+      "completion": true
+    },
+    {
+      "number": 63,
+      "source": "pages-page-health-and-visual-evidence-order-confirmation-tablet-768/order-confirmation.png",
+      "source_dimensions": {"width": 768, "height": 2177},
+      "tiles_seen": ["63-y00000.jpg", "63-y01000.jpg", "63-y02000.jpg"],
+      "findings": ["No visible clipping or overlap; progress row, paired recovery buttons, privacy card and three footer columns fit tablet width.", "Missing-reference state and local-only/no-real-order warnings are clear; icons render and text stays within cards."],
+      "completion": true
+    }
+  ]
+}

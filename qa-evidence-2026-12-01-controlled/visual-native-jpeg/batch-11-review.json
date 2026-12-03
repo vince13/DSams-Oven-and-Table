@@ -1,0 +1,180 @@
+{
+  "batch": "batch-11.json",
+  "status": "complete",
+  "inspection_method": "Visual inspection of listed native-resolution JPEGs using read_file; groups of three; no other images opened.",
+  "coordinate_system": "Approximate source-image pixel bounding boxes [x1,y1,x2,y2], origin top-left; tile bounds are half-open. Tile-edge cuts are not treated as page defects.",
+  "expected_tile_count": 12,
+  "seen_tile_count": 12,
+  "completed_groups": 4,
+  "tiles_seen": [
+    {
+      "tile": "45-y02000.jpg",
+      "number": 45,
+      "source": "pages-page-health-and-visual-evidence-bakery-tablet-768/bakery.png",
+      "source_dimensions": [768,7752],
+      "source_bounds": [0,2000,768,3000],
+      "actually_seen": true,
+      "findings": [
+        {"type":"observation","bounds":[24,2170,744,2667],"description":"Golden Croissants and Berry Cheesecake cards form an aligned two-column row; photographs, status badges, descriptions, naira prices and Choose/Add controls are visible without overlap."},
+        {"type":"observation","bounds":[24,2687,744,3000],"description":"Next bread-image row is aligned with consistent gutters; lower content continues beyond the tile boundary."}
+      ],
+      "visual_defects": []
+    },
+    {
+      "tile": "45-y03000.jpg",
+      "number": 45,
+      "source": "pages-page-health-and-visual-evidence-bakery-tablet-768/bakery.png",
+      "source_dimensions": [768,7752],
+      "source_bounds": [0,3000,768,4000],
+      "actually_seen": true,
+      "findings": [
+        {"type":"observation","bounds":[24,3090,744,3610],"description":"Weekend Bread Box and Sprinkle Celebration Cake cards render in balanced columns; two-line descriptions, price rows, badges and action buttons remain contained."},
+        {"type":"observation","bounds":[24,3630,744,4000],"description":"Chocolate Drip Cake and Wedding & Event Cake images and headings render clearly; descriptions continue below this tile."}
+      ],
+      "visual_defects": []
+    },
+    {
+      "tile": "45-y04000.jpg",
+      "number": 45,
+      "source": "pages-page-health-and-visual-evidence-bakery-tablet-768/bakery.png",
+      "source_dimensions": [768,7752],
+      "source_bounds": [0,4000,768,5000],
+      "actually_seen": true,
+      "findings": [
+        {"type":"observation","bounds":[24,4000,744,4184],"description":"Rustic Round Loaf and Sliced Seeded Loaf card bottoms show readable descriptions, prices and Add controls; headings touch the upper tile cut, not an established page clipping defect."},
+        {"type":"observation","bounds":[24,4204,744,4725],"description":"Baguettes & Rolls and Bakery Bread Selection cards have consistent image sizing, aligned action rows and adequate text containment."},
+        {"type":"observation","bounds":[24,4745,744,5000],"description":"Following cake photographs and Available/Limited badges render normally at the tile bottom."}
+      ],
+      "visual_defects": []
+    },
+    {
+      "tile": "45-y05000.jpg",
+      "number": 45,
+      "source": "pages-page-health-and-visual-evidence-bakery-tablet-768/bakery.png",
+      "source_dimensions": [768,7752],
+      "source_bounds": [0,5000,768,6000],
+      "actually_seen": true,
+      "findings": [
+        {"type":"observation","bounds":[24,5000,744,5240],"description":"Red Velvet and Berry Layer Cake card bottoms show contained descriptions, prices and Choose controls."},
+        {"type":"observation","bounds":[24,5261,744,5782],"description":"Cinnamon Rolls and Chocolate Doughnuts cards have loaded photographs, readable badges, aligned prices and Add controls; next cookie card starts below in the left column."}
+      ],
+      "visual_defects": []
+    },
+    {
+      "tile": "45-y06000.jpg",
+      "number": 45,
+      "source": "pages-page-health-and-visual-evidence-bakery-tablet-768/bakery.png",
+      "source_dimensions": [768,7752],
+      "source_bounds": [0,6000,768,7000],
+      "actually_seen": true,
+      "findings": [
+        {"type":"observation","bounds":[24,6000,374,6297],"description":"Final Bakery Cookies card occupies the left column; title, description, price and Choose control are contained, with an unused right grid cell."},
+        {"type":"observation","bounds":[24,6330,744,6860],"description":"Demo disclaimer, dark bakery-order callout and cart information panel are readable, padded and free of visible overlap."}
+      ],
+      "visual_defects": []
+    },
+    {
+      "tile": "45-y07000.jpg",
+      "number": 45,
+      "source": "pages-page-health-and-visual-evidence-bakery-tablet-768/bakery.png",
+      "source_dimensions": [768,7752],
+      "source_bounds": [0,7000,768,7752],
+      "actually_seen": true,
+      "findings": [
+        {"type":"observation","bounds":[24,7000,744,7712],"description":"Dark footer shows branding, wrapped headline, three link/contact columns, placeholder contact details and opening hours. Bottom copyright/demo notices fit on separate sides without overlap."}
+      ],
+      "visual_defects": []
+    },
+    {
+      "tile": "46-y00000.jpg",
+      "number": 46,
+      "source": "pages-page-health-and-visual-evidence-bread-desktop-1440/bread.png",
+      "source_dimensions": [1440,3135],
+      "source_bounds": [0,0,1440,1000],
+      "actually_seen": true,
+      "findings": [
+        {"type":"observation","bounds":[132,36,1308,769],"description":"Desktop navigation and split bread hero are contained and aligned; headline, description, both actions and photo overlay are readable."},
+        {"type":"observation","bounds":[132,830,1308,994],"description":"Catalog heading and search fit side by side; named category pills and counts are readable, but the first pill has no visible label."}
+      ],
+      "visual_defects": [
+        {"severity":"medium","bounds":[132,950,197,994],"description":"Leftmost category-filter pill is visibly blank while adjacent pills show labels/counts. Possible selected-state text contrast/visibility issue; screenshot alone does not establish the cause."}
+      ]
+    },
+    {
+      "tile": "46-y01000.jpg",
+      "number": 46,
+      "source": "pages-page-health-and-visual-evidence-bread-desktop-1440/bread.png",
+      "source_dimensions": [1440,3135],
+      "source_bounds": [0,1000,1440,2000],
+      "actually_seen": true,
+      "findings": [
+        {"type":"observation","bounds":[132,1039,1308,1574],"description":"7-of-7 count and sort control precede a balanced four-column product row. Loaded photos, badges, titles, descriptions, prices and actions remain contained."},
+        {"type":"observation","bounds":[132,1595,1009,2000],"description":"Second row has three consistently sized cards with an unused fourth cell; lower price/action portions continue across the tile boundary."}
+      ],
+      "visual_defects": []
+    },
+    {
+      "tile": "46-y02000.jpg",
+      "number": 46,
+      "source": "pages-page-health-and-visual-evidence-bread-desktop-1440/bread.png",
+      "source_dimensions": [1440,3135],
+      "source_bounds": [0,2000,1440,3000],
+      "actually_seen": true,
+      "findings": [
+        {"type":"observation","bounds":[132,2096,1308,2533],"description":"Demonstration disclaimer, bulk-bread callout/action and cart notice render with clear spacing and no visible collisions."},
+        {"type":"observation","bounds":[132,2677,1308,2990],"description":"Desktop footer branding and three link/contact columns remain separated. Hours wrap within the contact column without overlap; remaining footer continues beyond tile."}
+      ],
+      "visual_defects": []
+    },
+    {
+      "tile": "46-y03000.jpg",
+      "number": 46,
+      "source": "pages-page-health-and-visual-evidence-bread-desktop-1440/bread.png",
+      "source_dimensions": [1440,3135],
+      "source_bounds": [0,3000,1440,3135],
+      "actually_seen": true,
+      "findings": [
+        {"type":"observation","bounds":[132,3050,1308,3095],"description":"Footer divider and bottom copyright/demo notices are contained and horizontally separated; no visible clipping at page end."}
+      ],
+      "visual_defects": []
+    },
+    {
+      "tile": "47-y00000.jpg",
+      "number": 47,
+      "source": "pages-page-health-and-visual-evidence-bread-mobile-375/bread.png",
+      "source_dimensions": [375,7070],
+      "source_bounds": [0,0,375,1000],
+      "actually_seen": true,
+      "findings": [
+        {"type":"observation","bounds":[16,36,359,109],"description":"Mobile branding, cart and menu icons fit in the header with clear separation."},
+        {"type":"observation","bounds":[16,129,359,940],"description":"Bread hero stacks text, two actions and photograph cleanly; headline and paragraph wrap within the card. White image caption and Sample Imagery badge remain contained and do not overlap."},
+        {"type":"observation","bounds":[20,957,300,1000],"description":"Benefits stack below the hero; continuation at the tile boundary is not treated as clipping."}
+      ],
+      "visual_defects": []
+    },
+    {
+      "tile": "47-y01000.jpg",
+      "number": 47,
+      "source": "pages-page-health-and-visual-evidence-bread-mobile-375/bread.png",
+      "source_dimensions": [375,7070],
+      "source_bounds": [0,1000,375,2000],
+      "actually_seen": true,
+      "findings": [
+        {"type":"observation","bounds":[16,1100,359,1559],"description":"Catalog heading and search stack with consistent margins; category pills wrap across three rows, and count/sort controls fit on one row. First filter pill is blank."},
+        {"type":"observation","bounds":[16,1582,359,2000],"description":"Classic Sandwich Loaf card has a loaded photograph, readable badges, category, title and description. Price/action area continues below the tile cut."}
+      ],
+      "visual_defects": [
+        {"severity":"medium","bounds":[16,1321,81,1366],"description":"Leftmost category-filter pill has no visible label while other pills have readable names/counts, matching the desktop visibility issue. Cause not established from static evidence."}
+      ]
+    }
+  ],
+  "completion_summary": {
+    "resumed_from_seen_tile_count": 3,
+    "new_tiles_inspected_this_continuation": 9,
+    "repeated_images_opened": 0,
+    "tiles_with_visual_defects": 2,
+    "distinct_visual_issue_patterns": 1,
+    "summary": "All 12 manifest tiles are recorded as seen, including the three preserved prior reviews. Newly inspected tiles show a blank first bread-category filter pill at desktop and mobile widths; no other obvious visual defects observed in these nine tiles. Static-image inspection only; no interaction or implementation checks performed."
+  }
+}
+}

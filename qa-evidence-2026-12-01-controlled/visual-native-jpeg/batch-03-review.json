@@ -1,0 +1,185 @@
+{
+  "batch": "batch-03.json",
+  "status": "complete",
+  "expected_tiles": 12,
+  "seen_tiles": 12,
+  "groups_recorded": 4,
+  "summary": {
+    "all_manifest_tiles_seen": true,
+    "image_reads": 12,
+    "other_images_opened": 0,
+    "clear_layout_defects": 0,
+    "low_severity_copy_findings": 1,
+    "limitations": "Visual inspection only, restricted to the 12 listed tiles. No browser, build, tests or app/test edits. Static images do not verify interaction behavior, measured contrast or unlisted source regions."
+  },
+  "method": "Direct visual inspection of native-resolution JPEGs using read_file; at most three images per group. Only manifest-listed images opened.",
+  "coordinates": "Approximate source-image pixel bounds [x1,y1,x2,y2], origin top-left; x2/y2 exclusive. Tile y offset is added to local y. Tile-edge cuts are not treated as page defects.",
+  "tiles": [
+    {
+      "number": 23,
+      "source": "ordering-real-cross-catego-f68c3-ion-confirmation-and-reload-mobile-375/collection-confirmation.png",
+      "tile": "23-y03000.jpg",
+      "actually_seen": true,
+      "group": 1,
+      "source_bounds": [0,3000,375,4000],
+      "findings": [
+        {"type":"observation","bounds":[16,3000,359,3304],"detail":"Privacy notice and Delete saved demo orders button are readable and contained within the mobile card."},
+        {"type":"observation","bounds":[0,3331,375,4000],"detail":"Dark footer begins cleanly; logo, Good food. Warm moments. heading, description and stacked navigation fit the width without visible overlap."}
+      ],
+      "visible_defects": []
+    },
+    {
+      "number": 23,
+      "source": "ordering-real-cross-catego-f68c3-ion-confirmation-and-reload-mobile-375/collection-confirmation.png",
+      "tile": "23-y04000.jpg",
+      "actually_seen": true,
+      "group": 1,
+      "source_bounds": [0,4000,375,4499],
+      "findings": [
+        {"type":"observation","bounds":[16,4092,359,4310],"detail":"Visit & enquire footer has aligned icons, explicit unconfirmed contact placeholders and readable wrapped opening hours."},
+        {"type":"observation","bounds":[16,4366,359,4457],"detail":"Divider, copyright and preview disclaimer stay inside the viewport; final disclaimer wraps without visible clipping."}
+      ],
+      "visible_defects": []
+    },
+    {
+      "number": 24,
+      "source": "ordering-real-cross-catego-f68c3-ion-confirmation-and-reload-mobile-375/collection-review.png",
+      "tile": "24-y00000.jpg",
+      "actually_seen": true,
+      "group": 1,
+      "source_bounds": [0,0,375,1000],
+      "findings": [
+        {"type":"observation","bounds":[0,0,375,109],"detail":"Demo strip, logo, cart badge showing 3 and hamburger are visibly rendered without collision."},
+        {"type":"observation","bounds":[16,209,328,278],"detail":"Checkout stepper wraps the third step onto its own line; labels remain readable and separated."},
+        {"type":"observation","bounds":[16,306,359,756],"detail":"Review heading, supporting copy and not-a-real-order warning are legible with consistent mobile margins."},
+        {"type":"observation","bounds":[16,787,359,1000],"detail":"Review card heading and Edit details control fit; card continues below the tile boundary."}
+      ],
+      "visible_defects": []
+    },
+    {
+      "number": 24,
+      "source": "ordering-real-cross-catego-f68c3-ion-confirmation-and-reload-mobile-375/collection-review.png",
+      "tile": "24-y01000.jpg",
+      "actually_seen": true,
+      "group": 2,
+      "source_bounds": [0,1000,375,2000],
+      "findings": [
+        {"type":"observation","bounds":[37,1000,338,1466],"detail":"Fictitious guest details, collection information, preferred timing and two-line order note are legible and contained."},
+        {"type":"observation","bounds":[37,1495,338,1721],"detail":"Two item rows show thumbnails, names, variants, quantities and right-aligned prices without visible collisions: rice 2 × N10,000 totals N20,000; bread box N11,000."},
+        {"type":"observation","bounds":[16,1781,359,2000],"detail":"Local-storage privacy card has clear icon, heading and body text; body continues across tile boundary."}
+      ],
+      "visible_defects": []
+    },
+    {
+      "number": 24,
+      "source": "ordering-real-cross-catego-f68c3-ion-confirmation-and-reload-mobile-375/collection-review.png",
+      "tile": "24-y02000.jpg",
+      "actually_seen": true,
+      "group": 2,
+      "source_bounds": [0,2000,375,3000],
+      "findings": [
+        {"type":"observation","bounds":[37,2077,338,2282],"detail":"Fictitious-details acknowledgement is unchecked; Create local demo order button has a strong filled appearance. Static image cannot establish whether unchecked submission is prevented."},
+        {"type":"observation","bounds":[16,2332,359,2942],"detail":"Order summary repeats both item rows, shows N31,000 subtotal, free collection and N31,000 demo total; amounts are visually consistent with listed items."},
+        {"type":"observation","bounds":[37,2817,338,2910],"detail":"Illustrative-pricing disclaimer and Edit items in cart link are readable with space beneath the total."}
+      ],
+      "visible_defects": []
+    },
+    {
+      "number": 24,
+      "source": "ordering-real-cross-catego-f68c3-ion-confirmation-and-reload-mobile-375/collection-review.png",
+      "tile": "24-y03000.jpg",
+      "actually_seen": true,
+      "group": 2,
+      "source_bounds": [0,3000,375,4000],
+      "findings": [
+        {"type":"observation","bounds":[16,3038,359,3266],"detail":"Footer logo, two-line heading and description fit mobile margins with no visible clipping."},
+        {"type":"observation","bounds":[16,3325,359,3947],"detail":"Shop, D Sams and Visit & enquire groups are separated vertically; navigation, contact placeholders and wrapped opening hours remain readable."}
+      ],
+      "visible_defects": []
+    },
+    {
+      "number": 24,
+      "source": "ordering-real-cross-catego-f68c3-ion-confirmation-and-reload-mobile-375/collection-review.png",
+      "tile": "24-y04000.jpg",
+      "actually_seen": true,
+      "group": 3,
+      "source_bounds": [0,4000,375,4137],
+      "findings": [
+        {"type":"observation","bounds":[16,4004,359,4094],"detail":"Short final tile shows footer divider, copyright and two-line preview disclaimer, all inside mobile margins with bottom padding."}
+      ],
+      "visible_defects": []
+    },
+    {
+      "number": 31,
+      "source": "pages-every-catalogue-prod-c805a--and-correct-purchase-state-mobile-375/wedding-and-event-cake.png",
+      "tile": "31-y00000.jpg",
+      "actually_seen": true,
+      "group": 3,
+      "source_bounds": [0,0,375,1000],
+      "findings": [
+        {"type":"observation","bounds":[0,0,375,155],"detail":"Demo strip, mobile header controls and full breadcrumb are readable without visible collisions."},
+        {"type":"observation","bounds":[16,182,359,667],"detail":"Large wedding-cake image loads; demonstration-photography overlay, two navigation controls, three thumbnails, selected-thumbnail border and image caption are visible and contained."},
+        {"type":"observation","bounds":[16,684,359,813],"detail":"Gallery disclaimer clearly says the photographs are different sample cakes rather than alternate views or a business portfolio."},
+        {"type":"observation","bounds":[16,846,359,955],"detail":"Category eyebrow and two-line Wedding & Event Cake title fit the viewport; descriptive copy starts at the bottom tile boundary."}
+      ],
+      "visible_defects": []
+    },
+    {
+      "number": 31,
+      "source": "pages-every-catalogue-prod-c805a--and-correct-purchase-state-mobile-375/wedding-and-event-cake.png",
+      "tile": "31-y01000.jpg",
+      "actually_seen": true,
+      "group": 3,
+      "source_bounds": [0,1000,375,2000],
+      "findings": [
+        {"type":"observation","bounds":[16,1000,359,1146],"detail":"Product description continues naturally across the tile boundary; By enquiry and Consultation required labels sit on one line without collision."},
+        {"type":"observation","bounds":[16,1169,359,1478],"detail":"Price on enquiry card explicitly says the product cannot be added to the cart and presents Enquire about this cake as the purchase-path CTA; text and button fit."},
+        {"type":"observation","bounds":[16,1518,359,1702],"detail":"Generic demo notice beneath the enquiry-only card discusses adding to the cart. This is potentially confusing copy for this product, not a visible layout failure."},
+        {"type":"observation","bounds":[16,1760,359,2000],"detail":"Related-products heading, Explore cakes & pastries link and top of first recommendation card render with clear spacing."}
+      ],
+      "visible_defects": [
+        {"severity":"low","category":"copy_consistency","bounds":[31,1541,341,1677],"detail":"Generic notice says Adding to the cart does not place an order or reserve an item directly beneath an enquiry-only product whose card says it cannot be added to the cart. Consider enquiry-specific demo wording."}
+      ]
+    },
+    {
+      "number": 31,
+      "source": "pages-every-catalogue-prod-c805a--and-correct-purchase-state-mobile-375/wedding-and-event-cake.png",
+      "tile": "31-y02000.jpg",
+      "actually_seen": true,
+      "group": 4,
+      "source_bounds": [0,2000,375,3000],
+      "findings": [
+        {"type":"observation","bounds":[16,2000,359,2418],"detail":"Sprinkle Celebration Cake recommendation continues from prior tile; name, description, N45,000 starting price and Choose button fit the card."},
+        {"type":"observation","bounds":[16,2437,359,2946],"detail":"Chocolate Drip Cake card has loaded photography, Available badge, readable description, N55,000 starting price and separated Choose control; no visible overlap."},
+        {"type":"observation","bounds":[16,2966,359,3000],"detail":"Top of next recommendation and its Available badge are visible at the tile boundary; boundary cut is not a page defect."}
+      ],
+      "visible_defects": []
+    },
+    {
+      "number": 31,
+      "source": "pages-every-catalogue-prod-c805a--and-correct-purchase-state-mobile-375/wedding-and-event-cake.png",
+      "tile": "31-y03000.jpg",
+      "actually_seen": true,
+      "group": 4,
+      "source_bounds": [0,3000,375,4000],
+      "findings": [
+        {"type":"observation","bounds":[16,3000,359,3448],"detail":"Red Velvet Layer Cake card continues from prior tile with loaded image, readable title/description, N50,000 starting price and Choose button."},
+        {"type":"observation","bounds":[16,3469,359,3952],"detail":"Berry Layer Cake card shows loaded berry-cake image, Limited badge, N48,000 starting price, seasonal-fruit qualifier and Choose button; all content stays within rounded card."}
+      ],
+      "visible_defects": []
+    },
+    {
+      "number": 31,
+      "source": "pages-every-catalogue-prod-c805a--and-correct-purchase-state-mobile-375/wedding-and-event-cake.png",
+      "tile": "31-y04000.jpg",
+      "actually_seen": true,
+      "group": 4,
+      "source_bounds": [0,4000,375,5000],
+      "findings": [
+        {"type":"observation","bounds":[16,4000,240,4021],"detail":"Back to cakes & pastries link appears above the footer without visible obstruction."},
+        {"type":"observation","bounds":[0,4079,375,5000],"detail":"Footer logo, heading, description, stacked shop/business links and contact placeholders render with consistent margins. Opening hours begin near the bottom and continue beyond the reviewed tile; unseen continuation is not assessed."}
+      ],
+      "visible_defects": []
+    }
+  ]
+}

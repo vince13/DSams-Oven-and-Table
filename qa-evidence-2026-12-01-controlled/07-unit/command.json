@@ -1,0 +1,10 @@
+{
+  "command": [
+    "npm",
+    "test"
+  ],
+  "started_utc": "2026-12-01T21:28:31.541808+00:00",
+  "finished_utc": "2026-12-01T21:28:36.141971+00:00",
+  "duration_seconds": 4.591,
+  "exit_code": 0
+}

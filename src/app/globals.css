@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #fbf7ef;
+  --color-paper: #fffdf9;
+  --color-shell: #f4ecdf;
+  --color-cocoa: #28231e;
+  --color-ink: #1f1b17;
+  --color-muted: #6f655b;
+  --color-line: #e6ddcf;
+  --color-ember: #963c24;
+  --color-ember-dark: #742b18;
+  --color-sage: #64705a;
+  --color-honey: #d4a34c;
+  --color-honey-light: #f0d6a1;
+  --color-success: #3e6b45;
+  --color-error: #a52c2c;
+
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-body: var(--font-manrope), Arial, sans-serif;
+
+  --shadow-soft: 0 18px 55px rgba(67, 46, 27, 0.09);
+  --shadow-card: 0 10px 34px rgba(67, 46, 27, 0.07);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ember);
+  outline-offset: 4px;
+}
+
+[id] {
+  scroll-margin-top: 9rem;
+}
+
+::selection {
+  background: var(--color-honey-light);
+  color: var(--color-ink);
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[1240px] px-4 sm:px-6 lg:px-8;
+  }
+
+  .display-title {
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    line-height: 1.04;
+  }
+
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.18em];
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .line-clamp-2-safe {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+  }
+}
+
+@keyframes gentle-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-gentle-rise {
+  animation: gentle-rise 0.55s ease-out both;
+}
+
+.animate-toast-in {
+  animation: toast-in 0.28s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

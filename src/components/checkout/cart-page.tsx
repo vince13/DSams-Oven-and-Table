@@ -1,0 +1,48 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight, ShoppingBag, Trash2 } from "lucide-react";
+import { useRef, useState } from "react";
+import { useCart } from "@/components/cart/cart-provider";
+import { ButtonLink } from "@/components/ui/button";
+import { QuantitySelector } from "@/components/ui/quantity-selector";
+import { formatPrice } from "@/lib/format";
+import { DemoWarning, EmptyCart, OrderingHeader, OrderingLoading, Totals } from "./ordering-ui";
+
+export function CartPage() {
+  const { cart, hydrated, itemCount, subtotal, updateQuantity, removeItem } = useCart();
+  const [announcement, setAnnouncement] = useState("");
+    const removeButtons = useRef(new Map<string, HTMLButtonElement>());
+
+    function removeLine(lineId: string, name: string) {
+      const index = cart.items.findIndex((item) => item.lineId === lineId);
+      const nextItem = cart.items[index + 1] ?? cart.items[index - 1];
+      removeItem(lineId);
+      setAnnouncement(`${name} removed from your cart.`);
+      requestAnimationFrame(() => {
+        const target = nextItem ? removeButtons.current.get(nextItem.lineId) : document.getElementById("empty-cart-heading");
+        target?.focus();
+      });
+    }
+
+  return <div className="container-page py-7 sm:py-10 lg:py-12">
+    <OrderingHeader step={1} title="Your good-food line-up." description="A fresh loaf, a favourite meal, a little something sweet. All together in one basket." />
+    <DemoWarning />
+    <p className="sr-only" role="status">{announcement}</p>
+    <div className="mt-8">{!hydrated ? <OrderingLoading /> : cart.items.length === 0 ? <EmptyCart /> : <div className="grid items-start gap-7 lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-10">
+      <section aria-labelledby="cart-items-heading" className="min-w-0">
+        <div className="mb-5 flex items-center justify-between gap-3"><h2 id="cart-items-heading" className="font-display text-2xl">On the table</h2><span className="rounded-full bg-shell px-3 py-1.5 text-xs font-semibold">{itemCount} {itemCount === 1 ? "item" : "items"}</span></div>
+        <ul className="divide-y divide-line rounded-3xl border border-line bg-paper px-4 sm:px-6">{cart.items.map((item) => <li key={item.lineId} className="py-6"><article aria-label={item.name} className="flex gap-4 sm:gap-5">
+          <Link href={`/products/${item.slug}`} aria-label={`View ${item.name}`} className="relative h-24 w-20 shrink-0 overflow-hidden rounded-2xl bg-shell focus-visible:outline-2 focus-visible:outline-ember sm:h-32 sm:w-28"><Image src={item.image.src} alt={item.image.alt} fill sizes="(min-width: 640px) 112px, 80px" className="object-cover" /></Link>
+          <div className="min-w-0 flex-1"><div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1"><h3 className="font-display text-xl sm:text-2xl"><Link className="hover:text-ember focus-visible:outline-2 focus-visible:outline-ember" href={`/products/${item.slug}`}>{item.name}</Link></h3><p className="font-semibold tabular-nums">{formatPrice(item.unitPrice * item.quantity)}</p></div>
+          {item.selectedVariations.length > 0 && <p className="mt-2 text-xs leading-6 text-muted">{item.selectedVariations.map((v) => `${v.variationName}: ${v.optionName}`).join(" · ")}</p>}
+          <p className="mt-1 text-xs leading-6 text-muted">{formatPrice(item.unitPrice)} each</p>
+          <div className="mt-3 flex flex-wrap items-end justify-between gap-3"><QuantitySelector label={`Quantity for ${item.name}`} value={item.quantity} onChange={(quantity) => { updateQuantity(item.lineId, quantity); setAnnouncement(`${item.name}: quantity ${quantity}.`); }} /><button type="button" ref={(button) => { if (button) removeButtons.current.set(item.lineId, button); else removeButtons.current.delete(item.lineId); }} aria-label={`Remove ${item.name}`} onClick={() => removeLine(item.lineId, item.name)} className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-xs font-semibold text-muted hover:bg-shell hover:text-error focus-visible:outline-2 focus-visible:outline-ember"><Trash2 aria-hidden="true" className="h-4 w-4" />Remove</button></div></div>
+        </article></li>)}</ul>
+        <Link href="/bakery" className="mt-5 inline-flex min-h-12 items-center gap-2 text-sm font-semibold text-ember hover:underline"><ShoppingBag aria-hidden="true" className="h-4 w-4" />Add a little more</Link>
+      </section>
+      <aside aria-labelledby="cart-summary-heading" className="rounded-3xl border border-line bg-paper p-6 shadow-card sm:p-7 lg:sticky lg:top-28"><p className="eyebrow text-ember">Made for your moment</p><h2 id="cart-summary-heading" className="mb-6 mt-3 font-display text-3xl">Your order summary</h2><Totals subtotal={subtotal} /><p className="mt-4 text-xs leading-6 text-muted">Illustrative prices. Select collection or delivery at checkout to see any configured demo charge.</p><ButtonLink href="/checkout" className="mt-6 w-full">Continue to guest checkout<ArrowRight aria-hidden="true" className="h-4 w-4" /></ButtonLink><p className="mt-4 text-center text-xs leading-5 text-muted">No account. No payment. A local demonstration only.</p></aside>
+    </div>}</div>
+  </div>;
+}

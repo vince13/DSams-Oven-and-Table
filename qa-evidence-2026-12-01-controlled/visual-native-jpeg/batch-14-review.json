@@ -1,0 +1,168 @@
+{
+  "batch": "batch-14.json",
+  "status": "complete",
+  "review_method": "Visual inspection of only manifest-listed native-resolution JPEGs using read_file, three images per group; saved after each group.",
+  "coordinate_system": "Approximate source-image pixels, origin top-left; bounds are [x1,y1,x2,y2], with exclusive maximum edges. Tile y offsets come from filenames. Tile boundaries are not page clipping defects.",
+  "expected_tiles": 12,
+  "seen_tiles": 12,
+  "groups_saved": 4,
+  "summary": "All 12 manifest-listed tiles visually inspected exactly once. No obvious visual layout defects observed in these tiles. Contact and hours placeholders are explicitly labeled as demonstration content. Subdued footer text and narrow-column hours wrapping noted, without measured contrast or functional assessment. No other images opened; no app/test edits, browser or build used.",
+  "tiles": [
+    {
+      "number": 54,
+      "source": "pages-page-health-and-visual-evidence-checkout-mobile-375/checkout.png",
+      "tile": "54-y02000.jpg",
+      "actually_seen": true,
+      "source_bounds": [0,2000,375,2505],
+      "findings": [
+        {"type":"observation","bounds":[16,2098,355,2315],"description":"Footer contact placeholders and sample opening hours wrap within the mobile width, with icons aligned beside their text."},
+        {"type":"observation","bounds":[16,2371,359,2464],"description":"Footer divider, copyright and preview disclaimer are visible without overlap or horizontal clipping; secondary copy is visually subdued on the dark background (contrast not measured)."}
+      ],
+      "visual_defects": []
+    },
+    {
+      "number": 55,
+      "source": "pages-page-health-and-visual-evidence-checkout-tablet-768/checkout.png",
+      "tile": "55-y00000.jpg",
+      "actually_seen": true,
+      "source_bounds": [0,0,768,1000],
+      "findings": [
+        {"type":"observation","bounds":[0,0,768,119],"description":"Demo strip and tablet header show intact logo, cart and hamburger controls, with no visible collision."},
+        {"type":"observation","bounds":[24,230,744,669],"description":"Checkout step indicator, two-line headline, introduction and demo-warning panel are legible and contained within margins."},
+        {"type":"observation","bounds":[24,701,744,1000],"description":"Empty-cart illustration and message are centered in a rounded panel; lower copy continues at the tile boundary, not evidence of page clipping."}
+      ],
+      "visual_defects": []
+    },
+    {
+      "number": 55,
+      "source": "pages-page-health-and-visual-evidence-checkout-tablet-768/checkout.png",
+      "tile": "55-y01000.jpg",
+      "actually_seen": true,
+      "source_bounds": [0,1000,768,2000],
+      "findings": [
+        {"type":"observation","bounds":[220,1022,548,1071],"description":"Explore the menu and Visit the bakery buttons sit side by side with intact labels and spacing."},
+        {"type":"observation","bounds":[24,1277,744,1875],"description":"Tablet footer has a readable brand introduction and three separated link/contact columns. Contact details and hours wrap inside their column without colliding with neighbors."},
+        {"type":"observation","bounds":[24,1934,744,1979],"description":"Copyright and preview disclaimer fit on the bottom footer row; secondary text is subdued, with no visible overlap."}
+      ],
+      "visual_defects": []
+    },
+    {
+      "number": 55,
+      "source": "pages-page-health-and-visual-evidence-checkout-tablet-768/checkout.png",
+      "tile": "55-y02000.jpg",
+      "actually_seen": true,
+      "source_bounds": [0,2000,768,2019],
+      "findings": [
+        {"type":"observation","bounds":[0,2000,768,2019],"description":"Final 19-pixel strip is a uniform dark footer background with no text or controls; consistent with bottom padding, not missing content."}
+      ],
+      "visual_defects": []
+    },
+    {
+      "number": 56,
+      "source": "pages-page-health-and-visual-evidence-contact-desktop-1440/contact.png",
+      "tile": "56-y00000.jpg",
+      "actually_seen": true,
+      "source_bounds": [0,0,1440,1000],
+      "findings": [
+        {"type":"observation","bounds":[132,36,1308,119],"description":"Desktop logo, navigation, active Contact underline, custom-order button and cart are aligned without collision."},
+        {"type":"observation","bounds":[132,200,1308,380],"description":"Large two-line contact headline and adjacent introduction/demo notice are separated cleanly in the hero."},
+        {"type":"observation","bounds":[132,525,1308,730],"description":"Phone, Email and Find us cards have consistent heights, padding and placeholder notices."},
+        {"type":"observation","bounds":[132,754,1308,1000],"description":"Map placeholder and opening-hours panels align below the cards. Their content continues beyond this tile boundary."}
+      ],
+      "visual_defects": []
+    },
+    {
+      "number": 56,
+      "source": "pages-page-health-and-visual-evidence-contact-desktop-1440/contact.png",
+      "tile": "56-y01000.jpg",
+      "actually_seen": true,
+      "source_bounds": [0,1000,1440,2000],
+      "findings": [
+        {"type":"observation","bounds":[132,1000,1308,1175],"description":"Map-placeholder warning and remaining opening-hours content fit their panels; top-edge partial lines are tile-boundary continuations."},
+        {"type":"observation","bounds":[132,1304,495,1783],"description":"Enquiry introduction and dark rehearsal-information card remain in a distinct left column with readable wrapping."},
+        {"type":"observation","bounds":[551,1304,1308,1947],"description":"Right-hand form panel has an intact heading, fictitious-information warning, enquiry selector and paired optional product/preference fields. No visible overlap or horizontal clipping."}
+      ],
+      "visual_defects": []
+    },
+    {
+      "number": 56,
+      "source": "pages-page-health-and-visual-evidence-contact-desktop-1440/contact.png",
+      "tile": "56-y02000.jpg",
+      "actually_seen": true,
+      "source_bounds": [0,2000,1440,3000],
+      "findings": [
+        {"type":"observation","bounds":[592,2034,1267,2215],"description":"Customer name and paired phone/email fields have aligned labels, consistent control heights and readable fictional-data placeholders."},
+        {"type":"observation","bounds":[592,2277,1267,2568],"description":"Plan section lays out date, guests, occasion and budget fields in two columns; calendar icon and budget helper text remain inside the form."},
+        {"type":"observation","bounds":[592,2608,1267,2922],"description":"Message textarea, character guidance and required fictitious-information checkbox are separated and legible. The message placeholder ends with an ellipsis rather than overflowing."},
+        {"type":"observation","bounds":[551,2000,1308,3000],"description":"Form continues in the right column beside a large blank left area after the shorter sidebar; no overlap is visible. Submit button crosses the lower tile boundary."}
+      ],
+      "visual_defects": []
+    },
+    {
+      "number": 56,
+      "source": "pages-page-health-and-visual-evidence-contact-desktop-1440/contact.png",
+      "tile": "56-y03000.jpg",
+      "actually_seen": true,
+      "source_bounds": [0,3000,1440,3703],
+      "findings": [
+        {"type":"observation","bounds":[592,3000,1267,3057],"description":"Submit button continues from the preceding tile; the no-transmission/no-payment/no-reservation note is visible below it."},
+        {"type":"observation","bounds":[132,3247,1308,3560],"description":"Desktop footer separates the brand introduction and three link/contact columns. Contact placeholders and sample hours wrap within the narrow right column without collision; Saturday PM wraps onto its own line."},
+        {"type":"observation","bounds":[132,3618,1308,3661],"description":"Bottom divider and separated copyright/disclaimer text fit within page margins. Secondary footer copy is subdued; contrast was not measured."}
+      ],
+      "visual_defects": []
+    },
+    {
+      "number": 57,
+      "source": "pages-page-health-and-visual-evidence-contact-mobile-375/contact.png",
+      "tile": "57-y00000.jpg",
+      "actually_seen": true,
+      "source_bounds": [0,0,375,1000],
+      "findings": [
+        {"type":"observation","bounds":[0,0,375,109],"description":"Mobile demo strip, logo, cart and menu fit the viewport without visible collision."},
+        {"type":"observation","bounds":[16,159,359,507],"description":"Contact headline wraps to three lines, followed by introduction and demo notice; all fit the mobile margins."},
+        {"type":"observation","bounds":[16,610,359,1000],"description":"Phone and Email cards stack with consistent margins and readable placeholders. Email card continues at the tile boundary."}
+      ],
+      "visual_defects": []
+    },
+    {
+      "number": 57,
+      "source": "pages-page-health-and-visual-evidence-contact-mobile-375/contact.png",
+      "tile": "57-y01000.jpg",
+      "actually_seen": true,
+      "source_bounds": [0,1000,375,2000],
+      "findings": [
+        {"type":"observation","bounds":[16,1038,359,1236],"description":"Find us card matches the preceding contact-card styling, with contained location placeholder and confirmation notice."},
+        {"type":"observation","bounds":[16,1260,359,1665],"description":"Map placeholder is intentionally illustrated rather than a live map. Its inset card, two-line title, explanation and no-live-directions warning fit without overflow."},
+        {"type":"observation","bounds":[16,1689,359,2000],"description":"Opening-hours card has a readable heading, demonstration notice and separated day/time rows. Sunday continues across the tile boundary."}
+      ],
+      "visual_defects": []
+    },
+    {
+      "number": 57,
+      "source": "pages-page-health-and-visual-evidence-contact-mobile-375/contact.png",
+      "tile": "57-y02000.jpg",
+      "actually_seen": true,
+      "source_bounds": [0,2000,375,3000],
+      "findings": [
+        {"type":"observation","bounds":[16,2000,359,2140],"description":"Sunday row and illustrative-hours/social-links disclaimer finish the hours card; partial Sunday text at the top is a tile-boundary continuation."},
+        {"type":"observation","bounds":[16,2240,359,2456],"description":"Enquiry introduction uses a two-line heading and clean paragraph wrapping within mobile margins."},
+        {"type":"observation","bounds":[16,2491,359,2744],"description":"Dark rehearsal notice stacks above the form, with icon, heading and explanation clearly separated."},
+        {"type":"observation","bounds":[16,2780,359,3000],"description":"Form card begins with a contained two-line heading and fictional-contact instructions; content continues into the next tile."}
+      ],
+      "visual_defects": []
+    },
+    {
+      "number": 57,
+      "source": "pages-page-health-and-visual-evidence-contact-mobile-375/contact.png",
+      "tile": "57-y03000.jpg",
+      "actually_seen": true,
+      "source_bounds": [0,3000,375,4000],
+      "findings": [
+        {"type":"observation","bounds":[37,3024,338,3275],"description":"Fictitious-information warning wraps into a tall but contained panel; shield icon and text do not overlap."},
+        {"type":"observation","bounds":[37,3313,338,3677],"description":"Enquiry type, product and preferred-options controls stack with readable labels and helper text. The long product selection remains inside its control beside the dropdown arrow."},
+        {"type":"observation","bounds":[37,3708,338,3978],"description":"Divider, demo-contact section heading, customer name and phone fields are aligned within the form padding, without visible clipping or collision."}
+      ],
+      "visual_defects": []
+    }
+  ]
+}

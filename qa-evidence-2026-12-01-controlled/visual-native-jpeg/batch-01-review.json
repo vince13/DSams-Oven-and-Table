@@ -1,0 +1,426 @@
+{
+  "manifest": "batch-01.json",
+  "status": "complete_with_attribution_limitation",
+  "review_method": "Direct read_file visual inspection of manifest-listed native JPEGs only, groups of at most three. No contact sheets, resizing, browser, build, tests or app changes.",
+  "coordinate_system": "Approximate [x1,y1,x2,y2] pixel boxes; source coordinates add filename y offset. Bounds are half-open.",
+  "tiles_seen_count": 12,
+  "groups_saved": 4,
+  "attribution_note": "Parallel read_file image results are presented without filenames and can arrive in completion order. The first checkpoint incorrectly treated display order as request order. That apparent cart/checkout mismatch is withdrawn, not an app finding. Groups 1 and 2 are associated below by visible page content, continuation and native tile height; this association is inferred rather than independently verified. Subsequent reads will be sequential. All six requested images were actually displayed once; none was reread.",
+  "tiles_seen": [
+    {
+      "group": 1,
+      "number": 9,
+      "source": "ordering-real-cross-catego-e2900-ery-confirmation-and-reload-desktop-1440/delivery-cart.png",
+      "tile": "09-y00000.jpg",
+      "source_bounds": [
+        0,
+        0,
+        1440,
+        1000
+      ],
+      "attribution": "inferred_from_unlabelled_parallel_results",
+      "observations": [
+        {
+          "source_bbox": [
+            132,
+            180,
+            1308,
+            1000
+          ],
+          "text": "Cart heading, step 01, rice quantity 2 at N10,000 each and bread N11,000. N31,000 summary is consistent. Navigation, warning, cards and checkout CTA have no observed overlap."
+        }
+      ],
+      "finding_ids": []
+    },
+    {
+      "group": 1,
+      "number": 9,
+      "source": "ordering-real-cross-catego-e2900-ery-confirmation-and-reload-desktop-1440/delivery-cart.png",
+      "tile": "09-y01000.jpg",
+      "source_bounds": [
+        0,
+        1000,
+        1440,
+        1747
+      ],
+      "attribution": "inferred_from_unlabelled_parallel_results",
+      "observations": [
+        {
+          "source_bbox": [
+            132,
+            1000,
+            1308,
+            1747
+          ],
+          "text": "Bread quantity control and Remove, Add a little more, then footer. Footer columns do not overlap; business details explicitly unconfirmed."
+        }
+      ],
+      "finding_ids": []
+    },
+    {
+      "group": 1,
+      "number": 10,
+      "source": "ordering-real-cross-catego-e2900-ery-confirmation-and-reload-desktop-1440/delivery-checkout.png",
+      "tile": "10-y00000.jpg",
+      "source_bounds": [
+        0,
+        0,
+        1440,
+        1000
+      ],
+      "attribution": "inferred_from_unlabelled_parallel_results",
+      "observations": [
+        {
+          "source_bbox": [
+            132,
+            180,
+            1308,
+            990
+          ],
+          "text": "Checkout step 02, guest form, sample values and item sidebar. Header, demo warning and fields are aligned without observed overlap."
+        }
+      ],
+      "finding_ids": []
+    },
+    {
+      "group": 2,
+      "number": 10,
+      "source": "ordering-real-cross-catego-e2900-ery-confirmation-and-reload-desktop-1440/delivery-checkout.png",
+      "tile": "10-y01000.jpg",
+      "source_bounds": [
+        0,
+        1000,
+        1440,
+        2000
+      ],
+      "attribution": "inferred_from_unlabelled_parallel_results",
+      "observations": [
+        {
+          "source_bbox": [
+            132,
+            1043,
+            908,
+            1828
+          ],
+          "text": "Local delivery selected at N2,500; address fields aligned, optional fields marked, sample values contained."
+        },
+        {
+          "source_bbox": [
+            977,
+            1000,
+            1279,
+            1240
+          ],
+          "text": "Subtotal N31,000 plus N2,500 local delivery equals N33,500 demo total; clear illustrative-price disclaimer."
+        },
+        {
+          "source_bbox": [
+            132,
+            1852,
+            908,
+            2000
+          ],
+          "text": "Finishing-touches card begins; continuation is cut by the tile boundary, not evidence of UI clipping."
+        }
+      ],
+      "finding_ids": []
+    },
+    {
+      "group": 2,
+      "number": 10,
+      "source": "ordering-real-cross-catego-e2900-ery-confirmation-and-reload-desktop-1440/delivery-checkout.png",
+      "tile": "10-y02000.jpg",
+      "source_bounds": [
+        0,
+        2000,
+        1440,
+        3000
+      ],
+      "attribution": "inferred_from_unlabelled_parallel_results",
+      "observations": [
+        {
+          "source_bbox": [
+            132,
+            2000,
+            908,
+            2432
+          ],
+          "text": "Delivery time control, 45–75 minute sample estimate, notes textarea with visible focus outline and 52/1,000 count. Return to cart and Review demo order are separate and unobstructed."
+        },
+        {
+          "source_bbox": [
+            0,
+            2478,
+            1440,
+            3000
+          ],
+          "text": "Footer is laid out in distinct columns with explicit demo and unconfirmed-contact language; no observed overlap."
+        }
+      ],
+      "finding_ids": []
+    },
+    {
+      "group": 2,
+      "number": 10,
+      "source": "ordering-real-cross-catego-e2900-ery-confirmation-and-reload-desktop-1440/delivery-checkout.png",
+      "tile": "10-y03000.jpg",
+      "source_bounds": [
+        0,
+        3000,
+        1440,
+        3017
+      ],
+      "attribution": "inferred_from_unlabelled_parallel_results",
+      "observations": [
+        {
+          "source_bbox": [
+            0,
+            3000,
+            1440,
+            3017
+          ],
+          "text": "Actually displayed a 17-pixel-high, uniformly dark footer tail. No text or controls in this final sliver; not a missing-content defect."
+        }
+      ],
+      "finding_ids": []
+    },
+    {
+      "tile": "11-y00000.jpg",
+      "source_bounds": [
+        0,
+        0,
+        1440,
+        1000
+      ],
+      "observations": [
+        {
+          "source_bbox": [
+            132,
+            239,
+            1308,
+            807
+          ],
+          "text": "Step 03 active, demo confirmation heading, prominent no-real-order warning and local-demo-saved panel. Long demo reference stays inside its card at this width. No observed overlap."
+        },
+        {
+          "source_bbox": [
+            132,
+            835,
+            1308,
+            1000
+          ],
+          "text": "Details and selection cards align in two columns; continuation crosses tile boundary."
+        }
+      ],
+      "group": 3,
+      "number": 11,
+      "source": "ordering-real-cross-catego-e2900-ery-confirmation-and-reload-desktop-1440/delivery-confirmation.png",
+      "attribution": "direct_sequential_read_file",
+      "finding_ids": []
+    },
+    {
+      "tile": "11-y01000.jpg",
+      "source_bounds": [
+        0,
+        1000,
+        1440,
+        2000
+      ],
+      "observations": [
+        {
+          "source_bbox": [
+            132,
+            1000,
+            900,
+            1610
+          ],
+          "text": "Fictitious contact/address, delivery not booked, 45–75 minute sample estimate, preferred timing, order notes and creation time are visibly legible and contained."
+        },
+        {
+          "source_bbox": [
+            928,
+            1000,
+            1308,
+            1472
+          ],
+          "text": "Rice N20,000 and bread N11,000 give N31,000 subtotal; N2,500 delivery gives N33,500 total. Illustrative-not-receipt disclaimer and Keep exploring button visible."
+        },
+        {
+          "source_bbox": [
+            132,
+            1638,
+            900,
+            1894
+          ],
+          "text": "What happens next panel explicitly says order stays on device, no action/payment/delivery, and offers cleanup guidance; no observed text overlap."
+        }
+      ],
+      "group": 3,
+      "number": 11,
+      "source": "ordering-real-cross-catego-e2900-ery-confirmation-and-reload-desktop-1440/delivery-confirmation.png",
+      "attribution": "direct_sequential_read_file",
+      "finding_ids": []
+    },
+    {
+      "tile": "11-y02000.jpg",
+      "source_bounds": [
+        0,
+        2000,
+        1440,
+        2711
+      ],
+      "observations": [
+        {
+          "source_bbox": [
+            132,
+            2000,
+            1308,
+            2124
+          ],
+          "text": "Privacy panel continues with unobstructed Delete saved demo orders control."
+        },
+        {
+          "source_bbox": [
+            0,
+            2172,
+            1440,
+            2711
+          ],
+          "text": "Complete footer with separated navigation/contact columns and bottom legal line; unconfirmed details are explicitly labelled. No observed overlap or horizontal clipping."
+        }
+      ],
+      "group": 3,
+      "number": 11,
+      "source": "ordering-real-cross-catego-e2900-ery-confirmation-and-reload-desktop-1440/delivery-confirmation.png",
+      "attribution": "direct_sequential_read_file",
+      "finding_ids": []
+    },
+    {
+      "tile": "12-y00000.jpg",
+      "source_bounds": [
+        0,
+        0,
+        1440,
+        1000
+      ],
+      "observations": [
+        {
+          "source_bbox": [
+            132,
+            239,
+            1308,
+            618
+          ],
+          "text": "Review heading and step 02, clear no-payment description and demo warning. No observed heading or navigation clipping."
+        },
+        {
+          "source_bbox": [
+            132,
+            650,
+            1308,
+            1000
+          ],
+          "text": "Guest/address review card with Edit details control and item sidebar are aligned; sample text and prices are contained."
+        }
+      ],
+      "group": 4,
+      "number": 12,
+      "source": "ordering-real-cross-catego-e2900-ery-confirmation-and-reload-desktop-1440/delivery-review.png",
+      "attribution": "direct_sequential_read_file",
+      "finding_ids": []
+    },
+    {
+      "tile": "12-y01000.jpg",
+      "source_bounds": [
+        0,
+        1000,
+        1440,
+        2000
+      ],
+      "observations": [
+        {
+          "source_bbox": [
+            132,
+            1000,
+            908,
+            1567
+          ],
+          "text": "Delivery, 45–75 minute estimate, preferred timing, notes and both line items are legible. Rice quantity 2 totals N20,000; bread quantity 1 totals N11,000."
+        },
+        {
+          "source_bbox": [
+            948,
+            1000,
+            1308,
+            1274
+          ],
+          "text": "N31,000 subtotal plus N2,500 delivery equals N33,500 demo total. Edit items in cart and illustrative-total disclaimer visible."
+        },
+        {
+          "source_bbox": [
+            132,
+            1591,
+            908,
+            1990
+          ],
+          "text": "Local-storage/privacy explanation, unchecked fictitious-details acknowledgement, full-width Create local demo order button and no-payment note visible without overlap. Button appears visually active while checkbox is unchecked; static evidence cannot determine whether submission is correctly gated, so not classified as a confirmed defect."
+        }
+      ],
+      "group": 4,
+      "number": 12,
+      "source": "ordering-real-cross-catego-e2900-ery-confirmation-and-reload-desktop-1440/delivery-review.png",
+      "attribution": "direct_sequential_read_file",
+      "finding_ids": []
+    },
+    {
+      "tile": "12-y02000.jpg",
+      "source_bounds": [
+        0,
+        2000,
+        1440,
+        2577
+      ],
+      "observations": [
+        {
+          "source_bbox": [
+            0,
+            2000,
+            1440,
+            2577
+          ],
+          "text": "Short background gap then full footer. Navigation/contact columns and legal line are separated and contained. Placeholder business details and sample hours explicitly labelled unconfirmed."
+        }
+      ],
+      "group": 4,
+      "number": 12,
+      "source": "ordering-real-cross-catego-e2900-ery-confirmation-and-reload-desktop-1440/delivery-review.png",
+      "attribution": "direct_sequential_read_file",
+      "finding_ids": []
+    }
+  ],
+  "findings": [],
+  "limitations": [
+    "Static visual inspection cannot verify interactions, accessibility contrast ratios, delivery availability, persistence or application correctness.",
+    "Tile-edge cuts alone are not UI defects.",
+    "First-six-image attribution is inferred because parallel tool responses lacked filename labels; see attribution_note."
+  ],
+  "summary": {
+    "confirmed_visual_defects": 0,
+    "result": "No clear overlap, unintended clipping, broken imagery or inconsistent totals observed in the 12 displayed native tiles. First six filename-to-content associations remain inferred; no unqualified pass claimed.",
+    "unverified_behavior": "Review acknowledgement is unchecked while submission button looks active; interaction was not tested."
+  },
+  "validation": {
+    "json_serialization": "passed",
+    "manifest_coverage": "12 entries, matching manifest order, numbers, sources and tile names",
+    "image_reads": 12,
+    "other_images_inspected": 0,
+    "checkpoints_saved_after_groups": [
+      3,
+      6,
+      9,
+      12
+    ],
+    "app_or_tests_modified": false,
+    "browser_or_build_run": false
+  }
+}

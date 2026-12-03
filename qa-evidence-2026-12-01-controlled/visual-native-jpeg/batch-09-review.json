@@ -1,0 +1,165 @@
+{
+  "batch": "batch-09.json",
+  "status": "complete",
+  "method": "Direct visual inspection of native-resolution JPEGs using read_file; groups of three; no other images opened.",
+  "coordinate_system": "Approximate source-image pixels, origin top-left; boxes are [x1,y1,x2,y2], exclusive upper bounds. Tile y-offset comes from filename. Tile-boundary cuts are not treated as page defects.",
+  "expected_tiles": 12,
+  "seen_count": 12,
+  "groups_saved": 4,
+  "resume_summary": {"previously_saved_tiles":3,"newly_seen_tiles":9,"repeated_images":0,"new_groups_saved":3},
+  "visual_defect_summary": {"count":2,"description":"Blank first category-filter pill on desktop and mobile; likely the same selected-state visibility issue, cause unverified."},
+  "tiles": [
+    {
+      "tile": "42-y01000.jpg",
+      "number": 42,
+      "source": "pages-page-health-and-visual-evidence-about-tablet-768/about.png",
+      "source_dimensions": [768,4258],
+      "source_bounds": [0,1000,768,2000],
+      "actually_seen": true,
+      "findings": [
+        {"type":"observation","bounds":[24,1000,744,1431],"description":"Bread photograph is rendered; overlapping white caption panel is contained and legible, including illustrative-imagery disclosure."},
+        {"type":"observation","bounds":[24,1559,744,1986],"description":"Story heading, proposed-story disclosure panel and introductory paragraph wrap cleanly within tablet gutters; no visible overlap or horizontal clipping."}
+      ]
+    },
+    {
+      "tile": "42-y02000.jpg",
+      "number": 42,
+      "source": "pages-page-health-and-visual-evidence-about-tablet-768/about.png",
+      "source_dimensions": [768,4258],
+      "source_bounds": [0,2000,768,3000],
+      "actually_seen": true,
+      "findings": [
+        {"type":"observation","bounds":[24,2024,744,2315],"description":"Story paragraphs and left-rule editorial note remain legible and contained."},
+        {"type":"observation","bounds":[24,2444,744,2998],"description":"Exploration heading wraps to two lines above three evenly spaced cards. Card headings and descriptions wrap without collisions; all three links are visible and aligned near the bottom."}
+      ]
+    },
+    {
+      "tile": "42-y03000.jpg",
+      "number": 42,
+      "source": "pages-page-health-and-visual-evidence-about-tablet-768/about.png",
+      "source_dimensions": [768,4258],
+      "source_bounds": [0,3000,768,4000],
+      "actually_seen": true,
+      "findings": [
+        {"type":"observation","bounds":[24,3061,744,3382],"description":"Dark enquiry CTA has intact rounded corners, readable heading and preview disclaimer, and a clearly separated Explore enquiries button."},
+        {"type":"observation","bounds":[24,3515,728,4000],"description":"Footer logo, two-line tagline, demonstration copy and three navigation/contact columns are visible with no collisions. Contact placeholder copy wraps inside its column; remaining footer continues beyond this tile."}
+      ]
+    },
+    {
+      "tile": "42-y04000.jpg",
+      "number": 42,
+      "source": "pages-page-health-and-visual-evidence-about-tablet-768/about.png",
+      "source_dimensions": [768,4258],
+      "source_bounds": [0,4000,768,4258],
+      "actually_seen": true,
+      "findings": [
+        {"type":"observation","bounds":[24,4000,744,4116],"description":"Footer continuation shows cart link and sample opening hours; hours wrap within the right column without overlap."},
+        {"type":"observation","bounds":[24,4172,744,4217],"description":"Footer divider, copyright and preview-transmission disclaimer are contained and legible; page ends normally."}
+      ]
+    },
+    {
+      "tile": "43-y00000.jpg",
+      "number": 43,
+      "source": "pages-page-health-and-visual-evidence-bakery-desktop-1440/bakery.png",
+      "source_dimensions": [1440,4828],
+      "source_bounds": [0,0,1440,1000],
+      "actually_seen": true,
+      "findings": [
+        {"type":"observation","bounds":[132,0,1308,119],"description":"Demo banner, brand mark, navigation, custom-order button and cart icon are visibly aligned and separated."},
+        {"type":"observation","bounds":[132,151,1308,788],"description":"Split hero has a readable four-line headline, contained body copy and two actions alongside a loaded bread image with readable caption and sample-imagery badge."},
+        {"type":"observation","bounds":[132,805,1308,921],"description":"Three benefit labels and two shop links are spaced cleanly below the hero."}
+      ]
+    },
+    {
+      "tile": "43-y01000.jpg",
+      "number": 43,
+      "source": "pages-page-health-and-visual-evidence-bakery-desktop-1440/bakery.png",
+      "source_dimensions": [1440,4828],
+      "source_bounds": [0,1000,1440,2000],
+      "actually_seen": true,
+      "findings": [
+        {"type":"visual_defect","severity":"medium","bounds":[132,1101,204,1146],"description":"First category-filter pill is visibly blank: pale/white fill and border but no readable label, unlike adjacent labelled pills. Possible selected-state contrast issue; implementation cause not verified."},
+        {"type":"observation","bounds":[132,1004,1308,1287],"description":"Collection title, search field, remaining category pills, item count and sort selector are contained and readable; category controls wrap to two rows."},
+        {"type":"observation","bounds":[132,1310,1308,1778],"description":"Four-column first product row has loaded photos, readable badges and text, aligned pricing/actions, and no visible collisions. Second-row photos begin normally below."}
+      ]
+    },
+    {
+      "tile": "43-y02000.jpg",
+      "number": 43,
+      "source": "pages-page-health-and-visual-evidence-bakery-desktop-1440/bakery.png",
+      "source_dimensions": [1440,4828],
+      "source_bounds": [0,2000,1440,3000],
+      "actually_seen": true,
+      "findings": [
+        {"type":"observation","bounds":[132,2000,1308,2293],"description":"Cake, croissant and cheesecake card continuations have readable descriptions, prices and actions. Price on enquiry wraps to two lines without colliding with its button."},
+        {"type":"observation","bounds":[132,2313,1308,2780],"description":"Four bread cards have loaded photos, contained badges and descriptions, and aligned price/action rows. Next row begins with four rendered product images."}
+      ]
+    },
+    {
+      "tile": "43-y03000.jpg",
+      "number": 43,
+      "source": "pages-page-health-and-visual-evidence-bakery-desktop-1440/bakery.png",
+      "source_dimensions": [1440,4828],
+      "source_bounds": [0,3000,1440,4000],
+      "actually_seen": true,
+      "findings": [
+        {"type":"observation","bounds":[132,3000,1308,3268],"description":"Four preceding product cards finish with readable titles, descriptions, prices and contained actions."},
+        {"type":"observation","bounds":[132,3288,411,3755],"description":"Bakery Cookies card renders normally in the first column of the final incomplete grid row; empty space to its right is consistent with the stated 17-item collection, not evidence of missing images."},
+        {"type":"observation","bounds":[132,3788,1308,4000],"description":"Menu/pricing/illustrative-photography disclaimer is legible; dark occasion-enquiry panel starts below it and continues into the next tile."}
+      ]
+    },
+    {
+      "tile": "43-y04000.jpg",
+      "number": 43,
+      "source": "pages-page-health-and-visual-evidence-bakery-desktop-1440/bakery.png",
+      "source_dimensions": [1440,4828],
+      "source_bounds": [0,4000,1440,4828],
+      "actually_seen": true,
+      "findings": [
+        {"type":"observation","bounds":[132,4000,1308,4225],"description":"Enquiry panel continuation and outlined demo-cart notice are readable and contained; top crop of enquiry button is a tile boundary, not a page defect."},
+        {"type":"observation","bounds":[132,4371,1308,4686],"description":"Footer brand, two-line tagline, explanatory copy and three link/contact columns have no visible collisions. Sample hours wrap within the narrow contact column."},
+        {"type":"observation","bounds":[132,4743,1308,4787],"description":"Footer divider, copyright and no-transmission disclaimer are visible and contained above the page end."}
+      ]
+    },
+    {
+      "tile": "44-y00000.jpg",
+      "number": 44,
+      "source": "pages-page-health-and-visual-evidence-bakery-mobile-375/bakery.png",
+      "source_dimensions": [375,12623],
+      "source_bounds": [0,0,375,1000],
+      "actually_seen": true,
+      "findings": [
+        {"type":"observation","bounds":[16,0,359,109],"description":"Demo banner text, mobile logo, cart icon and hamburger icon are visible and separated within the viewport."},
+        {"type":"observation","bounds":[16,130,359,723],"description":"Hero headline wraps cleanly over four lines; supporting paragraph and vertically stacked actions remain readable without horizontal overflow."},
+        {"type":"observation","bounds":[16,723,359,1000],"description":"Bread hero photograph is loaded; multiline white caption and wrapped sample-imagery badge are visible and do not collide."}
+      ]
+    },
+    {
+      "tile": "44-y01000.jpg",
+      "number": 44,
+      "source": "pages-page-health-and-visual-evidence-bakery-mobile-375/bakery.png",
+      "source_dimensions": [375,12623],
+      "source_bounds": [0,1000,375,2000],
+      "actually_seen": true,
+      "findings": [
+        {"type":"observation","bounds":[16,1032,359,1479],"description":"Benefit list and shop links stack cleanly; collection heading wraps to two lines above the full-width search field."},
+        {"type":"visual_defect","severity":"medium","bounds":[16,1528,88,1572],"description":"First category-filter pill is visibly blank with a pale/white fill and border; no readable label appears. Same visual symptom as desktop tile 43-y01000.jpg; selected-state contrast is a possible cause, not verified."},
+        {"type":"observation","bounds":[16,1528,359,1923],"description":"Other category pills wrap into six rows without horizontal clipping; item count and Recommended selector share a contained row below."},
+        {"type":"observation","bounds":[16,1946,359,2000],"description":"First product photo and two status badges begin normally at the bottom of the tile."}
+      ]
+    },
+    {
+      "tile": "44-y02000.jpg",
+      "number": 44,
+      "source": "pages-page-health-and-visual-evidence-bakery-mobile-375/bakery.png",
+      "source_dimensions": [375,12623],
+      "source_bounds": [0,2000,375,3000],
+      "actually_seen": true,
+      "findings": [
+        {"type":"observation","bounds":[16,2000,359,2429],"description":"Classic Sandwich Loaf card continuation has a loaded photo, readable title and description, N2,500 starting price, Choose action and freshness note; no overlap is visible."},
+        {"type":"observation","bounds":[16,2449,359,2933],"description":"Golden Seeded Loaf card has a loaded photograph, readable availability badge and copy, N3,500 price, contained Add action and freshness note."},
+        {"type":"observation","bounds":[16,2953,359,3000],"description":"Next product image begins with Bestseller and Limited badges; cut at the bottom is a tile boundary only."}
+      ]
+    }
+  ]
+}

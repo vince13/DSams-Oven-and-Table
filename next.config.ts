@@ -1,0 +1,51 @@
+import type { NextConfig } from "next";
+
+const securityHeaders = [
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  {
+    key: "Permissions-Policy",
+    value: "camera=(), microphone=(), geolocation=(), payment=()",
+  },
+];
+
+const nextConfig: NextConfig = {
+  poweredByHeader: false,
+  reactStrictMode: true,
+  compress: true,
+  images: {
+    formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 2_678_400,
+  },
+  async redirects() {
+    return [
+      // Canonical host: fold www traffic onto the apex production domain.
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.dsamsovenandtable.com" }],
+        destination: "https://dsamsovenandtable.com/:path*",
+        permanent: true,
+      },
+    ];
+  },
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers:
+          process.env.NODE_ENV === "production"
+            ? [
+                ...securityHeaders,
+                {
+                  key: "Strict-Transport-Security",
+                  value: "max-age=63072000; includeSubDomains; preload",
+                },
+              ]
+            : securityHeaders,
+      },
+    ];
+  },
+};
+
+export default nextConfig;

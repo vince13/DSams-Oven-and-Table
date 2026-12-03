@@ -1,0 +1,34 @@
+{
+  "batch": "batch-19.json",
+  "status": "in_progress",
+  "inspection_method": "Listed native full-resolution JPEG tiles read directly with read_file, at most three per group; no thumbnails or additional images.",
+  "coordinate_system": "Source-image pixels; bounds [x0, y0, x1, y1), right and bottom exclusive.",
+  "groups_completed": 1,
+  "tiles_seen": 3,
+  "reviews": [
+    {
+      "tile": "66-y02000.jpg", "number": 66,
+      "source": "pages-page-health-and-visual-evidence-products-tablet-768/products.png",
+      "source_size": [768, 12641], "bounds": [0, 2000, 768, 3000],
+      "findings": "Two-column product grid remains aligned. Grilled Chicken & Couscous and Grilled Chicken & Vegetables cards have readable titles, descriptions, prices and buttons without visible collisions or overflow.",
+      "tile_edge_cuts": "Previous row begins mid-description at top; Fish & Chips and pancake photos continue below bottom. These are tile-boundary cuts, not defects.",
+      "defects": []
+    },
+    {
+      "tile": "66-y03000.jpg", "number": 66,
+      "source": "pages-page-health-and-visual-evidence-products-tablet-768/products.png",
+      "source_size": [768, 12641], "bounds": [0, 3000, 768, 4000],
+      "findings": "Fish & Chips and Cinnamon Pancake Stack details, then Samosa Selection and Citrus Cooler cards, are legible and evenly aligned. Availability badges and Add/Choose controls are contained.",
+      "tile_edge_cuts": "Top completes photos from preceding tile; bottom cuts the next bread-photo row. Continuous content, not page clipping.",
+      "defects": []
+    },
+    {
+      "tile": "66-y04000.jpg", "number": 66,
+      "source": "pages-page-health-and-visual-evidence-products-tablet-768/products.png",
+      "source_size": [768, 12641], "bounds": [0, 4000, 768, 5000],
+      "findings": "Classic Sandwich Loaf, Golden Seeded Loaf, Weekend Bread Box and Sprinkle Celebration Cake details render cleanly in two columns. Paired badges fit; prices and actions do not overlap.",
+      "tile_edge_cuts": "Bread images continue through top boundary; next cake images extend beyond bottom boundary. Neither is a layout defect.",
+      "defects": []
+    }
+  ]
+}

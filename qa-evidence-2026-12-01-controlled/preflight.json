@@ -1,0 +1,70 @@
+[
+  {
+    "command": [
+      "git",
+      "--no-optional-locks",
+      "status",
+      "--short"
+    ],
+    "exit_code": 128,
+    "output": "fatal: not a git repository (or any of the parent directories): .git\n"
+  },
+  {
+    "command": [
+      "node",
+      "--version"
+    ],
+    "exit_code": 0,
+    "output": "v24.20.0\n"
+  },
+  {
+    "command": [
+      "npm",
+      "--version"
+    ],
+    "exit_code": 0,
+    "output": "11.19.0\n"
+  },
+  {
+    "command": [
+      "sw_vers"
+    ],
+    "exit_code": 0,
+    "output": "ProductName:\t\tmacOS\nProductVersion:\t\t13.7.8\nBuildVersion:\t\t22H730\n"
+  },
+  {
+    "command": [
+      "uname",
+      "-m"
+    ],
+    "exit_code": 0,
+    "output": "x86_64\n"
+  },
+  {
+    "command": [
+      "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+      "--version"
+    ],
+    "exit_code": 0,
+    "output": "Google Chrome 158.0.8127.37 \n"
+  },
+  {
+    "command": [
+      "node",
+      "-p",
+      "require(\"@playwright/test/package.json\").version"
+    ],
+    "exit_code": 0,
+    "output": "1.65.1\n"
+  },
+  {
+    "command": [
+      "lsof",
+      "-nP",
+      "-iTCP:3199",
+      "-sTCP:LISTEN"
+    ],
+    "exit_code": 1,
+    "output": ""
+  }
+]

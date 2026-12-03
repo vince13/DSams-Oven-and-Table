@@ -1,0 +1,11 @@
+{
+  "command": [
+    "npm",
+    "run",
+    "build"
+  ],
+  "started_utc": "2026-12-01T20:42:36.221785+00:00",
+  "finished_utc": "2026-12-01T20:44:46.763407+00:00",
+  "duration_seconds": 130.537,
+  "exit_code": 0
+}

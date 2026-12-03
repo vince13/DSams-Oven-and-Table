@@ -1,0 +1,74 @@
+{
+  "batch": "batch-17.json",
+  "status": "in_progress",
+  "inspection_method": "Listed native JPEG tiles viewed directly with read_file, at most three per group; no thumbnails or additional images.",
+  "coordinate_convention": "Source pixels; bounds are [x0,y0,x1,y1), with exclusive right/bottom. Finding bounds are approximate.",
+  "source": "pages-page-health-and-visual-evidence-products-mobile-375/products.png",
+  "source_number": 65,
+  "source_dimensions": {"width": 375, "height": 21821},
+  "groups_completed": 2,
+  "tiles_seen": [
+    {
+      "tile": "65-y00000.jpg",
+      "number": 65,
+      "source": "pages-page-health-and-visual-evidence-products-mobile-375/products.png",
+      "bounds": [0,0,375,1000],
+      "findings": [
+        {"type": "observation", "description": "Demo banner, mobile header, hero heading/copy, both CTA buttons, bread photograph with overlaid caption, and benefit labels are visible and contained. No obvious overlap or horizontal clipping."}
+      ],
+      "tile_edge_cuts": "The following section begins in the next tile; no defect inferred at y=1000."
+    },
+    {
+      "tile": "65-y01000.jpg",
+      "number": 65,
+      "source": "pages-page-health-and-visual-evidence-products-mobile-375/products.png",
+      "bounds": [0,1000,375,2000],
+      "findings": [
+        {"type": "defect", "severity": "medium", "bounds": [16,1193,93,1238], "description": "First time-of-day pill is visibly blank/its label is not legible, while Breakfast, Lunch and Dinner are readable. Its selected state and intended label cannot be confirmed from pixels alone."},
+        {"type": "defect", "severity": "medium", "bounds": [16,1334,89,1379], "description": "First category pill is also visibly blank/its label is not legible, unlike the readable category labels/counts around it. Possible selected-state foreground/background contrast issue; cause is unverified."},
+        {"type": "observation", "description": "Search field, wrapping category chips, 35-of-35 result count and Recommended sort control fit within the mobile width."}
+      ],
+      "tile_edge_cuts": "First product photograph starts at the bottom and continues in the next tile; this is a tile-boundary cut, not a clipped product card."
+    },
+    {
+      "tile": "65-y02000.jpg",
+      "number": 65,
+      "source": "pages-page-health-and-visual-evidence-products-mobile-375/products.png",
+      "bounds": [0,2000,375,3000],
+      "findings": [
+        {"type": "observation", "description": "Party Jollof Rice and Jollof & Grilled Fish cards display loaded food images, readable names/descriptions and naira prices, availability details, and contained Choose/Add buttons. No obvious layout defect."}
+      ],
+      "tile_edge_cuts": "Party Jollof Rice photograph continues from the preceding tile at the top; the next product photograph begins at the bottom. Both are expected contiguous-tile cuts."
+    },
+    {
+      "tile": "65-y03000.jpg",
+      "number": 65,
+      "source": "pages-page-health-and-visual-evidence-products-mobile-375/products.png",
+      "bounds": [0,3000,375,4000],
+      "findings": [
+        {"type": "observation", "description": "Grilled Chicken & Couscous and Grilled Chicken & Vegetables show loaded images, readable wrapping descriptions, aligned prices and Add controls. No obvious overlap or horizontal overflow."}
+      ],
+      "tile_edge_cuts": "First image continues from the prior tile. Grilled Chicken & Vegetables availability line is cut at y=4000 and continues in the next tile; not an in-page clipping defect."
+    },
+    {
+      "tile": "65-y04000.jpg",
+      "number": 65,
+      "source": "pages-page-health-and-visual-evidence-products-mobile-375/products.png",
+      "bounds": [0,4000,375,5000],
+      "findings": [
+        {"type": "observation", "description": "Fish & Chips card is contained with readable text, price and Add button; Cinnamon Pancake Stack image, label and wrapping description are visible. No obvious layout defect."}
+      ],
+      "tile_edge_cuts": "Previous card footer continues at the top; pancake price and Add button cross the bottom boundary and continue in the following tile. These are tile cuts."
+    },
+    {
+      "tile": "65-y05000.jpg",
+      "number": 65,
+      "source": "pages-page-health-and-visual-evidence-products-mobile-375/products.png",
+      "bounds": [0,5000,375,6000],
+      "findings": [
+        {"type": "observation", "description": "Samosa Selection card is complete, readable and contained. Citrus Cooler image, category, title and description are visible with no obvious overlap or horizontal clipping."}
+      ],
+      "tile_edge_cuts": "Pancake price/button/footer continue at the top. Citrus Cooler price and Choose control are cut by the bottom tile boundary, not demonstrated UI clipping."
+    }
+  ]
+}

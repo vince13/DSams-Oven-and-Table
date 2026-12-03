@@ -1,0 +1,982 @@
+[
+  {
+    "number": 1,
+    "source": "qa-evidence-2026-12-01-controlled/prior/test-results/enquiries-contact-form-sav-eaa19-alid-query-prefills-recover-desktop-1440/contact-success.png",
+    "width": 1440,
+    "height": 2460,
+    "viewport": {
+      "project": "desktop-1440",
+      "width": 1440,
+      "height": null,
+      "height_note": "Not encoded by project suffix; full-page image height is not viewport height."
+    },
+    "tiles": [
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/01-y00000.png",
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/01-y01000.png",
+        "x": 0,
+        "y": 1000,
+        "width": 1440,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/01-y02000.png",
+        "x": 0,
+        "y": 2000,
+        "width": 1440,
+        "height": 460
+      }
+    ]
+  },
+  {
+    "number": 2,
+    "source": "qa-evidence-2026-12-01-controlled/prior/test-results/enquiries-contact-form-sav-eaa19-alid-query-prefills-recover-mobile-375/contact-success.png",
+    "width": 375,
+    "height": 4733,
+    "viewport": {
+      "project": "mobile-375",
+      "width": 375,
+      "height": null,
+      "height_note": "Not encoded by project suffix; full-page image height is not viewport height."
+    },
+    "tiles": [
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/02-y00000.png",
+        "x": 0,
+        "y": 0,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/02-y01000.png",
+        "x": 0,
+        "y": 1000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/02-y02000.png",
+        "x": 0,
+        "y": 2000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/02-y03000.png",
+        "x": 0,
+        "y": 3000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/02-y04000.png",
+        "x": 0,
+        "y": 4000,
+        "width": 375,
+        "height": 733
+      }
+    ]
+  },
+  {
+    "number": 3,
+    "source": "qa-evidence-2026-12-01-controlled/prior/test-results/enquiries-contact-form-sav-eaa19-alid-query-prefills-recover-tablet-768/contact-success.png",
+    "width": 768,
+    "height": 3543,
+    "viewport": {
+      "project": "tablet-768",
+      "width": 768,
+      "height": null,
+      "height_note": "Not encoded by project suffix; full-page image height is not viewport height."
+    },
+    "tiles": [
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/03-y00000.png",
+        "x": 0,
+        "y": 0,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/03-y01000.png",
+        "x": 0,
+        "y": 1000,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/03-y02000.png",
+        "x": 0,
+        "y": 2000,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/03-y03000.png",
+        "x": 0,
+        "y": 3000,
+        "width": 768,
+        "height": 543
+      }
+    ]
+  },
+  {
+    "number": 4,
+    "source": "qa-evidence-2026-12-01-controlled/prior/test-results/enquiries-local-only-enquiry-success-and-reset-custom-cake-desktop-1440/enquiry-success.png",
+    "width": 1440,
+    "height": 2157,
+    "viewport": {
+      "project": "desktop-1440",
+      "width": 1440,
+      "height": null,
+      "height_note": "Not encoded by project suffix; full-page image height is not viewport height."
+    },
+    "tiles": [
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/04-y00000.png",
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/04-y01000.png",
+        "x": 0,
+        "y": 1000,
+        "width": 1440,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/04-y02000.png",
+        "x": 0,
+        "y": 2000,
+        "width": 1440,
+        "height": 157
+      }
+    ]
+  },
+  {
+    "number": 5,
+    "source": "qa-evidence-2026-12-01-controlled/prior/test-results/enquiries-local-only-enquiry-success-and-reset-custom-cake-mobile-375/enquiry-success.png",
+    "width": 375,
+    "height": 3666,
+    "viewport": {
+      "project": "mobile-375",
+      "width": 375,
+      "height": null,
+      "height_note": "Not encoded by project suffix; full-page image height is not viewport height."
+    },
+    "tiles": [
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/05-y00000.png",
+        "x": 0,
+        "y": 0,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/05-y01000.png",
+        "x": 0,
+        "y": 1000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/05-y02000.png",
+        "x": 0,
+        "y": 2000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/05-y03000.png",
+        "x": 0,
+        "y": 3000,
+        "width": 375,
+        "height": 666
+      }
+    ]
+  },
+  {
+    "number": 6,
+    "source": "qa-evidence-2026-12-01-controlled/prior/test-results/enquiries-local-only-enquiry-success-and-reset-custom-cake-tablet-768/enquiry-success.png",
+    "width": 768,
+    "height": 2842,
+    "viewport": {
+      "project": "tablet-768",
+      "width": 768,
+      "height": null,
+      "height_note": "Not encoded by project suffix; full-page image height is not viewport height."
+    },
+    "tiles": [
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/06-y00000.png",
+        "x": 0,
+        "y": 0,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/06-y01000.png",
+        "x": 0,
+        "y": 1000,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/06-y02000.png",
+        "x": 0,
+        "y": 2000,
+        "width": 768,
+        "height": 842
+      }
+    ]
+  },
+  {
+    "number": 7,
+    "source": "qa-evidence-2026-12-01-controlled/prior/test-results/ordering-multiple-cake-var-44d67-ntity-calculate-exact-price-mobile-375/cake-options-cart.png",
+    "width": 375,
+    "height": 2884,
+    "viewport": {
+      "project": "mobile-375",
+      "width": 375,
+      "height": null,
+      "height_note": "Not encoded by project suffix; full-page image height is not viewport height."
+    },
+    "tiles": [
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/07-y00000.png",
+        "x": 0,
+        "y": 0,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/07-y01000.png",
+        "x": 0,
+        "y": 1000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/07-y02000.png",
+        "x": 0,
+        "y": 2000,
+        "width": 375,
+        "height": 884
+      }
+    ]
+  },
+  {
+    "number": 8,
+    "source": "qa-evidence-2026-12-01-controlled/prior/test-results/ordering-multiple-cake-var-44d67-ntity-calculate-exact-price-tablet-768/cake-options-cart.png",
+    "width": 768,
+    "height": 2270,
+    "viewport": {
+      "project": "tablet-768",
+      "width": 768,
+      "height": null,
+      "height_note": "Not encoded by project suffix; full-page image height is not viewport height."
+    },
+    "tiles": [
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/08-y00000.png",
+        "x": 0,
+        "y": 0,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/08-y01000.png",
+        "x": 0,
+        "y": 1000,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/08-y02000.png",
+        "x": 0,
+        "y": 2000,
+        "width": 768,
+        "height": 270
+      }
+    ]
+  },
+  {
+    "number": 9,
+    "source": "qa-evidence-2026-12-01-controlled/prior/test-results/ordering-real-cross-catego-e2900-ery-confirmation-and-reload-desktop-1440/delivery-cart.png",
+    "width": 1440,
+    "height": 1747,
+    "viewport": {
+      "project": "desktop-1440",
+      "width": 1440,
+      "height": null,
+      "height_note": "Not encoded by project suffix; full-page image height is not viewport height."
+    },
+    "tiles": [
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/09-y00000.png",
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/09-y01000.png",
+        "x": 0,
+        "y": 1000,
+        "width": 1440,
+        "height": 747
+      }
+    ]
+  },
+  {
+    "number": 10,
+    "source": "qa-evidence-2026-12-01-controlled/prior/test-results/ordering-real-cross-catego-e2900-ery-confirmation-and-reload-desktop-1440/delivery-checkout.png",
+    "width": 1440,
+    "height": 3017,
+    "viewport": {
+      "project": "desktop-1440",
+      "width": 1440,
+      "height": null,
+      "height_note": "Not encoded by project suffix; full-page image height is not viewport height."
+    },
+    "tiles": [
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/10-y00000.png",
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/10-y01000.png",
+        "x": 0,
+        "y": 1000,
+        "width": 1440,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/10-y02000.png",
+        "x": 0,
+        "y": 2000,
+        "width": 1440,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/10-y03000.png",
+        "x": 0,
+        "y": 3000,
+        "width": 1440,
+        "height": 17
+      }
+    ]
+  },
+  {
+    "number": 11,
+    "source": "qa-evidence-2026-12-01-controlled/prior/test-results/ordering-real-cross-catego-e2900-ery-confirmation-and-reload-desktop-1440/delivery-confirmation.png",
+    "width": 1440,
+    "height": 2711,
+    "viewport": {
+      "project": "desktop-1440",
+      "width": 1440,
+      "height": null,
+      "height_note": "Not encoded by project suffix; full-page image height is not viewport height."
+    },
+    "tiles": [
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/11-y00000.png",
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/11-y01000.png",
+        "x": 0,
+        "y": 1000,
+        "width": 1440,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/11-y02000.png",
+        "x": 0,
+        "y": 2000,
+        "width": 1440,
+        "height": 711
+      }
+    ]
+  },
+  {
+    "number": 12,
+    "source": "qa-evidence-2026-12-01-controlled/prior/test-results/ordering-real-cross-catego-e2900-ery-confirmation-and-reload-desktop-1440/delivery-review.png",
+    "width": 1440,
+    "height": 2577,
+    "viewport": {
+      "project": "desktop-1440",
+      "width": 1440,
+      "height": null,
+      "height_note": "Not encoded by project suffix; full-page image height is not viewport height."
+    },
+    "tiles": [
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/12-y00000.png",
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/12-y01000.png",
+        "x": 0,
+        "y": 1000,
+        "width": 1440,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/12-y02000.png",
+        "x": 0,
+        "y": 2000,
+        "width": 1440,
+        "height": 577
+      }
+    ]
+  },
+  {
+    "number": 13,
+    "source": "qa-evidence-2026-12-01-controlled/prior/test-results/ordering-real-cross-catego-e2900-ery-confirmation-and-reload-mobile-375/delivery-cart.png",
+    "width": 375,
+    "height": 3145,
+    "viewport": {
+      "project": "mobile-375",
+      "width": 375,
+      "height": null,
+      "height_note": "Not encoded by project suffix; full-page image height is not viewport height."
+    },
+    "tiles": [
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/13-y00000.png",
+        "x": 0,
+        "y": 0,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/13-y01000.png",
+        "x": 0,
+        "y": 1000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/13-y02000.png",
+        "x": 0,
+        "y": 2000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/13-y03000.png",
+        "x": 0,
+        "y": 3000,
+        "width": 375,
+        "height": 145
+      }
+    ]
+  },
+  {
+    "number": 14,
+    "source": "qa-evidence-2026-12-01-controlled/prior/test-results/ordering-real-cross-catego-e2900-ery-confirmation-and-reload-mobile-375/delivery-checkout.png",
+    "width": 375,
+    "height": 5037,
+    "viewport": {
+      "project": "mobile-375",
+      "width": 375,
+      "height": null,
+      "height_note": "Not encoded by project suffix; full-page image height is not viewport height."
+    },
+    "tiles": [
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/14-y00000.png",
+        "x": 0,
+        "y": 0,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/14-y01000.png",
+        "x": 0,
+        "y": 1000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/14-y02000.png",
+        "x": 0,
+        "y": 2000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/14-y03000.png",
+        "x": 0,
+        "y": 3000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/14-y04000.png",
+        "x": 0,
+        "y": 4000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/14-y05000.png",
+        "x": 0,
+        "y": 5000,
+        "width": 375,
+        "height": 37
+      }
+    ]
+  },
+  {
+    "number": 15,
+    "source": "qa-evidence-2026-12-01-controlled/prior/test-results/ordering-real-cross-catego-e2900-ery-confirmation-and-reload-mobile-375/delivery-confirmation.png",
+    "width": 375,
+    "height": 4603,
+    "viewport": {
+      "project": "mobile-375",
+      "width": 375,
+      "height": null,
+      "height_note": "Not encoded by project suffix; full-page image height is not viewport height."
+    },
+    "tiles": [
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/15-y00000.png",
+        "x": 0,
+        "y": 0,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/15-y01000.png",
+        "x": 0,
+        "y": 1000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/15-y02000.png",
+        "x": 0,
+        "y": 2000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/15-y03000.png",
+        "x": 0,
+        "y": 3000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/15-y04000.png",
+        "x": 0,
+        "y": 4000,
+        "width": 375,
+        "height": 603
+      }
+    ]
+  },
+  {
+    "number": 16,
+    "source": "qa-evidence-2026-12-01-controlled/prior/test-results/ordering-real-cross-catego-e2900-ery-confirmation-and-reload-mobile-375/delivery-review.png",
+    "width": 375,
+    "height": 4213,
+    "viewport": {
+      "project": "mobile-375",
+      "width": 375,
+      "height": null,
+      "height_note": "Not encoded by project suffix; full-page image height is not viewport height."
+    },
+    "tiles": [
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/16-y00000.png",
+        "x": 0,
+        "y": 0,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/16-y01000.png",
+        "x": 0,
+        "y": 1000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/16-y02000.png",
+        "x": 0,
+        "y": 2000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/16-y03000.png",
+        "x": 0,
+        "y": 3000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/16-y04000.png",
+        "x": 0,
+        "y": 4000,
+        "width": 375,
+        "height": 213
+      }
+    ]
+  },
+  {
+    "number": 17,
+    "source": "qa-evidence-2026-12-01-controlled/prior/test-results/ordering-real-cross-catego-e2900-ery-confirmation-and-reload-tablet-768/delivery-cart.png",
+    "width": 768,
+    "height": 2463,
+    "viewport": {
+      "project": "tablet-768",
+      "width": 768,
+      "height": null,
+      "height_note": "Not encoded by project suffix; full-page image height is not viewport height."
+    },
+    "tiles": [
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/17-y00000.png",
+        "x": 0,
+        "y": 0,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/17-y01000.png",
+        "x": 0,
+        "y": 1000,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/17-y02000.png",
+        "x": 0,
+        "y": 2000,
+        "width": 768,
+        "height": 463
+      }
+    ]
+  },
+  {
+    "number": 18,
+    "source": "qa-evidence-2026-12-01-controlled/prior/test-results/ordering-real-cross-catego-e2900-ery-confirmation-and-reload-tablet-768/delivery-checkout.png",
+    "width": 768,
+    "height": 3983,
+    "viewport": {
+      "project": "tablet-768",
+      "width": 768,
+      "height": null,
+      "height_note": "Not encoded by project suffix; full-page image height is not viewport height."
+    },
+    "tiles": [
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/18-y00000.png",
+        "x": 0,
+        "y": 0,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/18-y01000.png",
+        "x": 0,
+        "y": 1000,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/18-y02000.png",
+        "x": 0,
+        "y": 2000,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/18-y03000.png",
+        "x": 0,
+        "y": 3000,
+        "width": 768,
+        "height": 983
+      }
+    ]
+  },
+  {
+    "number": 19,
+    "source": "qa-evidence-2026-12-01-controlled/prior/test-results/ordering-real-cross-catego-e2900-ery-confirmation-and-reload-tablet-768/delivery-review.png",
+    "width": 768,
+    "height": 3487,
+    "viewport": {
+      "project": "tablet-768",
+      "width": 768,
+      "height": null,
+      "height_note": "Not encoded by project suffix; full-page image height is not viewport height."
+    },
+    "tiles": [
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/19-y00000.png",
+        "x": 0,
+        "y": 0,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/19-y01000.png",
+        "x": 0,
+        "y": 1000,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/19-y02000.png",
+        "x": 0,
+        "y": 2000,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/19-y03000.png",
+        "x": 0,
+        "y": 3000,
+        "width": 768,
+        "height": 487
+      }
+    ]
+  },
+  {
+    "number": 20,
+    "source": "qa-evidence-2026-12-01-controlled/prior/test-results/ordering-real-cross-catego-f68c3-ion-confirmation-and-reload-desktop-1440/collection-cart.png",
+    "width": 1440,
+    "height": 1747,
+    "viewport": {
+      "project": "desktop-1440",
+      "width": 1440,
+      "height": null,
+      "height_note": "Not encoded by project suffix; full-page image height is not viewport height."
+    },
+    "tiles": [
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/20-y00000.png",
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/20-y01000.png",
+        "x": 0,
+        "y": 1000,
+        "width": 1440,
+        "height": 747
+      }
+    ]
+  },
+  {
+    "number": 21,
+    "source": "qa-evidence-2026-12-01-controlled/prior/test-results/ordering-real-cross-catego-f68c3-ion-confirmation-and-reload-mobile-375/collection-cart.png",
+    "width": 375,
+    "height": 3145,
+    "viewport": {
+      "project": "mobile-375",
+      "width": 375,
+      "height": null,
+      "height_note": "Not encoded by project suffix; full-page image height is not viewport height."
+    },
+    "tiles": [
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/21-y00000.png",
+        "x": 0,
+        "y": 0,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/21-y01000.png",
+        "x": 0,
+        "y": 1000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/21-y02000.png",
+        "x": 0,
+        "y": 2000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/21-y03000.png",
+        "x": 0,
+        "y": 3000,
+        "width": 375,
+        "height": 145
+      }
+    ]
+  },
+  {
+    "number": 22,
+    "source": "qa-evidence-2026-12-01-controlled/prior/test-results/ordering-real-cross-catego-f68c3-ion-confirmation-and-reload-mobile-375/collection-checkout.png",
+    "width": 375,
+    "height": 4476,
+    "viewport": {
+      "project": "mobile-375",
+      "width": 375,
+      "height": null,
+      "height_note": "Not encoded by project suffix; full-page image height is not viewport height."
+    },
+    "tiles": [
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/22-y00000.png",
+        "x": 0,
+        "y": 0,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/22-y01000.png",
+        "x": 0,
+        "y": 1000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/22-y02000.png",
+        "x": 0,
+        "y": 2000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/22-y03000.png",
+        "x": 0,
+        "y": 3000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/22-y04000.png",
+        "x": 0,
+        "y": 4000,
+        "width": 375,
+        "height": 476
+      }
+    ]
+  },
+  {
+    "number": 23,
+    "source": "qa-evidence-2026-12-01-controlled/prior/test-results/ordering-real-cross-catego-f68c3-ion-confirmation-and-reload-mobile-375/collection-confirmation.png",
+    "width": 375,
+    "height": 4499,
+    "viewport": {
+      "project": "mobile-375",
+      "width": 375,
+      "height": null,
+      "height_note": "Not encoded by project suffix; full-page image height is not viewport height."
+    },
+    "tiles": [
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/23-y00000.png",
+        "x": 0,
+        "y": 0,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/23-y01000.png",
+        "x": 0,
+        "y": 1000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/23-y02000.png",
+        "x": 0,
+        "y": 2000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/23-y03000.png",
+        "x": 0,
+        "y": 3000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/23-y04000.png",
+        "x": 0,
+        "y": 4000,
+        "width": 375,
+        "height": 499
+      }
+    ]
+  },
+  {
+    "number": 24,
+    "source": "qa-evidence-2026-12-01-controlled/prior/test-results/ordering-real-cross-catego-f68c3-ion-confirmation-and-reload-mobile-375/collection-review.png",
+    "width": 375,
+    "height": 4137,
+    "viewport": {
+      "project": "mobile-375",
+      "width": 375,
+      "height": null,
+      "height_note": "Not encoded by project suffix; full-page image height is not viewport height."
+    },
+    "tiles": [
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/24-y00000.png",
+        "x": 0,
+        "y": 0,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/24-y01000.png",
+        "x": 0,
+        "y": 1000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/24-y02000.png",
+        "x": 0,
+        "y": 2000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/24-y03000.png",
+        "x": 0,
+        "y": 3000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "path": "qa-evidence-2026-12-01-controlled/visual-review-01/24-y04000.png",
+        "x": 0,
+        "y": 4000,
+        "width": 375,
+        "height": 137
+      }
+    ]
+  }
+]

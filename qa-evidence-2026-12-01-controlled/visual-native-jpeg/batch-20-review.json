@@ -1,0 +1,50 @@
+{
+  "batch": "batch-20.json",
+  "status": "in_progress",
+  "inspection_method": "Direct read_file inspection of listed full-resolution native JPEG tiles only; no thumbnails or other images.",
+  "coordinate_convention": "Source pixels; bounds are [x0,y0,x1,y1), with exclusive right/bottom. Finding locations are approximate.",
+  "listed_tile_count": 12,
+  "reviewed_tile_count": 3,
+  "groups_completed": 1,
+  "tiles": [
+    {
+      "tile": "67-y01000.jpg",
+      "number": 67,
+      "source": "pages-page-health-and-visual-evidence-restaurant-desktop-1440/restaurant.png",
+      "source_dimensions": [1440,4750],
+      "bounds": [0,1000,1440,2000],
+      "actually_seen": true,
+      "findings": [
+        {"type":"observation","detail":"Cafe menu card bottoms and the Berry Smoothie/House Coffee cards are aligned, with readable descriptions, prices and Add controls. Final two-card row leaves normal unused grid columns."},
+        {"type":"observation","detail":"Demonstration disclaimer and dark catering callout are readable, with no visible overlap."},
+        {"type":"tile_edge_cut","detail":"Prior card content at the top and the catering panel at the bottom continue outside this tile; these are tile boundaries, not page defects."}
+      ]
+    },
+    {
+      "tile": "67-y02000.jpg",
+      "number": 67,
+      "source": "pages-page-health-and-visual-evidence-restaurant-desktop-1440/restaurant.png",
+      "source_dimensions": [1440,4750],
+      "bounds": [0,2000,1440,3000],
+      "actually_seen": true,
+      "findings": [
+        {"type":"visual_defect","severity":"medium","approx_source_bounds":[132,2025,204,2069],"detail":"The first category/filter pill is visibly blank, unlike neighboring labeled category pills. This is inside the tile, not a tile-edge cut. Screenshot alone cannot establish its intended label or accessible name."},
+        {"type":"observation","detail":"Category chips wrap into two rows without collision. Item count, sort control and four-column menu grid are aligned; visible card copy and actions fit."},
+        {"type":"tile_edge_cut","detail":"Second-row card bodies continue below y=3000; the horizontal rule at the upper edge belongs to content continuing from the preceding tile."}
+      ]
+    },
+    {
+      "tile": "67-y03000.jpg",
+      "number": 67,
+      "source": "pages-page-health-and-visual-evidence-restaurant-desktop-1440/restaurant.png",
+      "source_dimensions": [1440,4750],
+      "bounds": [0,3000,1440,4000],
+      "actually_seen": true,
+      "findings": [
+        {"type":"observation","detail":"Four-column menu cards maintain consistent gutters and aligned action rows. Bundle, fried rice, soup and wings cards have readable names, descriptions, prices and controls."},
+        {"type":"intentional_truncation","approx_source_bounds":[862,3460,989,3480],"detail":"Soup category metadata ends with an ellipsis ('SOUPS & LOCAL DIS...') inside its card; this is internal text truncation, not a tile-edge cut. Product title remains readable."},
+        {"type":"tile_edge_cut","detail":"Top card row continues from y=3000 and lower breakfast/drink card text continues past y=4000. These full-width crop boundaries are not layout defects."}
+      ]
+    }
+  ]
+}

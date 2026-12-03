@@ -1,0 +1,132 @@
+{
+  "batch": "batch-06.json",
+  "status": "complete",
+  "review_method": "Visual inspection of listed native-resolution JPEGs using read_file; saved after each group of three; no other images opened.",
+  "coordinate_system": "Approximate pixel bounds [x1,y1,x2,y2], origin top-left; source coordinates add filename y offset. Boundary crops are not page defects.",
+  "expected_tiles": 12,
+  "seen_tiles": 12,
+  "completed_groups": 4,
+  "summary": {"confirmed_visual_defects": 0, "result": "All 12 listed tiles visually inspected. No clear text overlap, horizontal clipping, broken-image placeholder or control containment defect observed in the inspected regions. Demonstration/provisional business content is visibly disclosed; no production-readiness conclusion is implied."},
+  "tiles": [
+    {
+      "tile": "38-y03000.jpg", "number": 38,
+      "source": "pages-page-health-and-visual-evidence--mobile-375/home.png",
+      "source_dimensions": [375,16095], "source_bounds": [0,3000,375,4000], "actually_seen": true,
+      "findings": [
+        {"type":"observation","tile_bounds":[16,0,359,154],"source_bounds":[16,3000,359,3154],"detail":"Tail of cakes/pastries promotion is cut by tile top; visible paragraph and Explore cakes & pastries link are readable. Boundary crop is not a defect."},
+        {"type":"observation","tile_bounds":[16,235,353,466],"source_bounds":[16,3235,353,3466],"detail":"Meet the favourites heading, illustrative-menu disclaimer and Explore everything button fit the mobile column."},
+        {"type":"observation","tile_bounds":[16,502,359,984],"source_bounds":[16,3502,359,3984],"detail":"Party Jollof Rice card has a loaded photograph, readable badges, N8,000 starting price and Choose button; no visible overlap."}
+      ]
+    },
+    {
+      "tile": "38-y04000.jpg", "number": 38,
+      "source": "pages-page-health-and-visual-evidence--mobile-375/home.png",
+      "source_dimensions": [375,16095], "source_bounds": [0,4000,375,5000], "actually_seen": true,
+      "findings": [
+        {"type":"observation","tile_bounds":[16,4,359,488],"source_bounds":[16,4004,359,4488],"detail":"Roasted Tomato Soup card: loaded photograph, readable status badges, description, N7,500 price and Add button; content stays inside rounded card."},
+        {"type":"observation","tile_bounds":[16,508,359,990],"source_bounds":[16,4508,359,4990],"detail":"Classic Sandwich Loaf card: photograph, badges, N2,500 starting price, Choose button and freshness note render without visible overlap or horizontal clipping."}
+      ]
+    },
+    {
+      "tile": "38-y05000.jpg", "number": 38,
+      "source": "pages-page-health-and-visual-evidence--mobile-375/home.png",
+      "source_dimensions": [375,16095], "source_bounds": [0,5000,375,6000], "actually_seen": true,
+      "findings": [
+        {"type":"observation","tile_bounds":[16,12,359,518],"source_bounds":[16,5012,359,5518],"detail":"Weekend Bread Box card: Bestseller/Limited badges, photograph, wrapped description, N11,000 price, Add control and advance-order note are legible and contained."},
+        {"type":"observation","tile_bounds":[0,566,375,1000],"source_bounds":[0,5566,375,6000],"detail":"Dark story section starts cleanly with loaded chef photograph and gold uppercase tagline. Following heading continues below tile boundary; no defect inferred from crop."}
+      ]
+    },
+    {
+      "tile": "38-y06000.jpg", "number": 38,
+      "source": "pages-page-health-and-visual-evidence--mobile-375/home.png",
+      "source_dimensions": [375,16095], "source_bounds": [0,6000,375,7000], "actually_seen": true,
+      "findings": [
+        {"type":"observation","tile_bounds":[16,0,354,402],"source_bounds":[16,6000,354,6402],"detail":"Dark story panel: More than a meal / A reason to gather heading, body, proposal disclaimer and A little about us button fit the column. Heading begins at tile boundary, not evidence of page clipping."},
+        {"type":"observation","tile_bounds":[16,507,359,1000],"source_bounds":[16,6507,359,7000],"detail":"Bread takes centre stage heading, wrapped copy and Visit the bread shop button are legible; sandwich-loaf photograph and badges render below. No visible overlap."}
+      ]
+    },
+    {
+      "tile": "38-y07000.jpg", "number": 38,
+      "source": "pages-page-health-and-visual-evidence--mobile-375/home.png",
+      "source_dimensions": [375,16095], "source_bounds": [0,7000,375,8000], "actually_seen": true,
+      "findings": [
+        {"type":"observation","tile_bounds":[16,0,359,256],"source_bounds":[16,7000,359,7256],"detail":"Continuation of Classic Sandwich Loaf card: description, N2,500 starting price, Choose control and freshness note are contained and readable."},
+        {"type":"observation","tile_bounds":[16,281,359,763],"source_bounds":[16,7281,359,7763],"detail":"Golden Seeded Loaf card displays loaded seeded-bread photograph, availability badge, description, N3,500 price and Add control with no visible layout defect."},
+        {"type":"observation","tile_bounds":[16,788,359,1000],"source_bounds":[16,7788,359,8000],"detail":"Next round-loaf photograph and Available badge render correctly; card continues below tile."}
+      ]
+    },
+    {
+      "tile": "38-y08000.jpg", "number": 38,
+      "source": "pages-page-health-and-visual-evidence--mobile-375/home.png",
+      "source_dimensions": [375,16095], "source_bounds": [0,8000,375,9000], "actually_seen": true,
+      "findings": [
+        {"type":"observation","tile_bounds":[16,0,359,270],"source_bounds":[16,8000,359,8270],"detail":"Rustic Round Loaf card continuation has legible name, description, N3,200 price, Add button and slicing note; no overlap."},
+        {"type":"observation","tile_bounds":[16,369,355,599],"source_bounds":[16,8369,355,8599],"detail":"Demonstration-kitchen eyebrow, Make a meal of it heading, wrapped paragraph and Browse the menu button fit within mobile margins."},
+        {"type":"observation","tile_bounds":[16,634,359,1000],"source_bounds":[16,8634,359,9000],"detail":"Party Jollof Rice photograph, status badges, category, title and description are visible and contained; lower card continues beyond tile."}
+      ]
+    },
+    {
+      "tile": "38-y09000.jpg", "number": 38,
+      "source": "pages-page-health-and-visual-evidence--mobile-375/home.png",
+      "source_dimensions": [375,16095], "source_bounds": [0,9000,375,10000], "actually_seen": true,
+      "findings": [
+        {"type":"observation","tile_bounds":[16,0,359,118],"source_bounds":[16,9000,359,9118],"detail":"Party Jollof Rice card footer shows N8,000 starting price, Choose button and made-to-order note without overlap."},
+        {"type":"observation","tile_bounds":[16,142,359,649],"source_bounds":[16,9142,359,9649],"detail":"Jollof & Grilled Fish card has a loaded food photograph, Limited badge, wrapped description, N9,500 price and Add control; all fit within card."},
+        {"type":"observation","tile_bounds":[16,674,359,1000],"source_bounds":[16,9674,359,10000],"detail":"Grilled Chicken & Couscous card photograph, Available badge and title render; card continues below tile boundary."}
+      ]
+    },
+    {
+      "tile": "38-y10000.jpg", "number": 38,
+      "source": "pages-page-health-and-visual-evidence--mobile-375/home.png",
+      "source_dimensions": [375,16095], "source_bounds": [0,10000,375,11000], "actually_seen": true,
+      "findings": [
+        {"type":"observation","tile_bounds":[16,0,359,180],"source_bounds":[16,10000,359,10180],"detail":"Chicken/couscous card continuation shows readable wrapped copy, N9,000 price, Add control and made-to-order note."},
+        {"type":"observation","tile_bounds":[16,278,355,509],"source_bounds":[16,10278,355,10509],"detail":"Life is sweeter together heading, explanatory copy and Explore cakes & pastries button fit the viewport without overlap."},
+        {"type":"observation","tile_bounds":[16,545,359,1000],"source_bounds":[16,10545,359,11000],"detail":"Sprinkle Celebration Cake photograph, Bestseller/Available badges, name, description and N45,000 starting price render. Choose button crosses tile bottom; boundary crop is not a page defect."}
+      ]
+    },
+    {
+      "tile": "38-y11000.jpg", "number": 38,
+      "source": "pages-page-health-and-visual-evidence--mobile-375/home.png",
+      "source_dimensions": [375,16095], "source_bounds": [0,11000,375,12000], "actually_seen": true,
+      "findings": [
+        {"type":"observation","tile_bounds":[16,0,359,51],"source_bounds":[16,11000,359,11051],"detail":"Previous cake card footer continues at tile top; Sample starting price note is readable."},
+        {"type":"observation","tile_bounds":[16,76,359,583],"source_bounds":[16,11076,359,11583],"detail":"Chocolate Drip Cake card: loaded photograph, availability badge, wrapped description, N55,000 starting price, Choose button and sample-price note render cleanly."},
+        {"type":"observation","tile_bounds":[16,608,359,1000],"source_bounds":[16,11608,359,12000],"detail":"Red Velvet Layer Cake photograph, availability badge, category, title and description fit within card; pricing continues in next tile."}
+      ]
+    },
+    {
+      "tile": "38-y12000.jpg", "number": 38,
+      "source": "pages-page-health-and-visual-evidence--mobile-375/home.png",
+      "source_dimensions": [375,16095], "source_bounds": [0,12000,375,13000], "actually_seen": true,
+      "findings": [
+        {"type":"observation","tile_bounds":[16,0,359,90],"source_bounds":[16,12000,359,12090],"detail":"Red Velvet Layer Cake footer shows N50,000 starting price, Choose control and sample-price note; no visible overlap."},
+        {"type":"observation","tile_bounds":[16,170,359,690],"source_bounds":[16,12170,359,12690],"detail":"A bigger table? We're listening promotion has readable wrapped heading/copy, vertically stacked Plan something special and Explore the bread collection buttons, and a local-only enquiry disclaimer. Controls remain contained."},
+        {"type":"observation","tile_bounds":[16,690,359,979],"source_bounds":[16,12690,359,12979],"detail":"Promotion food photograph loads with rounded bottom corners and clean alignment to the panel above."}
+      ]
+    },
+    {
+      "tile": "38-y13000.jpg", "number": 38,
+      "source": "pages-page-health-and-visual-evidence--mobile-375/home.png",
+      "source_dimensions": [375,16095], "source_bounds": [0,13000,375,14000], "actually_seen": true,
+      "findings": [
+        {"type":"observation","tile_bounds":[16,60,353,223],"source_bounds":[16,13060,353,13223],"detail":"Good things, without the fuss heading and no-account/payment/real-order disclaimer wrap cleanly within mobile margins."},
+        {"type":"observation","tile_bounds":[16,270,359,517],"source_bounds":[16,13270,359,13517],"detail":"Step 01 Find your favourites card: bag icon, number, heading and body are separated and legible."},
+        {"type":"observation","tile_bounds":[16,549,359,766],"source_bounds":[16,13549,359,13766],"detail":"Step 02 Choose how to enjoy card: truck icon, number, heading and collection/delivery text fit without overlap."},
+        {"type":"observation","tile_bounds":[16,798,359,1000],"source_bounds":[16,13798,359,14000],"detail":"Step 03 Make it a warm moment card: heart icon, number, heading and demonstration-order text render cleanly; card continues below tile."}
+      ]
+    },
+    {
+      "tile": "38-y14000.jpg", "number": 38,
+      "source": "pages-page-health-and-visual-evidence--mobile-375/home.png",
+      "source_dimensions": [375,16095], "source_bounds": [0,14000,375,15000], "actually_seen": true,
+      "findings": [
+        {"type":"observation","tile_bounds":[16,115,359,299],"source_bounds":[16,14115,359,14299],"detail":"Your table awaits section and Contact & location link are readable. Copy explicitly says exact location and official details await confirmation; this is visible provisional content, not a rendering defect."},
+        {"type":"observation","tile_bounds":[16,347,359,570],"source_bounds":[16,14347,359,14570],"detail":"Opening hours rows align day labels left and times right without overlap. Demonstration-hours disclaimer is visible underneath."},
+        {"type":"observation","tile_bounds":[16,618,359,879],"source_bounds":[16,14618,359,14879],"detail":"A preview, made for you disclosure card fits the column; demonstration-content explanation and red fictitious-details warning are legible."},
+        {"type":"observation","tile_bounds":[0,927,375,1000],"source_bounds":[0,14927,375,15000],"detail":"Dark footer begins cleanly; only top of footer branding is within this tile. Remaining footer is outside the requested inspection scope."}
+      ]
+    }
+  ],
+  "limitations": ["Static visual review only; interactions and runtime behavior not tested."]
+}

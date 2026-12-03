@@ -1,0 +1,72 @@
+{
+  "batch": "batch-08.json",
+  "status": "complete",
+  "expected_tiles": 12,
+  "seen_tiles": 12,
+  "completed_groups": 4,
+  "method": "Visual inspection of exactly the 12 manifest-listed native JPEGs using read_file, three images per group; review saved immediately after each group. No other images opened. No browser, build, tests or app edits.",
+  "coordinates": "Approximate source-image pixels; boxes are [x1,y1,x2,y2], with exclusive upper bounds. Tile y offsets come from filenames. Tile-edge cuts are not treated as page defects.",
+  "summary": {
+    "obvious_layout_defects": 0,
+    "potential_low_severity_contrast_instances": 3,
+    "notes": "Footer legal text appears faint in tablet home, desktop About and mobile About. Contrast ratios were not measured. Desktop About Saturday hours have an awkward but contained wrap. No obvious horizontal clipping, broken image or unintended content overlap in the inspected regions. Coverage is restricted to these tiles, not all source pages."
+  },
+  "tiles": [
+    {"number":39,"source":"pages-page-health-and-visual-evidence--tablet-768/home.png","tile":"39-y10000.jpg","seen":true,"group":1,"source_region":[0,10000,768,11000],"findings":[
+      {"type":"observation","box":[24,10059,364,10321],"detail":"Preview disclaimer card is readable and contained; fictitious-details warning wraps cleanly. Right side of section is largely empty, but no collision is visible."},
+      {"type":"observation","box":[0,10385,768,11000],"detail":"Dark footer has clear brand/title and three separated link/contact columns. Contact placeholders wrap within their column; hours continue beyond tile boundary."}
+    ]},
+    {"number":39,"source":"pages-page-health-and-visual-evidence--tablet-768/home.png","tile":"39-y11000.jpg","seen":true,"group":1,"source_region":[0,11000,768,11213],"findings":[
+      {"type":"observation","box":[553,11000,744,11072],"detail":"Hours continuation and sample-hours disclaimer stay inside footer; top-edge cut is tile seam."},
+      {"type":"potential_issue","severity":"low","box":[24,11155,744,11176],"detail":"Copyright and no-transmission legal text appear faint against dark footer. Visual contrast concern only; ratio not measured. Both lines fit without overlap."}
+    ]},
+    {"number":40,"source":"pages-page-health-and-visual-evidence-about-desktop-1440/about.png","tile":"40-y00000.jpg","seen":true,"group":1,"source_region":[0,0,1440,1000],"findings":[
+      {"type":"observation","box":[131,0,1309,119],"detail":"Demo strip, logo, desktop navigation, active Our Story underline, custom-order control and bag icon are aligned and unobstructed."},
+      {"type":"observation","box":[131,198,1309,798],"detail":"Three-line hero heading, description and CTA fit left column. Bread image renders in rounded right panel; caption intentionally overlaps lower-left image edge without covering heading or CTA."},
+      {"type":"observation","box":[0,879,1440,1000],"detail":"Story section begins cleanly; text continues below tile seam. No obvious overflow, broken image or unintended overlap."}
+    ]},
+    {"number":40,"source":"pages-page-health-and-visual-evidence-about-desktop-1440/about.png","tile":"40-y01000.jpg","seen":true,"group":2,"source_region":[0,1000,1440,2000],"findings":[
+      {"type":"observation","box":[132,1000,1308,1436],"detail":"Two-column story section, draft disclosure and inset note remain separated and readable. Heading and paragraph continuation at top are tile seams."},
+      {"type":"observation","box":[132,1597,1308,2000],"detail":"Demonstration heading fits; three evenly aligned cards have clear icons, titles, descriptions and links. Rounded card bottoms continue into next tile; no apparent horizontal overflow."}
+    ]},
+    {"number":40,"source":"pages-page-health-and-visual-evidence-about-desktop-1440/about.png","tile":"40-y02000.jpg","seen":true,"group":2,"source_region":[0,2000,1440,2954],"findings":[
+      {"type":"observation","box":[132,2090,1308,2336],"detail":"Dark enquiry CTA panel has generous separation between heading/body and right-aligned button; no collision."},
+      {"type":"observation","box":[132,2497,1308,2812],"detail":"Footer columns fit with readable links. Saturday hours wrap PM onto a separate line, an awkward but contained wrap."},
+      {"type":"potential_issue","severity":"low","box":[132,2896,1308,2916],"detail":"Copyright and no-transmission footer legal text are visually faint. Contrast ratio not measured; no clipping or overlap."}
+    ]},
+    {"number":41,"source":"pages-page-health-and-visual-evidence-about-mobile-375/about.png","tile":"41-y00000.jpg","seen":true,"group":2,"source_region":[0,0,375,1000],"findings":[
+      {"type":"observation","box":[0,0,375,109],"detail":"Demo strip and mobile header fit; logo, bag and menu icons are distinct and separated."},
+      {"type":"observation","box":[16,158,359,586],"detail":"Hero headline fits three lines, with final red line near right inset but not clipped. Description, tagline and CTA wrap or fit cleanly."},
+      {"type":"observation","box":[16,625,359,1000],"detail":"Bread photo renders below text with rounded arch; caption overlays lower-left image area and wraps its title to two lines. Caption continues at tile seam; no confirmed defect."}
+    ]},
+    {"number":41,"source":"pages-page-health-and-visual-evidence-about-mobile-375/about.png","tile":"41-y01000.jpg","seen":true,"group":3,"source_region":[0,1000,375,2000],"findings":[
+      {"type":"observation","box":[16,1000,308,1014],"detail":"Hero caption closes cleanly across previous tile seam."},
+      {"type":"observation","box":[16,1112,359,1471],"detail":"Story heading wraps to two lines with consistent side insets. Draft disclosure card contains all text without overflow."},
+      {"type":"observation","box":[16,1510,359,2000],"detail":"Single-column story paragraphs retain readable line spacing and margins; final paragraph continues below tile seam. No visible overlap or horizontal clipping."}
+    ]},
+    {"number":41,"source":"pages-page-health-and-visual-evidence-about-mobile-375/about.png","tile":"41-y02000.jpg","seen":true,"group":3,"source_region":[0,2000,375,3000],"findings":[
+      {"type":"observation","box":[16,2000,359,2259],"detail":"Story continuation and red-rule inset note wrap cleanly with no overlapping content."},
+      {"type":"observation","box":[16,2357,359,2801],"detail":"Demonstration heading wraps to two lines; first full-width card has contained icon, number, title, description and link."},
+      {"type":"observation","box":[16,2821,359,3000],"detail":"Second card stacks with clear gap; its continuation beyond bottom is a tile seam, not clipped page content."}
+    ]},
+    {"number":41,"source":"pages-page-health-and-visual-evidence-about-mobile-375/about.png","tile":"41-y03000.jpg","seen":true,"group":3,"source_region":[0,3000,375,4000],"findings":[
+      {"type":"observation","box":[16,3000,359,3438],"detail":"Second card finishes with visible menu link. Third card is fully contained with clear title, description and cakes link; consistent rounded borders and gaps."},
+      {"type":"observation","box":[16,3485,359,3892],"detail":"Dark enquiry panel stacks two-line headline, body and button with ample padding; all text fits and button is unobstructed."},
+      {"type":"observation","box":[0,3939,375,4000],"detail":"Clean transition into dark footer; no visible layout defect."}
+    ]},
+    {"number":41,"source":"pages-page-health-and-visual-evidence-about-mobile-375/about.png","tile":"41-y04000.jpg","seen":true,"group":4,"source_region":[0,4000,375,5000],"findings":[
+      {"type":"observation","box":[16,4000,359,4238],"detail":"Footer logo, two-line tagline and descriptive copy fit within mobile insets."},
+      {"type":"observation","box":[16,4293,359,4918],"detail":"Shop, D Sams and Visit & Enquire sections stack cleanly. Links, contact placeholders and full weekly hours are contained, with no overlap or horizontal overflow."},
+      {"type":"observation","box":[16,4973,359,4976],"detail":"Footer divider is contained; legal copy follows in next tile."}
+    ]},
+    {"number":41,"source":"pages-page-health-and-visual-evidence-about-mobile-375/about.png","tile":"41-y05000.jpg","seen":true,"group":4,"source_region":[0,5000,375,5107],"findings":[
+      {"type":"potential_issue","severity":"low","box":[16,5003,359,5065],"detail":"Copyright and no-transmission legal copy appear faint against dark background. Disclaimer wraps to two lines and remains fully visible; visual contrast concern only, ratio not measured."},
+      {"type":"observation","box":[0,5065,375,5107],"detail":"Bottom padding remains after legal text; no page-bottom clipping visible."}
+    ]},
+    {"number":42,"source":"pages-page-health-and-visual-evidence-about-tablet-768/about.png","tile":"42-y00000.jpg","seen":true,"group":4,"source_region":[0,0,768,1000],"findings":[
+      {"type":"observation","box":[0,0,768,119],"detail":"Demo message and badge fit the top strip. Tablet header logo, bag and hamburger are aligned and separated."},
+      {"type":"observation","box":[24,184,744,615],"detail":"Hero heading fits three lines; description wraps to two lines and tagline/CTA are clear. No text collision or horizontal clipping."},
+      {"type":"observation","box":[56,655,744,1000],"detail":"Large rounded bread image renders below text and continues beyond tile boundary. Image left inset is larger than text inset, with no visible overlap or broken asset. Remainder of tablet page is outside this batch."}
+    ]}
+  ]
+}

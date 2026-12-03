@@ -1,0 +1,1367 @@
+[
+  {
+    "number": 25,
+    "path": "ordering-real-cross-catego-f68c3-ion-confirmation-and-reload-tablet-768/collection-cart.png",
+    "source": "qa-evidence-2026-12-01-controlled/prior/test-results/ordering-real-cross-catego-f68c3-ion-confirmation-and-reload-tablet-768/collection-cart.png",
+    "width": 768,
+    "height": 2463,
+    "viewport": {
+      "project": "tablet-768",
+      "width": 768,
+      "height": null
+    },
+    "tiles": [
+      {
+        "file": "25-tile-01.png",
+        "x": 0,
+        "y": 0,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "file": "25-tile-02.png",
+        "x": 0,
+        "y": 1000,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "file": "25-tile-03.png",
+        "x": 0,
+        "y": 2000,
+        "width": 768,
+        "height": 463
+      }
+    ]
+  },
+  {
+    "number": 26,
+    "path": "ordering-real-cross-catego-f68c3-ion-confirmation-and-reload-tablet-768/collection-checkout.png",
+    "source": "qa-evidence-2026-12-01-controlled/prior/test-results/ordering-real-cross-catego-f68c3-ion-confirmation-and-reload-tablet-768/collection-checkout.png",
+    "width": 768,
+    "height": 3626,
+    "viewport": {
+      "project": "tablet-768",
+      "width": 768,
+      "height": null
+    },
+    "tiles": [
+      {
+        "file": "26-tile-01.png",
+        "x": 0,
+        "y": 0,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "file": "26-tile-02.png",
+        "x": 0,
+        "y": 1000,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "file": "26-tile-03.png",
+        "x": 0,
+        "y": 2000,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "file": "26-tile-04.png",
+        "x": 0,
+        "y": 3000,
+        "width": 768,
+        "height": 626
+      }
+    ]
+  },
+  {
+    "number": 27,
+    "path": "ordering-real-cross-catego-f68c3-ion-confirmation-and-reload-tablet-768/collection-confirmation.png",
+    "source": "qa-evidence-2026-12-01-controlled/prior/test-results/ordering-real-cross-catego-f68c3-ion-confirmation-and-reload-tablet-768/collection-confirmation.png",
+    "width": 768,
+    "height": 3937,
+    "viewport": {
+      "project": "tablet-768",
+      "width": 768,
+      "height": null
+    },
+    "tiles": [
+      {
+        "file": "27-tile-01.png",
+        "x": 0,
+        "y": 0,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "file": "27-tile-02.png",
+        "x": 0,
+        "y": 1000,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "file": "27-tile-03.png",
+        "x": 0,
+        "y": 2000,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "file": "27-tile-04.png",
+        "x": 0,
+        "y": 3000,
+        "width": 768,
+        "height": 937
+      }
+    ]
+  },
+  {
+    "number": 28,
+    "path": "ordering-real-cross-catego-f68c3-ion-confirmation-and-reload-tablet-768/collection-review.png",
+    "source": "qa-evidence-2026-12-01-controlled/prior/test-results/ordering-real-cross-catego-f68c3-ion-confirmation-and-reload-tablet-768/collection-review.png",
+    "width": 768,
+    "height": 3411,
+    "viewport": {
+      "project": "tablet-768",
+      "width": 768,
+      "height": null
+    },
+    "tiles": [
+      {
+        "file": "28-tile-01.png",
+        "x": 0,
+        "y": 0,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "file": "28-tile-02.png",
+        "x": 0,
+        "y": 1000,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "file": "28-tile-03.png",
+        "x": 0,
+        "y": 2000,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "file": "28-tile-04.png",
+        "x": 0,
+        "y": 3000,
+        "width": 768,
+        "height": 411
+      }
+    ]
+  },
+  {
+    "number": 29,
+    "path": "pages-every-catalogue-prod-c805a--and-correct-purchase-state-mobile-375/butter-croissants.png",
+    "source": "qa-evidence-2026-12-01-controlled/prior/test-results/pages-every-catalogue-prod-c805a--and-correct-purchase-state-mobile-375/butter-croissants.png",
+    "width": 375,
+    "height": 5203,
+    "viewport": {
+      "project": "mobile-375",
+      "width": 375,
+      "height": null
+    },
+    "tiles": [
+      {
+        "file": "29-tile-01.png",
+        "x": 0,
+        "y": 0,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "file": "29-tile-02.png",
+        "x": 0,
+        "y": 1000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "file": "29-tile-03.png",
+        "x": 0,
+        "y": 2000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "file": "29-tile-04.png",
+        "x": 0,
+        "y": 3000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "file": "29-tile-05.png",
+        "x": 0,
+        "y": 4000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "file": "29-tile-06.png",
+        "x": 0,
+        "y": 5000,
+        "width": 375,
+        "height": 203
+      }
+    ]
+  },
+  {
+    "number": 30,
+    "path": "pages-every-catalogue-prod-c805a--and-correct-purchase-state-mobile-375/party-jollof-rice.png",
+    "source": "qa-evidence-2026-12-01-controlled/prior/test-results/pages-every-catalogue-prod-c805a--and-correct-purchase-state-mobile-375/party-jollof-rice.png",
+    "width": 375,
+    "height": 5479,
+    "viewport": {
+      "project": "mobile-375",
+      "width": 375,
+      "height": null
+    },
+    "tiles": [
+      {
+        "file": "30-tile-01.png",
+        "x": 0,
+        "y": 0,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "file": "30-tile-02.png",
+        "x": 0,
+        "y": 1000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "file": "30-tile-03.png",
+        "x": 0,
+        "y": 2000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "file": "30-tile-04.png",
+        "x": 0,
+        "y": 3000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "file": "30-tile-05.png",
+        "x": 0,
+        "y": 4000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "file": "30-tile-06.png",
+        "x": 0,
+        "y": 5000,
+        "width": 375,
+        "height": 479
+      }
+    ]
+  },
+  {
+    "number": 31,
+    "path": "pages-every-catalogue-prod-c805a--and-correct-purchase-state-mobile-375/wedding-and-event-cake.png",
+    "source": "qa-evidence-2026-12-01-controlled/prior/test-results/pages-every-catalogue-prod-c805a--and-correct-purchase-state-mobile-375/wedding-and-event-cake.png",
+    "width": 375,
+    "height": 5247,
+    "viewport": {
+      "project": "mobile-375",
+      "width": 375,
+      "height": null
+    },
+    "tiles": [
+      {
+        "file": "31-tile-01.png",
+        "x": 0,
+        "y": 0,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "file": "31-tile-02.png",
+        "x": 0,
+        "y": 1000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "file": "31-tile-03.png",
+        "x": 0,
+        "y": 2000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "file": "31-tile-04.png",
+        "x": 0,
+        "y": 3000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "file": "31-tile-05.png",
+        "x": 0,
+        "y": 4000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "file": "31-tile-06.png",
+        "x": 0,
+        "y": 5000,
+        "width": 375,
+        "height": 247
+      }
+    ]
+  },
+  {
+    "number": 32,
+    "path": "pages-every-catalogue-prod-c805a--and-correct-purchase-state-tablet-768/butter-croissants.png",
+    "source": "qa-evidence-2026-12-01-controlled/prior/test-results/pages-every-catalogue-prod-c805a--and-correct-purchase-state-tablet-768/butter-croissants.png",
+    "width": 768,
+    "height": 4014,
+    "viewport": {
+      "project": "tablet-768",
+      "width": 768,
+      "height": null
+    },
+    "tiles": [
+      {
+        "file": "32-tile-01.png",
+        "x": 0,
+        "y": 0,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "file": "32-tile-02.png",
+        "x": 0,
+        "y": 1000,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "file": "32-tile-03.png",
+        "x": 0,
+        "y": 2000,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "file": "32-tile-04.png",
+        "x": 0,
+        "y": 3000,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "file": "32-tile-05.png",
+        "x": 0,
+        "y": 4000,
+        "width": 768,
+        "height": 14
+      }
+    ]
+  },
+  {
+    "number": 33,
+    "path": "pages-every-catalogue-prod-c805a--and-correct-purchase-state-tablet-768/party-jollof-rice.png",
+    "source": "qa-evidence-2026-12-01-controlled/prior/test-results/pages-every-catalogue-prod-c805a--and-correct-purchase-state-tablet-768/party-jollof-rice.png",
+    "width": 768,
+    "height": 4192,
+    "viewport": {
+      "project": "tablet-768",
+      "width": 768,
+      "height": null
+    },
+    "tiles": [
+      {
+        "file": "33-tile-01.png",
+        "x": 0,
+        "y": 0,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "file": "33-tile-02.png",
+        "x": 0,
+        "y": 1000,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "file": "33-tile-03.png",
+        "x": 0,
+        "y": 2000,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "file": "33-tile-04.png",
+        "x": 0,
+        "y": 3000,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "file": "33-tile-05.png",
+        "x": 0,
+        "y": 4000,
+        "width": 768,
+        "height": 192
+      }
+    ]
+  },
+  {
+    "number": 34,
+    "path": "pages-every-catalogue-prod-c805a--and-correct-purchase-state-tablet-768/wedding-and-event-cake.png",
+    "source": "qa-evidence-2026-12-01-controlled/prior/test-results/pages-every-catalogue-prod-c805a--and-correct-purchase-state-tablet-768/wedding-and-event-cake.png",
+    "width": 768,
+    "height": 3898,
+    "viewport": {
+      "project": "tablet-768",
+      "width": 768,
+      "height": null
+    },
+    "tiles": [
+      {
+        "file": "34-tile-01.png",
+        "x": 0,
+        "y": 0,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "file": "34-tile-02.png",
+        "x": 0,
+        "y": 1000,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "file": "34-tile-03.png",
+        "x": 0,
+        "y": 2000,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "file": "34-tile-04.png",
+        "x": 0,
+        "y": 3000,
+        "width": 768,
+        "height": 898
+      }
+    ]
+  },
+  {
+    "number": 35,
+    "path": "pages-page-health-and-visu-47679-onfirmation-DS-DEMO-MISSING-mobile-375/order-confirmation-DS-DEMO-MISSING.png",
+    "source": "qa-evidence-2026-12-01-controlled/prior/test-results/pages-page-health-and-visu-47679-onfirmation-DS-DEMO-MISSING-mobile-375/order-confirmation-DS-DEMO-MISSING.png",
+    "width": 375,
+    "height": 2815,
+    "viewport": {
+      "project": "mobile-375",
+      "width": 375,
+      "height": null
+    },
+    "tiles": [
+      {
+        "file": "35-tile-01.png",
+        "x": 0,
+        "y": 0,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "file": "35-tile-02.png",
+        "x": 0,
+        "y": 1000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "file": "35-tile-03.png",
+        "x": 0,
+        "y": 2000,
+        "width": 375,
+        "height": 815
+      }
+    ]
+  },
+  {
+    "number": 36,
+    "path": "pages-page-health-and-visu-47679-onfirmation-DS-DEMO-MISSING-tablet-768/order-confirmation-DS-DEMO-MISSING.png",
+    "source": "qa-evidence-2026-12-01-controlled/prior/test-results/pages-page-health-and-visu-47679-onfirmation-DS-DEMO-MISSING-tablet-768/order-confirmation-DS-DEMO-MISSING.png",
+    "width": 768,
+    "height": 2177,
+    "viewport": {
+      "project": "tablet-768",
+      "width": 768,
+      "height": null
+    },
+    "tiles": [
+      {
+        "file": "36-tile-01.png",
+        "x": 0,
+        "y": 0,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "file": "36-tile-02.png",
+        "x": 0,
+        "y": 1000,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "file": "36-tile-03.png",
+        "x": 0,
+        "y": 2000,
+        "width": 768,
+        "height": 177
+      }
+    ]
+  },
+  {
+    "number": 37,
+    "path": "pages-page-health-and-visual-evidence--desktop-1440/home.png",
+    "source": "qa-evidence-2026-12-01-controlled/prior/test-results/pages-page-health-and-visual-evidence--desktop-1440/home.png",
+    "width": 1440,
+    "height": 7780,
+    "viewport": {
+      "project": "desktop-1440",
+      "width": 1440,
+      "height": null
+    },
+    "tiles": [
+      {
+        "file": "37-tile-01.png",
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1000
+      },
+      {
+        "file": "37-tile-02.png",
+        "x": 0,
+        "y": 1000,
+        "width": 1440,
+        "height": 1000
+      },
+      {
+        "file": "37-tile-03.png",
+        "x": 0,
+        "y": 2000,
+        "width": 1440,
+        "height": 1000
+      },
+      {
+        "file": "37-tile-04.png",
+        "x": 0,
+        "y": 3000,
+        "width": 1440,
+        "height": 1000
+      },
+      {
+        "file": "37-tile-05.png",
+        "x": 0,
+        "y": 4000,
+        "width": 1440,
+        "height": 1000
+      },
+      {
+        "file": "37-tile-06.png",
+        "x": 0,
+        "y": 5000,
+        "width": 1440,
+        "height": 1000
+      },
+      {
+        "file": "37-tile-07.png",
+        "x": 0,
+        "y": 6000,
+        "width": 1440,
+        "height": 1000
+      },
+      {
+        "file": "37-tile-08.png",
+        "x": 0,
+        "y": 7000,
+        "width": 1440,
+        "height": 780
+      }
+    ]
+  },
+  {
+    "number": 38,
+    "path": "pages-page-health-and-visual-evidence--mobile-375/home.png",
+    "source": "qa-evidence-2026-12-01-controlled/prior/test-results/pages-page-health-and-visual-evidence--mobile-375/home.png",
+    "width": 375,
+    "height": 16095,
+    "viewport": {
+      "project": "mobile-375",
+      "width": 375,
+      "height": null
+    },
+    "tiles": [
+      {
+        "file": "38-tile-01.png",
+        "x": 0,
+        "y": 0,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "file": "38-tile-02.png",
+        "x": 0,
+        "y": 1000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "file": "38-tile-03.png",
+        "x": 0,
+        "y": 2000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "file": "38-tile-04.png",
+        "x": 0,
+        "y": 3000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "file": "38-tile-05.png",
+        "x": 0,
+        "y": 4000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "file": "38-tile-06.png",
+        "x": 0,
+        "y": 5000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "file": "38-tile-07.png",
+        "x": 0,
+        "y": 6000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "file": "38-tile-08.png",
+        "x": 0,
+        "y": 7000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "file": "38-tile-09.png",
+        "x": 0,
+        "y": 8000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "file": "38-tile-10.png",
+        "x": 0,
+        "y": 9000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "file": "38-tile-11.png",
+        "x": 0,
+        "y": 10000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "file": "38-tile-12.png",
+        "x": 0,
+        "y": 11000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "file": "38-tile-13.png",
+        "x": 0,
+        "y": 12000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "file": "38-tile-14.png",
+        "x": 0,
+        "y": 13000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "file": "38-tile-15.png",
+        "x": 0,
+        "y": 14000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "file": "38-tile-16.png",
+        "x": 0,
+        "y": 15000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "file": "38-tile-17.png",
+        "x": 0,
+        "y": 16000,
+        "width": 375,
+        "height": 95
+      }
+    ]
+  },
+  {
+    "number": 39,
+    "path": "pages-page-health-and-visual-evidence--tablet-768/home.png",
+    "source": "qa-evidence-2026-12-01-controlled/prior/test-results/pages-page-health-and-visual-evidence--tablet-768/home.png",
+    "width": 768,
+    "height": 11213,
+    "viewport": {
+      "project": "tablet-768",
+      "width": 768,
+      "height": null
+    },
+    "tiles": [
+      {
+        "file": "39-tile-01.png",
+        "x": 0,
+        "y": 0,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "file": "39-tile-02.png",
+        "x": 0,
+        "y": 1000,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "file": "39-tile-03.png",
+        "x": 0,
+        "y": 2000,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "file": "39-tile-04.png",
+        "x": 0,
+        "y": 3000,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "file": "39-tile-05.png",
+        "x": 0,
+        "y": 4000,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "file": "39-tile-06.png",
+        "x": 0,
+        "y": 5000,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "file": "39-tile-07.png",
+        "x": 0,
+        "y": 6000,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "file": "39-tile-08.png",
+        "x": 0,
+        "y": 7000,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "file": "39-tile-09.png",
+        "x": 0,
+        "y": 8000,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "file": "39-tile-10.png",
+        "x": 0,
+        "y": 9000,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "file": "39-tile-11.png",
+        "x": 0,
+        "y": 10000,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "file": "39-tile-12.png",
+        "x": 0,
+        "y": 11000,
+        "width": 768,
+        "height": 213
+      }
+    ]
+  },
+  {
+    "number": 40,
+    "path": "pages-page-health-and-visual-evidence-about-desktop-1440/about.png",
+    "source": "qa-evidence-2026-12-01-controlled/prior/test-results/pages-page-health-and-visual-evidence-about-desktop-1440/about.png",
+    "width": 1440,
+    "height": 2954,
+    "viewport": {
+      "project": "desktop-1440",
+      "width": 1440,
+      "height": null
+    },
+    "tiles": [
+      {
+        "file": "40-tile-01.png",
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1000
+      },
+      {
+        "file": "40-tile-02.png",
+        "x": 0,
+        "y": 1000,
+        "width": 1440,
+        "height": 1000
+      },
+      {
+        "file": "40-tile-03.png",
+        "x": 0,
+        "y": 2000,
+        "width": 1440,
+        "height": 954
+      }
+    ]
+  },
+  {
+    "number": 41,
+    "path": "pages-page-health-and-visual-evidence-about-mobile-375/about.png",
+    "source": "qa-evidence-2026-12-01-controlled/prior/test-results/pages-page-health-and-visual-evidence-about-mobile-375/about.png",
+    "width": 375,
+    "height": 5107,
+    "viewport": {
+      "project": "mobile-375",
+      "width": 375,
+      "height": null
+    },
+    "tiles": [
+      {
+        "file": "41-tile-01.png",
+        "x": 0,
+        "y": 0,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "file": "41-tile-02.png",
+        "x": 0,
+        "y": 1000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "file": "41-tile-03.png",
+        "x": 0,
+        "y": 2000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "file": "41-tile-04.png",
+        "x": 0,
+        "y": 3000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "file": "41-tile-05.png",
+        "x": 0,
+        "y": 4000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "file": "41-tile-06.png",
+        "x": 0,
+        "y": 5000,
+        "width": 375,
+        "height": 107
+      }
+    ]
+  },
+  {
+    "number": 42,
+    "path": "pages-page-health-and-visual-evidence-about-tablet-768/about.png",
+    "source": "qa-evidence-2026-12-01-controlled/prior/test-results/pages-page-health-and-visual-evidence-about-tablet-768/about.png",
+    "width": 768,
+    "height": 4258,
+    "viewport": {
+      "project": "tablet-768",
+      "width": 768,
+      "height": null
+    },
+    "tiles": [
+      {
+        "file": "42-tile-01.png",
+        "x": 0,
+        "y": 0,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "file": "42-tile-02.png",
+        "x": 0,
+        "y": 1000,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "file": "42-tile-03.png",
+        "x": 0,
+        "y": 2000,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "file": "42-tile-04.png",
+        "x": 0,
+        "y": 3000,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "file": "42-tile-05.png",
+        "x": 0,
+        "y": 4000,
+        "width": 768,
+        "height": 258
+      }
+    ]
+  },
+  {
+    "number": 43,
+    "path": "pages-page-health-and-visual-evidence-bakery-desktop-1440/bakery.png",
+    "source": "qa-evidence-2026-12-01-controlled/prior/test-results/pages-page-health-and-visual-evidence-bakery-desktop-1440/bakery.png",
+    "width": 1440,
+    "height": 4828,
+    "viewport": {
+      "project": "desktop-1440",
+      "width": 1440,
+      "height": null
+    },
+    "tiles": [
+      {
+        "file": "43-tile-01.png",
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1000
+      },
+      {
+        "file": "43-tile-02.png",
+        "x": 0,
+        "y": 1000,
+        "width": 1440,
+        "height": 1000
+      },
+      {
+        "file": "43-tile-03.png",
+        "x": 0,
+        "y": 2000,
+        "width": 1440,
+        "height": 1000
+      },
+      {
+        "file": "43-tile-04.png",
+        "x": 0,
+        "y": 3000,
+        "width": 1440,
+        "height": 1000
+      },
+      {
+        "file": "43-tile-05.png",
+        "x": 0,
+        "y": 4000,
+        "width": 1440,
+        "height": 828
+      }
+    ]
+  },
+  {
+    "number": 44,
+    "path": "pages-page-health-and-visual-evidence-bakery-mobile-375/bakery.png",
+    "source": "qa-evidence-2026-12-01-controlled/prior/test-results/pages-page-health-and-visual-evidence-bakery-mobile-375/bakery.png",
+    "width": 375,
+    "height": 12623,
+    "viewport": {
+      "project": "mobile-375",
+      "width": 375,
+      "height": null
+    },
+    "tiles": [
+      {
+        "file": "44-tile-01.png",
+        "x": 0,
+        "y": 0,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "file": "44-tile-02.png",
+        "x": 0,
+        "y": 1000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "file": "44-tile-03.png",
+        "x": 0,
+        "y": 2000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "file": "44-tile-04.png",
+        "x": 0,
+        "y": 3000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "file": "44-tile-05.png",
+        "x": 0,
+        "y": 4000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "file": "44-tile-06.png",
+        "x": 0,
+        "y": 5000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "file": "44-tile-07.png",
+        "x": 0,
+        "y": 6000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "file": "44-tile-08.png",
+        "x": 0,
+        "y": 7000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "file": "44-tile-09.png",
+        "x": 0,
+        "y": 8000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "file": "44-tile-10.png",
+        "x": 0,
+        "y": 9000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "file": "44-tile-11.png",
+        "x": 0,
+        "y": 10000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "file": "44-tile-12.png",
+        "x": 0,
+        "y": 11000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "file": "44-tile-13.png",
+        "x": 0,
+        "y": 12000,
+        "width": 375,
+        "height": 623
+      }
+    ]
+  },
+  {
+    "number": 45,
+    "path": "pages-page-health-and-visual-evidence-bakery-tablet-768/bakery.png",
+    "source": "qa-evidence-2026-12-01-controlled/prior/test-results/pages-page-health-and-visual-evidence-bakery-tablet-768/bakery.png",
+    "width": 768,
+    "height": 7752,
+    "viewport": {
+      "project": "tablet-768",
+      "width": 768,
+      "height": null
+    },
+    "tiles": [
+      {
+        "file": "45-tile-01.png",
+        "x": 0,
+        "y": 0,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "file": "45-tile-02.png",
+        "x": 0,
+        "y": 1000,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "file": "45-tile-03.png",
+        "x": 0,
+        "y": 2000,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "file": "45-tile-04.png",
+        "x": 0,
+        "y": 3000,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "file": "45-tile-05.png",
+        "x": 0,
+        "y": 4000,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "file": "45-tile-06.png",
+        "x": 0,
+        "y": 5000,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "file": "45-tile-07.png",
+        "x": 0,
+        "y": 6000,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "file": "45-tile-08.png",
+        "x": 0,
+        "y": 7000,
+        "width": 768,
+        "height": 752
+      }
+    ]
+  },
+  {
+    "number": 46,
+    "path": "pages-page-health-and-visual-evidence-bread-desktop-1440/bread.png",
+    "source": "qa-evidence-2026-12-01-controlled/prior/test-results/pages-page-health-and-visual-evidence-bread-desktop-1440/bread.png",
+    "width": 1440,
+    "height": 3135,
+    "viewport": {
+      "project": "desktop-1440",
+      "width": 1440,
+      "height": null
+    },
+    "tiles": [
+      {
+        "file": "46-tile-01.png",
+        "x": 0,
+        "y": 0,
+        "width": 1440,
+        "height": 1000
+      },
+      {
+        "file": "46-tile-02.png",
+        "x": 0,
+        "y": 1000,
+        "width": 1440,
+        "height": 1000
+      },
+      {
+        "file": "46-tile-03.png",
+        "x": 0,
+        "y": 2000,
+        "width": 1440,
+        "height": 1000
+      },
+      {
+        "file": "46-tile-04.png",
+        "x": 0,
+        "y": 3000,
+        "width": 1440,
+        "height": 135
+      }
+    ]
+  },
+  {
+    "number": 47,
+    "path": "pages-page-health-and-visual-evidence-bread-mobile-375/bread.png",
+    "source": "qa-evidence-2026-12-01-controlled/prior/test-results/pages-page-health-and-visual-evidence-bread-mobile-375/bread.png",
+    "width": 375,
+    "height": 7070,
+    "viewport": {
+      "project": "mobile-375",
+      "width": 375,
+      "height": null
+    },
+    "tiles": [
+      {
+        "file": "47-tile-01.png",
+        "x": 0,
+        "y": 0,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "file": "47-tile-02.png",
+        "x": 0,
+        "y": 1000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "file": "47-tile-03.png",
+        "x": 0,
+        "y": 2000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "file": "47-tile-04.png",
+        "x": 0,
+        "y": 3000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "file": "47-tile-05.png",
+        "x": 0,
+        "y": 4000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "file": "47-tile-06.png",
+        "x": 0,
+        "y": 5000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "file": "47-tile-07.png",
+        "x": 0,
+        "y": 6000,
+        "width": 375,
+        "height": 1000
+      },
+      {
+        "file": "47-tile-08.png",
+        "x": 0,
+        "y": 7000,
+        "width": 375,
+        "height": 70
+      }
+    ]
+  },
+  {
+    "number": 48,
+    "path": "pages-page-health-and-visual-evidence-bread-tablet-768/bread.png",
+    "source": "qa-evidence-2026-12-01-controlled/prior/test-results/pages-page-health-and-visual-evidence-bread-tablet-768/bread.png",
+    "width": 768,
+    "height": 4942,
+    "viewport": {
+      "project": "tablet-768",
+      "width": 768,
+      "height": null
+    },
+    "tiles": [
+      {
+        "file": "48-tile-01.png",
+        "x": 0,
+        "y": 0,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "file": "48-tile-02.png",
+        "x": 0,
+        "y": 1000,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "file": "48-tile-03.png",
+        "x": 0,
+        "y": 2000,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "file": "48-tile-04.png",
+        "x": 0,
+        "y": 3000,
+        "width": 768,
+        "height": 1000
+      },
+      {
+        "file": "48-tile-05.png",
+        "x": 0,
+        "y": 4000,
+        "width": 768,
+        "height": 942
+      }
+    ]
+  }
+]

@@ -1,0 +1,43 @@
+{
+  "batch": "batch-21.json",
+  "status": "in_progress",
+  "method": "Visual inspection of listed full-resolution native JPEG tiles via read_file; no thumbnails, other images, browser, build, or source edits. Coordinates are source pixels, with exclusive right/bottom bounds. Findings apply only to visible regions.",
+  "listed_tile_count": 12,
+  "reviewed_tile_count": 3,
+  "groups_completed": 1,
+  "tiles": [
+    {
+      "tile": "68-y08000.jpg",
+      "number": 68,
+      "source": "pages-page-health-and-visual-evidence-restaurant-mobile-375/restaurant.png",
+      "source_dimensions": [375, 12930],
+      "coordinates": {"x": 0, "y": 8000, "right": 375, "bottom": 9000},
+      "actually_seen": true,
+      "findings": ["Avocado Toast & Fried Egg and Golden French Toast cards have readable names, descriptions, prices, service notes, and unobstructed Add buttons. Card gutters and spacing are consistent; no visible horizontal overflow or overlapping text."],
+      "tile_edge_cuts": ["Top cuts through the avocado-toast photograph; bottom cuts through the following potato-tray photograph. These are tile boundaries, not card clipping defects."],
+      "confirmed_defects": []
+    },
+    {
+      "tile": "68-y09000.jpg",
+      "number": 68,
+      "source": "pages-page-health-and-visual-evidence-restaurant-mobile-375/restaurant.png",
+      "source_dimensions": [375, 12930],
+      "coordinates": {"x": 0, "y": 9000, "right": 375, "bottom": 10000},
+      "actually_seen": true,
+      "findings": ["Golden Potato Bites and Fresh Orange Juice cards are consistently aligned. Descriptions wrap within their cards; prices, availability badge, service notes, and Add buttons remain readable and separated."],
+      "tile_edge_cuts": ["Potato-tray photograph continues from the previous tile at the top; this is not missing image content in the page."],
+      "confirmed_defects": []
+    },
+    {
+      "tile": "68-y10000.jpg",
+      "number": 68,
+      "source": "pages-page-health-and-visual-evidence-restaurant-mobile-375/restaurant.png",
+      "source_dimensions": [375, 12930],
+      "coordinates": {"x": 0, "y": 10000, "right": 375, "bottom": 11000},
+      "actually_seen": true,
+      "findings": ["Berry Smoothie and House Coffee cards show loaded photographs, readable headings and descriptions, and clear price/Add rows. No visible overlap or horizontal clipping."],
+      "tile_edge_cuts": ["House Coffee service-note line and card bottom continue below the tile boundary; not classified as a page defect."],
+      "confirmed_defects": []
+    }
+  ]
+}

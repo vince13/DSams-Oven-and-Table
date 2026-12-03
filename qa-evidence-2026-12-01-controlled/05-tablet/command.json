@@ -1,0 +1,15 @@
+{
+  "command": [
+    "npm",
+    "run",
+    "test:e2e",
+    "--",
+    "--project=tablet-768",
+    "--workers=1"
+  ],
+  "started_utc": "2026-12-01T21:20:18.940570+00:00",
+  "finished_utc": "2026-12-01T21:23:50.604439+00:00",
+  "duration_seconds": 211.657,
+  "exit_code": 1,
+  "contact_sheet_exit_code": 0
+}

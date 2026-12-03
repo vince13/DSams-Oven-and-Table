@@ -1,0 +1,719 @@
+# PROJECT BRIEF: D SAMS OVEN & TABLE
+## Complete Digital Customer Experience — Independent Frontend Demonstration
+
+**Project type:** Independent frontend application  
+**Client/business:** D Sams Oven & Table  
+**Priority:** Urgent — demonstration-ready delivery  
+**Execution:** Build the complete frontend end to end  
+**Backend:** Not required for this phase  
+**Future integration:** BOMI Management Platform  
+**Repository:** A new, independent directory outside the BOMI repository
+
+---
+
+# 1. PROJECT OBJECTIVE
+
+Build a beautiful, premium, modern and fully navigable digital experience for D Sams Oven & Table.
+
+D Sams Oven & Table is a physical business combining:
+
+- A bakery.
+- Bread production and retail.
+- Cakes and pastries.
+- A restaurant.
+- A commercial kitchen.
+- Food ordering, collection and delivery.
+- Customer enquiries and special orders.
+
+The objective is to give the business a complete digital presence through which customers can discover the business, explore its products, browse the restaurant menu, order food, purchase bread, request cakes and experience the entire customer journey.
+
+The application must be sufficiently complete and visually polished to demonstrate to the business owner as a preview of their future digital business.
+
+**This is primarily a frontend design and implementation project. It is not a backend or business-management-system project.**
+
+The future operational backend will be provided by BOMI. Do not recreate BOMI's management infrastructure.
+
+# 2. CRITICAL PROJECT BOUNDARIES
+
+This project must be developed completely outside the BOMI repository.
+
+Create a new, independent project directory, for example:
+
+`dsams-oven-table/`
+
+The exact location will be provided or agreed before implementation.
+
+The project must:
+
+- Have its own package configuration.
+- Have its own source code.
+- Have its own dependencies.
+- Have its own development instructions.
+- Run independently on a local development server.
+- Not import code from the BOMI repository.
+- Not modify any BOMI file.
+- Not create or modify BOMI migrations.
+- Not change BOMI implementation packages.
+- Not change BOMI architecture or roadmap.
+- Not start or depend on IMPL-012 or IMPL-013.
+- Not require an active BOMI backend.
+
+Do not create a branch in the BOMI repository for this work.
+
+The application should be independently demonstrable using local demonstration data.
+
+# 3. DESIGN PHILOSOPHY — EXTREMELY IMPORTANT
+
+The most important deliverable is the quality of the frontend.
+
+The application must communicate elegance, warmth, quality, confidence, hospitality and attention to detail.
+
+Do not produce a generic restaurant template or a typical administration dashboard.
+
+The visual experience should feel like a premium bakery and restaurant brand that has invested seriously in its digital presence.
+
+Study these references:
+
+- `https://okposi.vercel.app`
+- `https://techmaloo.vercel.app`
+
+Use their visual quality, refined layouts, consistency, depth, spacing and attention to detail as inspiration.
+
+Do not copy their branding or create a replica. D Sams must have its own identity.
+
+Also research contemporary premium restaurant, bakery and food-commerce websites for inspiration.
+
+## Design characteristics
+
+Prioritise:
+
+1. Beautiful typography and a deliberate type hierarchy.
+2. Generous whitespace.
+3. Sophisticated layouts.
+4. Warm, inviting colours.
+5. High-quality food photography.
+6. Elegant product cards.
+7. Consistent spacing and alignment.
+8. Refined navigation.
+9. Subtle animations and transitions.
+10. Excellent mobile responsiveness.
+11. Clear, intuitive interactions.
+12. Excellent accessibility and readability.
+
+The design should be visually pleasing without becoming complicated.
+
+**Ease of use is as important as visual beauty.**
+
+A customer should immediately understand where to find food, bread, cakes, prices, ordering options and business information.
+
+Avoid:
+- Excessive gradients.
+- Unnecessary glassmorphism.
+- Overcrowded screens.
+- Tiny text.
+- Too many decorative elements.
+- Excessive animations.
+- Generic dashboard components.
+- Inconsistent card styles.
+- Random colours.
+- Poor-quality or irrelevant stock photography.
+- Placeholder text and empty sections.
+- Fake functionality that appears to perform real transactions.
+
+Use real visual assets wherever possible. Prioritise attractive, relevant photographs of bread, cakes, pastries, restaurant dishes and food preparation.
+
+If official D Sams photography or branding is unavailable, use carefully selected demonstration imagery and clearly document where real business assets should replace it.
+
+# 4. BRAND IDENTITY
+
+Create a coherent visual identity for D Sams Oven & Table.
+
+The brand should communicate:
+
+- Freshness.
+- Quality.
+- Warmth.
+- Craftsmanship.
+- Hospitality.
+- Reliability.
+- Premium food experiences.
+
+Develop a proposed colour palette, typography system, logo treatment or wordmark, iconography and reusable design tokens.
+
+Do not invent official brand facts or claim an unapproved logo is the official identity.
+
+The proposed identity should be easy to refine when the owner supplies final brand assets.
+
+Use the same design system throughout the application.
+
+# 5. APPLICATION STRUCTURE
+
+Build a complete customer-facing website with the following sections.
+
+## A. Homepage
+
+Create an impressive homepage that immediately communicates what D Sams Oven & Table offers.
+
+Include:
+
+- Beautiful hero section.
+- Strong headline and supporting description.
+- Attractive food imagery.
+- Clear calls to action.
+- Restaurant introduction.
+- Bakery introduction.
+- Featured bread.
+- Featured cakes.
+- Featured restaurant dishes.
+- Bestsellers.
+- Special offers or featured collections.
+- Ordering and delivery information.
+- Business story.
+- Opening hours.
+- Location and contact details.
+- Footer with useful navigation.
+
+The homepage should feel complete and carefully art-directed.
+
+## B. Restaurant
+
+Create a dedicated restaurant experience.
+
+Include:
+
+- Restaurant introduction.
+- Menu categories.
+- Breakfast.
+- Lunch.
+- Dinner.
+- Main dishes.
+- Rice dishes.
+- Soups and local dishes.
+- Proteins.
+- Sides.
+- Snacks.
+- Drinks.
+- Featured meals.
+- Product descriptions.
+- Prices.
+- Food photographs.
+- Availability labels for demonstration purposes.
+
+Allow customers to browse by category and quickly add dishes to their order.
+
+Do not assume specific D Sams dishes, prices or recipes are confirmed. Use realistic sample menu items and keep all demonstration content easy to replace.
+
+## C. Bakery and Bread Shop
+
+Build a dedicated bread and bakery shopping experience.
+
+Include:
+
+- Bakery landing page.
+- Bread catalogue.
+- Different bread varieties.
+- Bread sizes.
+- Product descriptions.
+- Product photographs.
+- Prices.
+- Freshness or availability information.
+- Individual purchases.
+- Bulk orders.
+- Bread bundles where appropriate.
+- Collection and delivery options.
+
+Make the bread section visually attractive. Bread should be presented as a central product category, not buried inside a general food menu.
+
+## D. Cakes and Pastries
+
+Create a dedicated cakes and pastries experience.
+
+Include:
+
+- Cake catalogue.
+- Birthday cakes.
+- Celebration cakes.
+- Wedding or event cake enquiry, if appropriate as a sample category.
+- Pastries.
+- Desserts.
+- Product galleries.
+- Sizes and flavour options.
+- Prices or clearly labelled starting prices.
+- Customisation options.
+- Special order enquiries.
+
+Customers should be able to select a sample cake, choose options and submit a demonstration custom-order request.
+
+## E. Product Detail Pages
+
+Products should have attractive individual detail views.
+
+Include:
+
+- Large product image.
+- Product name.
+- Description.
+- Price.
+- Size or variation options where relevant.
+- Quantity selector.
+- Availability.
+- Add-to-cart action.
+- Related products.
+
+Product details should be easy to understand and visually consistent.
+
+## F. Shopping Cart
+
+Implement a functional frontend shopping cart.
+
+Customers should be able to:
+
+- Add restaurant meals.
+- Add bread.
+- Add cakes and pastries.
+- Change quantities.
+- Remove items.
+- View subtotals.
+- See the order total.
+- Continue shopping.
+- Proceed to checkout.
+
+The cart must work across the different product categories.
+
+Do not create separate disconnected carts for restaurant and bakery products.
+
+Use client-side state and local persistence where appropriate.
+
+## G. Checkout Experience
+
+Build a polished checkout journey.
+
+Include:
+
+- Customer name.
+- Phone number.
+- Email address.
+- Delivery or collection selection.
+- Delivery address where applicable.
+- Preferred delivery or collection time.
+- Order notes.
+- Itemised order summary.
+- Delivery charge as configurable demonstration data.
+- Total amount.
+- Final order review.
+- Place demonstration order action.
+
+The customer must be able to complete the frontend demonstration journey.
+
+When an order is submitted, create a clearly identified local demonstration order and show a confirmation page.
+
+**Do not claim that a real order has been sent to D Sams, that payment has been received or that a delivery has been booked.**
+
+Use clear demonstration messaging wherever necessary.
+
+## H. Order Confirmation and Customer Experience
+
+Create an attractive confirmation page.
+
+Include:
+
+- Demonstration order reference.
+- Order summary.
+- Customer details.
+- Selected collection or delivery option.
+- Estimated timing as sample information.
+- Next steps.
+- Return-to-home action.
+
+Make the experience feel complete and professional.
+
+## I. Custom Orders and Enquiries
+
+Create enquiry forms for:
+
+- Custom cakes.
+- Bulk bread orders.
+- Catering.
+- Restaurant enquiries.
+- Events and special occasions.
+- General customer enquiries.
+
+Forms should validate input and display realistic local demonstration success states.
+
+No actual email or external submission is required.
+
+## J. About D Sams
+
+Create an elegant brand-story page.
+
+Include:
+
+- Business introduction.
+- Bakery and restaurant identity.
+- Food philosophy.
+- Product quality.
+- Hospitality.
+- Business photographs or demonstration imagery.
+
+Do not invent a founding date, owner biography, awards, certifications or other factual claims.
+
+Use clearly editable sample content until approved information is provided.
+
+## K. Contact and Location
+
+Include:
+
+- Contact information placeholders.
+- Telephone placeholder.
+- Email placeholder.
+- Location placeholder.
+- Opening-hours configuration.
+- Map/location presentation placeholder.
+- Social-media links as configurable placeholders.
+
+Do not invent real phone numbers, addresses or social accounts.
+
+# 6. CUSTOMER EXPERIENCE AND USABILITY
+
+The application must be intuitive.
+
+A first-time visitor should be able to:
+
+1. Understand the business from the homepage.
+2. Find restaurant food.
+3. Browse bread.
+4. Browse cakes.
+5. Open a product.
+6. Add products to a cart.
+7. Change quantities.
+8. Complete the checkout demonstration.
+9. See a confirmation.
+
+Navigation should remain consistent across the website.
+
+Use clear categories and labels.
+
+Make mobile navigation especially easy.
+
+Ensure buttons have obvious purposes and provide appropriate feedback.
+
+Avoid forcing customers through unnecessary steps.
+
+The checkout should be simple and should not require registration.
+
+Provide guest checkout for the demonstration.
+
+# 7. FUTURE CUSTOMER ACCOUNT EXPERIENCE
+
+Design the application so customer accounts can be introduced later.
+
+For this frontend demonstration, account-related pages may be presented as a visual preview where useful, but do not implement real authentication.
+
+Do not let account screens block guest browsing or ordering.
+
+# 8. FUTURE BOMI INTEGRATION — ARCHITECTURE REQUIREMENT
+
+Although there is no backend connection now, the frontend must be structured so it can later integrate with BOMI without requiring a complete rewrite.
+
+This is a critical requirement.
+
+Separate the frontend into clear layers:
+
+### Presentation layer
+
+Reusable pages, layouts, components, forms, navigation, product cards and user interactions.
+
+### Domain and data types
+
+Define clean TypeScript interfaces for:
+
+- Product.
+- Product category.
+- Menu item.
+- Bread product.
+- Cake product.
+- Product variation.
+- Cart item.
+- Cart.
+- Customer.
+- Address.
+- Order.
+- Order item.
+- Delivery option.
+- Custom order enquiry.
+
+Keep the types independent of the demonstration data.
+
+### Data access layer
+
+Create service interfaces for:
+
+- Product catalogue.
+- Menu.
+- Cart.
+- Orders.
+- Customer enquiries.
+- Business information.
+
+### Demonstration adapter
+
+Implement the services using local demonstration data.
+
+The demonstration adapter should be replaceable by a future BOMI API adapter.
+
+Do not scatter hardcoded product data and mock operations throughout page components.
+
+### Future BOMI integration boundary
+
+Document:
+
+- Which frontend services will eventually call BOMI.
+- The expected API operations.
+- The expected request and response structures.
+- Which functions are currently simulated.
+- Which functions require future authentication.
+- Which functions require future payment integration.
+- Which functions require future inventory or order-management integration.
+
+Create:
+
+`docs/FUTURE-BOMI-INTEGRATION.md`
+
+This is an integration contract and planning document, not permission to modify BOMI.
+
+The future connection must be reviewed and approved when BOMI's actual APIs are ready.
+
+# 9. TECHNOLOGY
+
+Use a modern, maintainable frontend stack.
+
+Preferred direction:
+
+- Next.js App Router.
+- React.
+- TypeScript.
+- Tailwind CSS.
+- Reusable component architecture.
+- Lucide icons.
+- Appropriate image optimisation.
+- Client-side state management for cart and demonstration interactions.
+
+Use existing stable packages where appropriate. Avoid adding dependencies unnecessarily.
+
+Do not introduce:
+- Supabase.
+- PostgreSQL.
+- Prisma.
+- NestJS.
+- Authentication providers.
+- Payment gateways.
+- External backend services.
+- BOMI packages or shared database code.
+
+This project must run independently.
+
+# 10. QUALITY AND RESPONSIVENESS
+
+The application must work well on:
+
+- Desktop.
+- Laptop.
+- Tablet.
+- Mobile phones.
+
+Do not design desktop screens and merely shrink them for mobile.
+
+Build mobile layouts deliberately.
+
+Check:
+
+- Navigation.
+- Product galleries.
+- Product cards.
+- Cart.
+- Checkout.
+- Forms.
+- Typography.
+- Image loading.
+- Spacing.
+- Responsive grids.
+- Overflow.
+- Accessibility.
+
+Aim for WCAG 2.2 AA accessibility practices.
+
+Use semantic HTML, keyboard-accessible controls, clear focus states, meaningful image alt text and adequate contrast.
+
+# 11. INTERACTIONS THAT MUST WORK
+
+The following are required, not decorative:
+
+- Navigation between all main sections.
+- Product category filtering.
+- Product detail views.
+- Product variation selection.
+- Quantity selection.
+- Add to cart.
+- Remove from cart.
+- Update cart quantity.
+- Cart persistence during the demonstration.
+- Checkout form validation.
+- Delivery/collection selection.
+- Demonstration order creation.
+- Order confirmation.
+- Custom cake enquiry submission.
+- Contact form submission.
+- Responsive mobile navigation.
+
+A button must not appear functional if it does nothing.
+
+If a feature is a visual preview rather than a working interaction, label it accordingly.
+
+# 12. DEMONSTRATION DATA
+
+Create realistic, attractive sample products for:
+
+- Restaurant meals.
+- Bread varieties.
+- Cakes.
+- Pastries.
+- Drinks.
+- Combos or bundles.
+
+Each product should have:
+
+- Name.
+- Description.
+- Category.
+- Price.
+- Image.
+- Availability.
+- Optional variations.
+
+Use realistic but clearly illustrative prices, not claims about D Sams' actual approved prices.
+
+Organise all sample content in a central data directory so the business can replace it easily.
+
+Use high-quality images that are relevant to the actual product. Avoid repeatedly reusing the same image for unrelated dishes.
+
+# 13. VISUAL ACCEPTANCE STANDARD
+
+The project must not be considered complete merely because the pages load.
+
+The final experience should look like a credible premium business website.
+
+Before completion, inspect every page visually.
+
+Look for:
+
+- Inconsistent spacing.
+- Weak visual hierarchy.
+- Poorly cropped food images.
+- Empty sections.
+- Unbalanced layouts.
+- Inconsistent typography.
+- Unnecessary visual clutter.
+- Inaccessible colours.
+- Poor mobile layouts.
+- Dead buttons.
+- Broken navigation.
+- Confusing checkout steps.
+
+Refine these issues before presenting the result.
+
+Use OkposiDigital and TechMaloo as references for design discipline and elegance, but develop a distinctive D Sams visual identity.
+
+# 14. REQUIRED DELIVERABLES
+
+Deliver:
+
+1. A complete independent Next.js frontend.
+2. A coherent D Sams design system.
+3. Homepage.
+4. Restaurant menu and food catalogue.
+5. Bread shop.
+6. Cakes and pastries.
+7. Product detail views.
+8. Working cart.
+9. Checkout demonstration.
+10. Order confirmation.
+11. Custom-order enquiry.
+12. About page.
+13. Contact page.
+14. Responsive mobile experience.
+15. Centralised demonstration data.
+16. Clean API/data-service abstraction.
+17. `docs/FUTURE-BOMI-INTEGRATION.md`.
+18. `README.md` with setup and run instructions.
+
+# 15. EXECUTION PLAN
+
+Work in this order:
+
+**Phase 1 — Project foundation**
+- Establish the independent directory.
+- Initialise the application.
+- Configure the design system.
+- Establish the brand identity.
+
+**Phase 2 — Visual foundation**
+- Build navigation and shared layouts.
+- Build homepage.
+- Establish typography, spacing and imagery.
+- Review the visual quality.
+
+**Phase 3 — Business catalogue**
+- Restaurant menu.
+- Bakery.
+- Bread catalogue.
+- Cakes and pastries.
+- Product details.
+
+**Phase 4 — Customer ordering**
+- Cart.
+- Checkout.
+- Delivery/collection selection.
+- Demonstration order.
+- Confirmation.
+
+**Phase 5 — Supporting pages**
+- About.
+- Contact.
+- Custom enquiries.
+
+**Phase 6 — Quality assurance**
+- Responsive review.
+- Functional interaction tests.
+- Accessibility checks.
+- Production build.
+- Visual refinement.
+
+**Phase 7 — Demonstration handover**
+- Start local development server.
+- Provide exact localhost URL.
+- Explain how to run the application.
+- Explain which data is simulated.
+- Explain how the future BOMI adapter will replace the demonstration adapter.
+
+# 16. FINAL RESTRICTIONS
+
+This assignment is not permission to:
+
+- Modify BOMI.
+- Implement any BOMI package.
+- Change BOMI architecture.
+- Change the BOMI implementation order.
+- Add D Sams-specific logic to BOMI.
+- Connect to a live payment provider.
+- Process real orders.
+- Collect real customer information.
+- Claim that the backend exists.
+- Claim that any integration is operational.
+
+The application is a standalone frontend demonstration.
+
+**The goal is to let the D Sams owner see, navigate and experience the digital business that BOMI will eventually power.**
+
+The frontend must be beautiful, elegant, easy to use, complete in its customer journey and ready to run locally.
+
+Do not stop at wireframes or a homepage. Deliver the full frontend experience.
