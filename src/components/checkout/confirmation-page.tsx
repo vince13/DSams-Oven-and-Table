@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Check, Clock3, FlaskConical, ShieldCheck, Trash2 } from "lucide-react";
 import { Button, ButtonLink } from "@/components/ui/button";
-import { services } from "@/services";
+import { clientServices } from "@/services/client";
 import type { Order } from "@/types";
 import { CustomerSummary, DemoWarning, ItemSummary, OrderingHeader, OrderingLoading, Totals } from "./ordering-ui";
 
@@ -22,6 +22,7 @@ export function ConfirmationPage({ reference }: { reference?: string }) {
   const [confirmReset, setConfirmReset] = useState(false);
   const [resetError, setResetError] = useState("");
   const [deleted, setDeleted] = useState(false);
+  const [expiryNotice, setExpiryNotice] = useState<string | null>(null);
 
     const deletedHeading = useRef<HTMLHeadingElement>(null);
 
@@ -40,8 +41,11 @@ export function ConfirmationPage({ reference }: { reference?: string }) {
       setResetError("");
       try {
         // Local orders are deliberately looked up after mount, never during server rendering.
-        const saved = reference ? await services.orders.getOrder(reference) : undefined;
-        if (active && saved && canDisplayOrder(saved)) setOrder(saved);
+        const saved = reference ? await clientServices.orders.getOrder(reference) : undefined;
+        if (active) {
+          setExpiryNotice(clientServices.orders.getExpiryNotice?.() ?? null);
+          if (saved && canDisplayOrder(saved)) setOrder(saved);
+        }
       } catch {
         // Missing, blocked or malformed browser storage all use the recoverable empty state.
       } finally {
@@ -54,17 +58,18 @@ export function ConfirmationPage({ reference }: { reference?: string }) {
 
   async function resetOrders() {
     try {
-      await services.orders.clearDemonstrationOrders();
+      await clientServices.orders.clearDemonstrationOrders();
       setOrder(undefined);
       setDeleted(true);
       setConfirmReset(false);
       setResetError("");
+      setExpiryNotice(null);
     } catch {
       setResetError("This browser blocked deletion. No cart items were changed. Use your browser’s site-data settings to remove locally saved demo details.");
     }
   }
 
-  const privacyReset = <section aria-labelledby="privacy-heading" className="mt-7 rounded-2xl border border-line bg-shell/50 p-5 sm:p-6"><div className="flex items-start gap-3"><ShieldCheck aria-hidden="true" className="mt-1 h-5 w-5 shrink-0 text-ember" /><div className="min-w-0"><h2 id="privacy-heading" className="font-semibold">Keep the demo private.</h2><p className="mt-2 text-sm leading-7 text-muted">Saved orders contain the fictitious details entered at checkout and stay in this browser. Delete all saved demo orders when you finish on a shared device. Your current shopping cart will not be changed.</p>{!deleted && (!confirmReset ? <Button id="delete-demo-orders" type="button" variant="secondary" className="mt-4 text-xs" onClick={() => setConfirmReset(true)}><Trash2 aria-hidden="true" className="h-4 w-4" />Delete saved demo orders</Button> : <div className="mt-4 rounded-xl border border-line bg-paper p-4"><p className="text-sm font-semibold">Delete every saved demo order in this browser?</p><p className="mt-1 text-xs leading-6 text-muted">This removes local order details and cannot be undone. It does not cancel any real transaction — none was made.</p><div className="mt-3 flex flex-wrap gap-3"><Button id="confirm-delete-orders" type="button" onClick={resetOrders}>Yes, delete demo orders</Button><Button type="button" variant="secondary" onClick={() => { setConfirmReset(false); setResetError(""); requestAnimationFrame(() => document.getElementById("delete-demo-orders")?.focus()); }}>Keep them</Button></div></div>)}{resetError && <p role="alert" className="mt-3 text-sm leading-6 text-error">{resetError}</p>}</div></div></section>;
+  const privacyReset = <section aria-labelledby="privacy-heading" className="mt-7 rounded-2xl border border-line bg-shell/50 p-5 sm:p-6"><div className="flex items-start gap-3"><ShieldCheck aria-hidden="true" className="mt-1 h-5 w-5 shrink-0 text-ember" /><div className="min-w-0"><h2 id="privacy-heading" className="font-semibold">Keep the demo private.</h2><p className="mt-2 text-sm leading-7 text-muted">Saved orders contain the fictitious details entered at checkout and stay in this browser for up to 7 days before expiring automatically. Delete all saved demo orders anytime when you finish on a shared device. Your current shopping cart will not be changed.</p>{expiryNotice && <p role="status" className="mt-3 rounded-xl border border-honey/50 bg-honey-light/25 px-4 py-2.5 text-xs leading-6 text-cocoa">{expiryNotice}</p>}{!deleted && (!confirmReset ? <Button id="delete-demo-orders" type="button" variant="secondary" className="mt-4 text-xs" onClick={() => setConfirmReset(true)}><Trash2 aria-hidden="true" className="h-4 w-4" />Delete saved demo orders</Button> : <div className="mt-4 rounded-xl border border-line bg-paper p-4"><p className="text-sm font-semibold">Delete every saved demo order in this browser?</p><p className="mt-1 text-xs leading-6 text-muted">This removes local order details and cannot be undone. It does not cancel any real transaction — none was made.</p><div className="mt-3 flex flex-wrap gap-3"><Button id="confirm-delete-orders" type="button" onClick={resetOrders}>Yes, delete demo orders</Button><Button type="button" variant="secondary" onClick={() => { setConfirmReset(false); setResetError(""); requestAnimationFrame(() => document.getElementById("delete-demo-orders")?.focus()); }}>Keep them</Button></div></div>)}{resetError && <p role="alert" className="mt-3 text-sm leading-6 text-error">{resetError}</p>}</div></div></section>;
 
   return <div className="container-page py-7 sm:py-10 lg:py-12">
     <OrderingHeader step={3} title={order ? "A good-food moment. Demonstrated." : deleted ? "A fresh page. Details removed." : "Your local demo confirmation."} description="The final chapter of a sample ordering journey — no real order, payment, reservation or delivery." />

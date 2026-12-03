@@ -1,14 +1,17 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { ArrowUpRight, CheckCircle2, LoaderCircle, ShieldCheck } from "lucide-react";
-import { services } from "@/services";
+import { clientServices } from "@/services/client";
+import { DemoStorageControls } from "@/components/ui/demo-storage-controls";
 import {
   emptyEnquiryFields, enquiryMessage, enquiryTypes, fieldLabels, localDateToday, validateEnquiry,
   type EnquiryErrors, type EnquiryFields, type EnquiryProduct,
 } from "./enquiry-fields";
 
 const controlClass = "mt-2 min-h-12 w-full rounded-xl border border-line bg-paper px-4 py-3 text-base text-ink outline-none transition-colors placeholder:text-muted/80 focus:border-ember focus:ring-2 focus:ring-ember/20 aria-invalid:border-error disabled:opacity-60";
+
+const subscribeNoop = () => () => {};
 
 export function EnquiryForm({ initialValues, products, notices = [] }: {
   initialValues: EnquiryFields;
@@ -20,15 +23,29 @@ export function EnquiryForm({ initialValues, products, notices = [] }: {
   const [failure, setFailure] = useState("");
   const [reference, setReference] = useState("");
   const [pending, setPending] = useState(false);
-  const [ready, setReady] = useState(false);
-  const [today, setToday] = useState("");
+  const ready = useSyncExternalStore(subscribeNoop, () => true, () => false);
+  const today = ready ? localDateToday() : "";
   const [attempt, setAttempt] = useState(0);
+  const [savedCount, setSavedCount] = useState(0);
+  const [expiryNotice, setExpiryNotice] = useState<string | null>(null);
   const submitting = useRef(false);
   const summaryRef = useRef<HTMLDivElement>(null);
   const successRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
 
-  useEffect(() => { setReady(true); setToday(localDateToday()); }, []);
+  useEffect(() => {
+    let active = true;
+    async function syncSaved() {
+      const count = (await clientServices.enquiries.countDemonstrationEnquiries?.()) ?? 0;
+      const notice = clientServices.enquiries.getExpiryNotice?.() ?? null;
+      if (active) {
+        setSavedCount(count);
+        setExpiryNotice(notice);
+      }
+    }
+    void syncSaved();
+    return () => { active = false; };
+  }, []);
   useEffect(() => { if (attempt) summaryRef.current?.focus(); }, [attempt]);
   useEffect(() => { if (reference) successRef.current?.focus(); }, [reference]);
 
@@ -58,7 +75,7 @@ export function EnquiryForm({ initialValues, products, notices = [] }: {
     submitting.current = true;
     setPending(true);
     try {
-      const result = await services.enquiries.submitEnquiry({
+      const result = await clientServices.enquiries.submitEnquiry({
         type: fields.type,
         customer: { name: fields.name.trim(), phone: fields.phone.trim(), email: fields.email.trim() },
         eventDate: fields.eventDate || undefined,
@@ -70,6 +87,8 @@ export function EnquiryForm({ initialValues, products, notices = [] }: {
       if (!result.reference) throw new Error("Missing demo reference");
       setFields(emptyEnquiryFields());
       setReference(result.reference);
+      setExpiryNotice(null);
+      setSavedCount((await clientServices.enquiries.countDemonstrationEnquiries?.()) ?? savedCount + 1);
     } catch {
       setFailure("The demo could not save to this browser. Browser storage may be blocked, full or contain an unreadable demo record. Your entries remain in this form. Check your browser’s site-storage settings and try again; nothing was sent to the business.");
       setAttempt((value) => value + 1);
@@ -89,8 +108,19 @@ export function EnquiryForm({ initialValues, products, notices = [] }: {
         <p className="text-xs font-semibold uppercase tracking-wider text-muted">Local-only reference</p>
         <p className="mt-2 break-all font-mono text-xl font-semibold text-ember">{reference}</p>
       </div>
-      <p className="mt-5 text-sm leading-6 text-muted">Demo entries persist in this browser’s local storage (up to 30 enquiries). You can remove them through your browser’s site-data settings. Please never use real customer information here.</p>
+      <p className="mt-5 text-sm leading-6 text-muted">Demo entries persist in this browser’s local storage for up to 7 days (up to 30 enquiries). You can remove them anytime below or through your browser’s site-data settings. Please never use real customer information here.</p>
       <button type="button" onClick={() => { setReference(""); setErrors({}); setFailure(""); setAttempt(0); requestAnimationFrame(() => headingRef.current?.focus()); }} className="mt-7 inline-flex min-h-12 items-center gap-2 rounded-full bg-ember px-6 text-sm font-semibold text-white hover:bg-ember-dark focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ember">Start another demo enquiry<ArrowUpRight aria-hidden="true" className="h-4 w-4" /></button>
+      <DemoStorageControls
+        itemLabel="enquiry"
+        pluralLabel="enquiries"
+        savedCount={savedCount}
+        expiryNotice={expiryNotice}
+        onClear={async () => {
+          await clientServices.enquiries.clearDemonstrationEnquiries?.();
+          setSavedCount(0);
+          setExpiryNotice(null);
+        }}
+      />
     </div>
   );
 
@@ -150,6 +180,17 @@ export function EnquiryForm({ initialValues, products, notices = [] }: {
           </div>
         </fieldset>
       </form>
+      <DemoStorageControls
+        itemLabel="enquiry"
+        pluralLabel="enquiries"
+        savedCount={savedCount}
+        expiryNotice={expiryNotice}
+        onClear={async () => {
+          await clientServices.enquiries.clearDemonstrationEnquiries?.();
+          setSavedCount(0);
+          setExpiryNotice(null);
+        }}
+      />
     </div>
   );
 }

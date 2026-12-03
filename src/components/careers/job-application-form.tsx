@@ -10,7 +10,8 @@ import {
   Send,
   ShieldCheck,
 } from "lucide-react";
-import { services } from "@/services";
+import { clientServices } from "@/services/client";
+import { DemoStorageControls } from "@/components/ui/demo-storage-controls";
 import type { JobApplication, JobPosition } from "@/types/careers";
 import { cn } from "@/lib/utils";
 
@@ -113,9 +114,25 @@ export function JobApplicationForm({
     null,
   );
   const [submitError, setSubmitError] = useState("");
+  const [savedCount, setSavedCount] = useState(0);
+  const [expiryNotice, setExpiryNotice] = useState<string | null>(null);
   const submittingRef = useRef(false);
   const successRef = useRef<HTMLDivElement>(null);
   const submitErrorRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    let active = true;
+    async function syncSaved() {
+      const count = (await clientServices.careers.countDemonstrationApplications?.()) ?? 0;
+      const notice = clientServices.careers.getExpiryNotice?.() ?? null;
+      if (active) {
+        setSavedCount(count);
+        setExpiryNotice(notice);
+      }
+    }
+    void syncSaved();
+    return () => { active = false; };
+  }, []);
 
   useEffect(() => {
     if (success) successRef.current?.focus();
@@ -197,9 +214,11 @@ export function JobApplicationForm({
         message: fields.message.trim(),
         declaration: fields.declaration,
       };
-      const result = await services.careers.submitApplication(input);
+      const result = await clientServices.careers.submitApplication(input);
       setSuccess({ reference: result.reference, roleTitle: input.roleTitle });
       setFields((current) => ({ ...current, declaration: false }));
+      setExpiryNotice(null);
+      setSavedCount((await clientServices.careers.countDemonstrationApplications?.()) ?? savedCount + 1);
     } catch (error) {
       setSubmitError(
         error instanceof Error
@@ -266,6 +285,17 @@ export function JobApplicationForm({
               <ArrowRight aria-hidden className="h-4 w-4" />
             </Link>
           </div>
+          <DemoStorageControls
+            itemLabel="application"
+            pluralLabel="applications"
+            savedCount={savedCount}
+            expiryNotice={expiryNotice}
+            onClear={async () => {
+              await clientServices.careers.clearDemonstrationApplications?.();
+              setSavedCount(0);
+              setExpiryNotice(null);
+            }}
+          />
         </div>
       </div>
     );
@@ -643,6 +673,17 @@ export function JobApplicationForm({
             {!submitting && <Send aria-hidden className="h-4 w-4" />}
           </button>
         </div>
+        <DemoStorageControls
+          itemLabel="application"
+          pluralLabel="applications"
+          savedCount={savedCount}
+          expiryNotice={expiryNotice}
+          onClear={async () => {
+            await clientServices.careers.clearDemonstrationApplications?.();
+            setSavedCount(0);
+            setExpiryNotice(null);
+          }}
+        />
       </div>
     </form>
   );

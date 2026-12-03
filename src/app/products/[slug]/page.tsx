@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Clock3, MapPin, ShieldCheck } from "lucide-react";
-import { services } from "@/services";
-import { getCategory } from "@/data/categories";
+import { serverServices } from "@/services/server";
 import { formatPrice } from "@/lib/format";
 import { ProductGallery } from "@/components/product/product-gallery";
 import { ProductPurchase } from "@/components/product/product-purchase";
@@ -15,7 +14,7 @@ import { breadcrumbSchema, productSchema } from "@/lib/structured-data";
 import type { ProductKind } from "@/types";
 
 export async function generateStaticParams() {
-  const products = await services.catalogue.listProducts();
+  const products = await serverServices.catalogue.listProducts();
   return products.map((product) => ({ slug: product.slug }));
 }
 
@@ -25,7 +24,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const product = await services.catalogue.getProductBySlug(slug);
+  const product = await serverServices.catalogue.getProductBySlug(slug);
   if (!product) {
     return {
       title: "Product not found",
@@ -64,14 +63,15 @@ export default async function ProductPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const product = await services.catalogue.getProductBySlug(slug);
+  const product = await serverServices.catalogue.getProductBySlug(slug);
   if (!product) notFound();
 
-  const [category, related, business] = await Promise.all([
-    Promise.resolve(getCategory(product.categoryId)),
-    services.catalogue.getRelatedProducts(product.id, 4),
-    services.businessInfo.getBusinessInfo(),
+  const [categories, related, business] = await Promise.all([
+    serverServices.catalogue.listCategories(),
+    serverServices.catalogue.getRelatedProducts(product.id, 4),
+    serverServices.businessInfo.getBusinessInfo(),
   ]);
+  const category = categories.find((item) => item.id === product.categoryId);
   const section = sectionForKind[product.kind];
 
   return (
@@ -220,6 +220,7 @@ export default async function ProductPage({
             </div>
             <ProductGrid
               products={related}
+              categories={categories}
               className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
             />
           </div>

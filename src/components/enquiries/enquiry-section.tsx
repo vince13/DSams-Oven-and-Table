@@ -1,10 +1,23 @@
-import { services } from "@/services/public";
+import { Suspense } from "react";
+import { serverServices } from "@/services/server";
 import { EnquiryForm } from "./enquiry-form";
-import { getEnquiryPrefill, type EnquiryQuery } from "./enquiry-fields";
+import { emptyEnquiryFields } from "./enquiry-fields";
+import { EnquiryPrefillClient } from "./enquiry-prefill-client";
 
-export async function EnquirySection({ query = {} }: { query?: EnquiryQuery }) {
-  const catalogue = await services.catalogue.listProducts();
+export async function EnquirySection() {
+  const catalogue = await serverServices.catalogue.listProducts();
   const products = catalogue.map(({ id, slug, name }) => ({ id, slug, name }));
-  const { initialValues, notices } = getEnquiryPrefill(query, products);
-  return <EnquiryForm key={JSON.stringify(initialValues)} initialValues={initialValues} products={products} notices={notices} />;
+
+  return (
+    <Suspense
+      fallback={
+        <EnquiryForm
+          initialValues={emptyEnquiryFields()}
+          products={products}
+        />
+      }
+    >
+      <EnquiryPrefillClient products={products} />
+    </Suspense>
+  );
 }

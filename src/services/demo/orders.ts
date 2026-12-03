@@ -3,12 +3,21 @@ import type { OrderService } from "@/services/contracts";
 import { demoProducts } from "@/data/products";
 import { demoBusinessInfo } from "@/data/business";
 import { rebuildCartItems } from "@/lib/cart-helpers";
-import { createDemoReference, readLocalRecords, writeLocalRecords } from "@/services/demo/storage";
+import {
+  clearLocalRecords,
+  createDemoReference,
+  DEMO_EXPIRY_NOTICE,
+  demoExpiryIso,
+  isExpiredRecord,
+  readLocalRecords,
+  writeLocalRecords,
+} from "@/services/demo/storage";
 import { optionalText, record, text, validateAddress, validateCustomer } from "@/services/demo/validation";
 
 const ORDER_KEY = "dsams-demo-orders";
+let lastExpiryNotice: string | null = null;
 
-type OrderDetails = Omit<Order, "id" | "reference" | "status" | "createdAt">;
+type OrderDetails = Omit<Order, "id" | "reference" | "status" | "createdAt" | "expiresAt">;
 
 function rebuildOrder(input: unknown): OrderDetails {
   const value = record(input, "order details");
@@ -46,26 +55,41 @@ function rebuildOrder(input: unknown): OrderDetails {
   };
 }
 
-function restoreOrder(input: unknown): Order | undefined {
+function restoreOrder(input: unknown): { order?: Order; expired: boolean } {
   try {
     const value = record(input, "saved order");
     const id = text(value.id, "Order ID", 1, 150);
     const reference = text(value.reference, "Order reference", 1, 100);
     const createdAt = text(value.createdAt, "Order creation time", 1, 100);
     if (value.status !== "demonstration" || !reference.startsWith("DS-DEMO-") ||
-        !Number.isFinite(Date.parse(createdAt))) return undefined;
+        !Number.isFinite(Date.parse(createdAt))) return { expired: false };
+    if (isExpiredRecord(value.expiresAt)) return { expired: true };
+    const expiresAt = typeof value.expiresAt === "string" && Number.isFinite(Date.parse(value.expiresAt))
+      ? value.expiresAt
+      : undefined;
     // Local demo receipts are untrusted too: never display arbitrary persisted prices or item data.
-    return { ...rebuildOrder(value), id, reference, status: "demonstration", createdAt };
+    return {
+      order: { ...rebuildOrder(value), id, reference, status: "demonstration", createdAt, ...(expiresAt ? { expiresAt } : {}) },
+      expired: false,
+    };
   } catch {
-    return undefined;
+    return { expired: false };
   }
 }
 
 function readOrders(): Order[] {
-  return readLocalRecords(ORDER_KEY).flatMap((value) => {
-    const order = restoreOrder(value);
-    return order ? [order] : [];
+  let sawExpired = false;
+  const orders = readLocalRecords(ORDER_KEY).flatMap((value) => {
+    const restored = restoreOrder(value);
+    if (restored.expired) sawExpired = true;
+    return restored.order ? [restored.order] : [];
   });
+  if (sawExpired) {
+    lastExpiryNotice = DEMO_EXPIRY_NOTICE;
+    if (orders.length > 0) writeLocalRecords(ORDER_KEY, orders);
+    else clearLocalRecords(ORDER_KEY);
+  }
+  return orders;
 }
 
 export const demoOrderService: OrderService = {
@@ -82,15 +106,30 @@ export const demoOrderService: OrderService = {
       reference,
       status: "demonstration",
       createdAt: new Date().toISOString(),
+      expiresAt: demoExpiryIso(),
     };
     // Resolve only after storage succeeds. The adapter never clears or otherwise changes the cart.
     writeLocalRecords(ORDER_KEY, [order, ...existing].slice(0, 20));
+    lastExpiryNotice = null;
     return structuredClone(order);
   },
 
   async clearDemonstrationOrders() {
-    if (typeof window === "undefined") throw new Error("Local demo data can only be cleared in your browser.");
-    window.localStorage.removeItem(ORDER_KEY);
+    clearLocalRecords(ORDER_KEY);
+    lastExpiryNotice = null;
+  },
+
+  async countDemonstrationOrders() {
+    if (typeof window === "undefined") return 0;
+    try {
+      return readOrders().length;
+    } catch {
+      return 0;
+    }
+  },
+
+  getExpiryNotice() {
+    return lastExpiryNotice;
   },
 
   async getOrder(reference) {

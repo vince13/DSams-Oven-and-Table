@@ -24,24 +24,37 @@ function parseSiteUrl(raw: string | undefined): URL | null {
 
 export const productionSiteUrl = new URL("https://dsamsovenandtable.com");
 
-const configuredUrl =
-  parseSiteUrl(process.env.NEXT_PUBLIC_SITE_URL) ??
-  parseSiteUrl(process.env.SITE_URL);
+export function resolveSiteEnvironment(
+  env: Record<string, string | undefined> = process.env,
+) {
+  const explicitUrl =
+    parseSiteUrl(env.NEXT_PUBLIC_SITE_URL) ?? parseSiteUrl(env.SITE_URL);
+  const previewUrl =
+    env.VERCEL_ENV === "preview" ? parseSiteUrl(env.VERCEL_URL) : null;
+  const siteUrl = explicitUrl ?? previewUrl ?? productionSiteUrl;
 
-export const siteUrl = configuredUrl ?? productionSiteUrl;
+  const indexOverride = env.NEXT_PUBLIC_SITE_INDEXABLE?.trim().toLowerCase();
+  const siteIndexable =
+    indexOverride === "true"
+      ? true
+      : indexOverride === "false"
+        ? false
+        : env.VERCEL_ENV === "preview"
+          ? false
+          : env.NODE_ENV === "production";
+
+  return { siteUrl, siteIndexable };
+}
+
+const resolved = resolveSiteEnvironment();
+export const siteUrl = resolved.siteUrl;
 
 /**
- * Production is indexable; development builds and explicit previews stay out
- * of search results. NEXT_PUBLIC_SITE_INDEXABLE=true/false overrides the
- * default, which is useful for staging deployments that share this codebase.
+ * Production is indexable; development builds and Vercel Preview deployments
+ * stay out of search results. NEXT_PUBLIC_SITE_INDEXABLE=true/false overrides
+ * the default when needed.
  */
-const indexOverride = process.env.NEXT_PUBLIC_SITE_INDEXABLE?.trim().toLowerCase();
-export const siteIndexable =
-  indexOverride === "true"
-    ? true
-    : indexOverride === "false"
-      ? false
-      : process.env.NODE_ENV === "production";
+export const siteIndexable = resolved.siteIndexable;
 
 export const siteConfig = {
   name: "D Sams Oven & Table",

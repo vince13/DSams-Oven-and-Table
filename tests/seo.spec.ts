@@ -32,8 +32,33 @@ test("robots.txt, sitemap.xml and web manifest expose the production domain", as
   const manifestResponse = await request.get("/manifest.webmanifest");
   expect(manifestResponse.status()).toBe(200);
   const manifest = await manifestResponse.json();
+  expect(manifest.id).toBe("/");
   expect(manifest.name).toBe("D Sams Oven & Table");
+  expect(manifest.short_name).toBe("D Sams");
   expect(manifest.start_url).toBe("/");
+  expect(manifest.scope).toBe("/");
+  expect(manifest.display).toBe("standalone");
+  expect(manifest.background_color).toBe("#fbf7ef");
+  expect(manifest.theme_color).toBe("#963c24");
+  expect(manifest.icons).toEqual([
+    { src: "/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
+    { src: "/icon-512.png", sizes: "512x512", type: "image/png", purpose: "any" },
+    { src: "/icon-maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" },
+  ]);
+
+  for (const iconPath of [
+    "/favicon.ico",
+    "/favicon-32x32.png",
+    "/favicon-48x48.png",
+    "/apple-touch-icon.png",
+    "/icon-192.png",
+    "/icon-512.png",
+    "/icon-maskable-512.png",
+  ]) {
+    const iconResp = await request.get(iconPath);
+    expect(iconResp.status(), `${iconPath} should return 200`).toBe(200);
+    expect((await iconResp.body()).byteLength, `${iconPath} should be non-empty`).toBeGreaterThan(200);
+  }
 
   const wwwResponse = await request.get("/restaurant", {
     headers: { host: "www.dsamsovenandtable.com" },
@@ -70,9 +95,57 @@ test("public pages emit canonicals, Open Graph metadata, JSON-LD and business em
   await expect(page.locator("main a[href^='mailto:']")).toHaveAttribute("href", "mailto:hello@dsamsovenandtable.com");
 });
 
-test("private transactional routes remain noindex", async ({ page }) => {
-  for (const route of ["/cart", "/checkout", "/order-confirmation"]) {
+test("private transactional and draft policy routes remain noindex", async ({ page }) => {
+  for (const route of ["/cart", "/checkout", "/order-confirmation", "/privacy", "/terms", "/refunds", "/allergens"]) {
     await page.goto(route);
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
   }
+});
+
+test("security headers include Content-Security-Policy with zero browser CSP violations", async ({ page }) => {
+  const violations: string[] = [];
+  await page.addInitScript(() => {
+    const win = window as unknown as { __cspViolations: string[] };
+    win.__cspViolations = [];
+    document.addEventListener("securitypolicyviolation", (event) => {
+      win.__cspViolations.push(`${event.violatedDirective}:${event.blockedURI}`);
+    });
+  });
+
+  for (const route of ["/", "/restaurant", "/products/party-jollof-rice", "/contact", "/enquiries", "/careers", "/privacy"]) {
+    const response = await page.goto(route);
+    const csp = response?.headers()["content-security-policy"] ?? "";
+    expect(csp).toContain("default-src 'self'");
+    expect(csp).toContain("object-src 'none'");
+    expect(csp).toContain("frame-ancestors 'self'");
+    violations.push(
+      ...(await page.evaluate(() => (window as unknown as { __cspViolations: string[] }).__cspViolations)),
+    );
+  }
+
+  expect(violations).toEqual([]);
+});
+
+test("browser exposes official favicon, apple-touch-icon, and valid Chrome manifest", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator('link[rel="manifest"]')).toHaveAttribute("href", "/manifest.webmanifest");
+  await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute("href", "/apple-touch-icon.png");
+  const iconHrefs = await page
+    .locator('link[rel="icon"]')
+    .evaluateAll((links) => links.map((link) => link.getAttribute("href")));
+  expect(iconHrefs).toEqual(
+    expect.arrayContaining([
+      "/favicon.ico",
+      "/favicon-32x32.png",
+      "/favicon-48x48.png",
+      "/icon-192.png",
+      "/icon-512.png",
+    ]),
+  );
+
+  const cdp = await page.context().newCDPSession(page);
+  const appManifest = await cdp.send("Page.getAppManifest");
+  expect(appManifest.errors).toEqual([]);
+  expect(appManifest.url).toContain("/manifest.webmanifest");
+  await cdp.detach();
 });

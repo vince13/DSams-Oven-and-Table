@@ -1,0 +1,68 @@
+import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import {
+  PolicyDraftPage,
+  type PolicyDraftSection,
+} from "@/components/layout/policy-draft-page";
+
+export const metadata: Metadata = pageMetadata({
+  title: "Terms of use (Draft)",
+  description:
+    "Unapproved terms-of-use structure for D Sams Oven & Table awaiting business-owner review.",
+  path: "/terms",
+  noIndex: true,
+});
+
+const sections: PolicyDraftSection[] = [
+  {
+    id: "scope-and-demo-status",
+    title: "Website use & ordering eligibility",
+    summary:
+      "At present, no real orders, quotes, bookings, or payments are accepted through this frontend demonstration.",
+    ownerDecisions: [
+      "Confirm legal entity details, age/eligibility rules, and acceptable-use terms.",
+      "Clarify when an online order becomes accepted by D Sams (e.g., BOMI confirmation and payment settlement).",
+    ],
+  },
+  {
+    id: "pricing-and-availability",
+    title: "Pricing, availability & bespoke orders",
+    summary:
+      "All displayed prices (in NGN) and availability labels are illustrative sample values until synced with BOMI.",
+    ownerDecisions: [
+      "Confirm pricing authority, VAT/service-charge treatment, and how out-of-stock substitutions are handled.",
+      "Define deposit, lead-time, and approval terms for bespoke celebration cakes and catering enquiries.",
+    ],
+  },
+  {
+    id: "fulfilment-and-delivery",
+    title: "Collection & local delivery rules",
+    summary:
+      "Collection and flat-rate local delivery options shown at checkout are sample configurations only.",
+    ownerDecisions: [
+      "Approve exact delivery zones, fees, minimum order amounts, cut-off times, and collection ID/verification rules.",
+      "Define responsibilities if a recipient is unavailable at the delivery address.",
+    ],
+  },
+  {
+    id: "governing-law",
+    title: "Intellectual property & governing law",
+    summary:
+      "Photography and editorial copy remain subject to owner approval and licence verification before commercial launch.",
+    ownerDecisions: [
+      "Confirm trademark/brand ownership wording and applicable Nigerian governing law / dispute resolution terms.",
+    ],
+  },
+];
+
+export default function TermsPage() {
+  return (
+    <PolicyDraftPage
+      eyebrow="Draft policy structure"
+      title="Terms of use"
+      intro="A structured outline of commercial and website terms requiring review and approval by D Sams Oven & Table before live trading."
+      verifiedScope="This page is an unapproved structural outline (noindex). No contract of sale or service guarantee is created by this demonstration."
+      sections={sections}
+    />
+  );
+}

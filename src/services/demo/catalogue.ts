@@ -1,6 +1,6 @@
 import { demoProducts } from "@/data/products";
 import { productCategories } from "@/data/categories";
-import type { Product, ProductCategory } from "@/types";
+import type { ProductCategory } from "@/types";
 import type { ProductCatalogService } from "@/services/contracts";
 
 function clone<T>(value: T): T {

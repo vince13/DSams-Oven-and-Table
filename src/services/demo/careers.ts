@@ -1,10 +1,19 @@
 import type { JobApplication, JobPosition } from "@/types/careers";
 import type { CareersService } from "@/services/contracts";
 import { getJobBySlug, jobPositions } from "@/data/careers";
-import { createShortDemoReference, readLocalRecords, writeLocalRecords } from "@/services/demo/storage";
+import {
+  clearLocalRecords,
+  createShortDemoReference,
+  DEMO_EXPIRY_NOTICE,
+  demoExpiryIso,
+  isExpiredRecord,
+  readLocalRecords,
+  writeLocalRecords,
+} from "@/services/demo/storage";
 import { optionalText, record, text, validateCustomer } from "@/services/demo/validation";
 
 const APPLICATIONS_KEY = "dsams-demo-job-applications";
+let lastExpiryNotice: string | null = null;
 
 function validatePortfolioUrl(value: unknown): string | undefined {
   const urlText = optionalText(value, "CV or portfolio link", 500);
@@ -22,7 +31,7 @@ function validatePortfolioUrl(value: unknown): string | undefined {
 
 function validateApplication(
   input: unknown,
-): Omit<JobApplication, "id" | "reference" | "status" | "createdAt"> {
+): Omit<JobApplication, "id" | "reference" | "status" | "createdAt" | "expiresAt"> {
   const value = record(input, "job application");
   const roleSlug = text(value.roleSlug, "Role", 1, 100);
   const role = getJobBySlug(roleSlug);
@@ -59,7 +68,7 @@ function validateApplication(
   };
 }
 
-function restoreApplication(input: unknown): JobApplication | undefined {
+function restoreApplication(input: unknown): { application?: JobApplication; expired: boolean } {
   try {
     const value = record(input, "saved job application");
     const reference = text(value.reference, "Application reference", 1, 100);
@@ -70,18 +79,41 @@ function restoreApplication(input: unknown): JobApplication | undefined {
       value.status !== "demonstration" ||
       !Number.isFinite(Date.parse(createdAt))
     ) {
-      return undefined;
+      return { expired: false };
     }
+    if (isExpiredRecord(value.expiresAt)) return { expired: true };
+    const expiresAt = typeof value.expiresAt === "string" && Number.isFinite(Date.parse(value.expiresAt))
+      ? value.expiresAt
+      : undefined;
     return {
-      ...validateApplication(value),
-      id,
-      reference,
-      status: "demonstration",
-      createdAt,
+      application: {
+        ...validateApplication(value),
+        id,
+        reference,
+        status: "demonstration",
+        createdAt,
+        ...(expiresAt ? { expiresAt } : {}),
+      },
+      expired: false,
     };
   } catch {
-    return undefined;
+    return { expired: false };
   }
+}
+
+function readApplications(): JobApplication[] {
+  let sawExpired = false;
+  const applications = readLocalRecords(APPLICATIONS_KEY).flatMap((item) => {
+    const restored = restoreApplication(item);
+    if (restored.expired) sawExpired = true;
+    return restored.application ? [restored.application] : [];
+  });
+  if (sawExpired) {
+    lastExpiryNotice = DEMO_EXPIRY_NOTICE;
+    if (applications.length > 0) writeLocalRecords(APPLICATIONS_KEY, applications);
+    else clearLocalRecords(APPLICATIONS_KEY);
+  }
+  return applications;
 }
 
 export const demoCareersService: CareersService = {
@@ -96,10 +128,7 @@ export const demoCareersService: CareersService = {
 
   async submitApplication(input) {
     const details = validateApplication(input);
-    const existing = readLocalRecords(APPLICATIONS_KEY).flatMap((item) => {
-      const restored = restoreApplication(item);
-      return restored ? [restored] : [];
-    });
+    const existing = readApplications();
     const reference = createShortDemoReference("DS-JOB");
     if (existing.some((item) => item.reference === reference)) {
       throw new Error(
@@ -113,9 +142,29 @@ export const demoCareersService: CareersService = {
       reference,
       status: "demonstration",
       createdAt: new Date().toISOString(),
+      expiresAt: demoExpiryIso(),
     };
 
     writeLocalRecords(APPLICATIONS_KEY, [application, ...existing].slice(0, 20));
+    lastExpiryNotice = null;
     return { reference };
+  },
+
+  async countDemonstrationApplications() {
+    if (typeof window === "undefined") return 0;
+    try {
+      return readApplications().length;
+    } catch {
+      return 0;
+    }
+  },
+
+  getExpiryNotice() {
+    return lastExpiryNotice;
+  },
+
+  async clearDemonstrationApplications() {
+    clearLocalRecords(APPLICATIONS_KEY);
+    lastExpiryNotice = null;
   },
 };

@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { services } from "@/services";
+import { serverServices } from "@/services/server";
 import { absoluteUrl } from "@/lib/site";
 
 const staticRoutes: Array<{
@@ -21,8 +21,8 @@ const staticRoutes: Array<{
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [products, roles] = await Promise.all([
-    services.catalogue.listProducts(),
-    services.careers.listOpenRoles(),
+    serverServices.catalogue.listProducts(),
+    serverServices.careers.listOpenRoles(),
   ]);
 
   return [

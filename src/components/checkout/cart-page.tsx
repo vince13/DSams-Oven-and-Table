@@ -5,14 +5,15 @@ import Link from "next/link";
 import { ArrowRight, ShoppingBag, Trash2 } from "lucide-react";
 import { useRef, useState } from "react";
 import { useCart } from "@/components/cart/cart-provider";
-import { ButtonLink } from "@/components/ui/button";
+import { Button, ButtonLink } from "@/components/ui/button";
 import { QuantitySelector } from "@/components/ui/quantity-selector";
 import { formatPrice } from "@/lib/format";
 import { DemoWarning, EmptyCart, OrderingHeader, OrderingLoading, Totals } from "./ordering-ui";
 
 export function CartPage() {
-  const { cart, hydrated, itemCount, subtotal, updateQuantity, removeItem } = useCart();
+  const { cart, hydrated, itemCount, subtotal, updateQuantity, removeItem, clearCart } = useCart();
   const [announcement, setAnnouncement] = useState("");
+  const [confirmClear, setConfirmClear] = useState(false);
     const removeButtons = useRef(new Map<string, HTMLButtonElement>());
 
     function removeLine(lineId: string, name: string) {
@@ -40,7 +41,48 @@ export function CartPage() {
           <p className="mt-1 text-xs leading-6 text-muted">{formatPrice(item.unitPrice)} each</p>
           <div className="mt-3 flex flex-wrap items-end justify-between gap-3"><QuantitySelector label={`Quantity for ${item.name}`} value={item.quantity} onChange={(quantity) => { updateQuantity(item.lineId, quantity); setAnnouncement(`${item.name}: quantity ${quantity}.`); }} /><button type="button" ref={(button) => { if (button) removeButtons.current.set(item.lineId, button); else removeButtons.current.delete(item.lineId); }} aria-label={`Remove ${item.name}`} onClick={() => removeLine(item.lineId, item.name)} className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-xs font-semibold text-muted hover:bg-shell hover:text-error focus-visible:outline-2 focus-visible:outline-ember"><Trash2 aria-hidden="true" className="h-4 w-4" />Remove</button></div></div>
         </article></li>)}</ul>
-        <Link href="/bakery" className="mt-5 inline-flex min-h-12 items-center gap-2 text-sm font-semibold text-ember hover:underline"><ShoppingBag aria-hidden="true" className="h-4 w-4" />Add a little more</Link>
+        <div className="mt-5 flex flex-wrap items-center justify-between gap-4">
+          <Link href="/bakery" className="inline-flex min-h-12 items-center gap-2 text-sm font-semibold text-ember hover:underline"><ShoppingBag aria-hidden="true" className="h-4 w-4" />Add a little more</Link>
+          {!confirmClear ? (
+            <Button
+              type="button"
+              variant="secondary"
+              className="min-h-10 px-4 text-xs"
+              onClick={() => {
+                setConfirmClear(true);
+                requestAnimationFrame(() => document.getElementById("confirm-clear-cart")?.focus());
+              }}
+            >
+              <Trash2 aria-hidden="true" className="h-4 w-4" />
+              Clear cart
+            </Button>
+          ) : (
+            <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-line bg-paper p-3 text-xs">
+              <span className="font-semibold text-cocoa">Clear all items in your demo cart?</span>
+              <Button
+                id="confirm-clear-cart"
+                type="button"
+                className="min-h-9 px-4 text-xs"
+                onClick={() => {
+                  clearCart();
+                  setConfirmClear(false);
+                  setAnnouncement("Your demo cart has been cleared.");
+                  requestAnimationFrame(() => document.getElementById("empty-cart-heading")?.focus());
+                }}
+              >
+                Yes, clear cart
+              </Button>
+              <Button
+                type="button"
+                variant="secondary"
+                className="min-h-9 px-4 text-xs"
+                onClick={() => setConfirmClear(false)}
+              >
+                Keep items
+              </Button>
+            </div>
+          )}
+        </div>
       </section>
       <aside aria-labelledby="cart-summary-heading" className="rounded-3xl border border-line bg-paper p-6 shadow-card sm:p-7 lg:sticky lg:top-28"><p className="eyebrow text-ember">Made for your moment</p><h2 id="cart-summary-heading" className="mb-6 mt-3 font-display text-3xl">Your order summary</h2><Totals subtotal={subtotal} /><p className="mt-4 text-xs leading-6 text-muted">Illustrative prices. Select collection or delivery at checkout to see any configured demo charge.</p><ButtonLink href="/checkout" className="mt-6 w-full">Continue to guest checkout<ArrowRight aria-hidden="true" className="h-4 w-4" /></ButtonLink><p className="mt-4 text-center text-xs leading-5 text-muted">No account. No payment. A local demonstration only.</p></aside>
     </div>}</div>

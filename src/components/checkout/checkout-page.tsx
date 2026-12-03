@@ -7,7 +7,7 @@ import { ArrowRight, Check, Clock3, MapPin, Pencil, ShieldCheck, Truck } from "l
 import { useCart } from "@/components/cart/cart-provider";
 import { Button, ButtonLink } from "@/components/ui/button";
 import { formatPrice } from "@/lib/format";
-import { services } from "@/services";
+import { clientServices } from "@/services/client";
 import type { BusinessInfo, CreateOrderInput, FulfilmentType } from "@/types";
 import { createOrderInput, emptyFields, validateCheckout, type CheckoutErrors, type CheckoutFields } from "./checkout-validation";
 import { CustomerSummary, DemoWarning, EmptyCart, ItemSummary, OrderingHeader, OrderingLoading, Totals } from "./ordering-ui";
@@ -78,7 +78,7 @@ export function CheckoutPage({ business }: { business: BusinessInfo }) {
     setSubmissionError("");
     let reference: string;
     try {
-      const order = await services.orders.createOrder(review.input);
+      const order = await clientServices.orders.createOrder(review.input);
       reference = order.reference;
     } catch {
       submitting.current = false;

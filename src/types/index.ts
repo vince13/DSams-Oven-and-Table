@@ -149,6 +149,7 @@ export interface Order {
   reference: string;
   status: "demonstration";
   createdAt: string;
+  expiresAt?: string;
   customer: Customer;
   fulfilment: FulfilmentType;
   address?: Address;
@@ -181,6 +182,7 @@ export interface CustomOrderEnquiry {
   budget?: string;
   message: string;
   createdAt?: string;
+  expiresAt?: string;
 }
 
 export interface OpeningHours {

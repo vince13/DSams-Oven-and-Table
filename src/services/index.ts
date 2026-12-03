@@ -7,9 +7,12 @@ import { demoEnquiryService } from "@/services/demo/enquiries";
 import { demoBusinessInfoService } from "@/services/demo/business-info";
 import { demoCareersService } from "@/services/demo/careers";
 
+export { serverServices } from "@/services/server";
+export { clientServices } from "@/services/client";
+
 /**
- * Current composition root. The demonstration adapter is the only data source.
- * A future BOMI API adapter can replace these bindings without changing pages.
+ * Legacy unified service container kept for compatibility. Prefer importing
+ * `serverServices` in Server Components and `clientServices` in Client Components.
  */
 export const services: DemoServiceContainer = {
   catalogue: demoProductCatalogue,

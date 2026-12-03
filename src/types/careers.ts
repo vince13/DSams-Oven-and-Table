@@ -37,4 +37,5 @@ export interface JobApplication {
   declaration: boolean;
   status?: ApplicationStatus;
   createdAt?: string;
+  expiresAt?: string;
 }

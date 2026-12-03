@@ -18,37 +18,35 @@ const navigation = [
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [openPath, setOpenPath] = useState<string | null>(null);
+  const menuOpen = openPath === pathname;
   const { itemCount, hydrated } = useCart();
   const firstMobileLink = useRef<HTMLAnchorElement>(null);
-    const menuTrigger = useRef<HTMLButtonElement>(null);
-    const mobileDialog = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    setMenuOpen(false);
-  }, [pathname]);
+  const menuTrigger = useRef<HTMLButtonElement>(null);
+  const mobileDialog = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!menuOpen) return;
+    const trigger = menuTrigger.current;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-              event.preventDefault();
-              setMenuOpen(false);
-              return;
-            }
-            if (event.key === "Tab") {
-              const links = mobileDialog.current?.querySelectorAll<HTMLElement>("a[href], button:not([disabled])");
-              if (!links?.length) return;
-              const first = links[0];
-              const last = links[links.length - 1];
-              if (event.shiftKey && (document.activeElement === first || !mobileDialog.current?.contains(document.activeElement))) {
-                event.preventDefault();
-                last.focus();
-              } else if (!event.shiftKey && (document.activeElement === last || !mobileDialog.current?.contains(document.activeElement))) {
-                event.preventDefault();
-                first.focus();
-              }
-            }
+        event.preventDefault();
+        setOpenPath(null);
+        return;
+      }
+      if (event.key === "Tab") {
+        const links = mobileDialog.current?.querySelectorAll<HTMLElement>("a[href], button:not([disabled])");
+        if (!links?.length) return;
+        const first = links[0];
+        const last = links[links.length - 1];
+        if (event.shiftKey && (document.activeElement === first || !mobileDialog.current?.contains(document.activeElement))) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && (document.activeElement === last || !mobileDialog.current?.contains(document.activeElement))) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
     };
     document.addEventListener("keydown", onKeyDown);
     const previousOverflow = document.body.style.overflow;
@@ -58,13 +56,13 @@ export function SiteHeader() {
       document.removeEventListener("keydown", onKeyDown);
       document.body.style.overflow = previousOverflow;
       window.clearTimeout(focusTimer);
-            menuTrigger.current?.focus();
+      trigger?.focus();
     };
   }, [menuOpen]);
 
   useEffect(() => {
     const desktop = window.matchMedia("(min-width: 1024px)");
-    const closeOnDesktop = () => { if (desktop.matches) setMenuOpen(false); };
+    const closeOnDesktop = () => { if (desktop.matches) setOpenPath(null); };
     desktop.addEventListener("change", closeOnDesktop);
     return () => desktop.removeEventListener("change", closeOnDesktop);
   }, []);
@@ -135,7 +133,7 @@ export function SiteHeader() {
             <button
               type="button"
               ref={menuTrigger}
-                            onClick={() => setMenuOpen((open) => !open)}
+              onClick={() => setOpenPath((current) => (current === pathname ? null : pathname))}
               aria-expanded={menuOpen}
               aria-controls="mobile-navigation"
               aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
@@ -164,7 +162,7 @@ export function SiteHeader() {
                   key={item.href}
                   ref={index === 0 ? firstMobileLink : undefined}
                   href={item.href}
-                  onNavigate={() => setMenuOpen(false)}
+                  onNavigate={() => setOpenPath(null)}
                   aria-current={active ? "page" : undefined}
                   className={cn(
                     "flex items-center justify-between border-b border-line/70 py-4 font-display text-2xl tracking-tight focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember",
@@ -179,20 +177,20 @@ export function SiteHeader() {
             <div className="mt-5 grid grid-cols-2 gap-3">
               <Link
                 href="/cart"
-                onNavigate={() => setMenuOpen(false)}
+                onNavigate={() => setOpenPath(null)}
                 className="inline-flex min-h-12 items-center justify-center rounded-full border border-cocoa/20 px-4 text-sm font-semibold text-cocoa"
               >
                 View cart ({hydrated ? itemCount : 0})
               </Link>
               <Link
                 href="/enquiries?type=custom-cake"
-                onNavigate={() => setMenuOpen(false)}
+                onNavigate={() => setOpenPath(null)}
                 className="inline-flex min-h-12 items-center justify-center rounded-full bg-ember px-4 text-sm font-semibold text-white"
               >
                 Custom order
               </Link>
             </div>
-            <button type="button" onClick={() => setMenuOpen(false)} className="mt-4 inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-line px-4 text-sm font-semibold"><X aria-hidden className="h-4 w-4" />Close navigation</button>
+            <button type="button" onClick={() => setOpenPath(null)} className="mt-4 inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-line px-4 text-sm font-semibold"><X aria-hidden className="h-4 w-4" />Close navigation</button>
             <p className="mt-4 text-xs leading-relaxed text-muted">
               Browse as a guest. No account or payment is required for this demonstration.
             </p>

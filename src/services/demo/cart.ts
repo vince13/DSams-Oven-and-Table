@@ -2,11 +2,14 @@ import type { Cart } from "@/types";
 import type { CartService } from "@/services/contracts";
 import { demoProducts } from "@/data/products";
 import { rebuildCartItems } from "@/lib/cart-helpers";
+import { DEMO_RETENTION_DAYS, demoExpiryIso, isExpiredRecord } from "@/services/demo/storage";
 
 const ID_KEY = "dsams-demo-cart-id";
 const ITEMS_KEY = "dsams-demo-cart-items";
 const UPDATED_KEY = "dsams-demo-cart-updated-at";
+const EXPIRES_KEY = "dsams-demo-cart-expires-at";
 export const CART_STORAGE_WARNING = "Your cart is available in this tab, but could not be saved in this browser. Enable browser storage or free up space, then change your cart to retry. Reloading or closing this tab may lose your changes.";
+export const CART_EXPIRY_NOTICE = `Your previous demonstration cart expired after ${DEMO_RETENTION_DAYS} days and was cleared for your privacy.`;
 
 function emptyCart(): Cart {
   return { id: "demo-cart", items: [], currency: "NGN", updatedAt: new Date(0).toISOString() };
@@ -18,9 +21,15 @@ function validTimestamp(value: unknown): string {
     : new Date(0).toISOString();
 }
 
+function removeKey(storage: Storage, key: string) {
+  if (typeof storage.removeItem === "function") storage.removeItem(key);
+  else storage.setItem(key, "");
+}
+
 export function createDemoCartService(): CartService {
   let memory: Cart | undefined;
   let warning: string | null = null;
+  let expiryNotice: string | null = null;
 
   return {
     async loadCart() {
@@ -29,8 +38,23 @@ export function createDemoCartService(): CartService {
       if (typeof window === "undefined") return emptyCart();
       try {
         const storage = window.localStorage;
+        const rawExpires = storage.getItem(EXPIRES_KEY);
         const raw = storage.getItem(ITEMS_KEY);
         let items: Cart["items"] = [];
+        if (isExpiredRecord(rawExpires)) {
+          try {
+            const previous = raw ? rebuildCartItems(JSON.parse(raw), demoProducts) : [];
+            if (previous.length > 0) expiryNotice = CART_EXPIRY_NOTICE;
+          } catch {
+            expiryNotice = CART_EXPIRY_NOTICE;
+          }
+          removeKey(storage, ITEMS_KEY);
+          removeKey(storage, ID_KEY);
+          removeKey(storage, UPDATED_KEY);
+          removeKey(storage, EXPIRES_KEY);
+          memory = emptyCart();
+          return structuredClone(memory);
+        }
         try {
           items = raw ? rebuildCartItems(JSON.parse(raw), demoProducts) : [];
         } catch {
@@ -64,6 +88,29 @@ export function createDemoCartService(): CartService {
         storage.setItem(ITEMS_KEY, JSON.stringify(memory.items));
         storage.setItem(ID_KEY, memory.id);
         storage.setItem(UPDATED_KEY, memory.updatedAt);
+        if (memory.items.length > 0) {
+          storage.setItem(EXPIRES_KEY, demoExpiryIso());
+          expiryNotice = null;
+        } else {
+          removeKey(storage, EXPIRES_KEY);
+        }
+        warning = null;
+      } catch {
+        warning = CART_STORAGE_WARNING;
+        throw new Error(CART_STORAGE_WARNING);
+      }
+    },
+
+    async clearCart() {
+      memory = emptyCart();
+      expiryNotice = null;
+      try {
+        if (typeof window === "undefined") throw new Error("Browser storage is unavailable.");
+        const storage = window.localStorage;
+        removeKey(storage, ITEMS_KEY);
+        removeKey(storage, ID_KEY);
+        removeKey(storage, UPDATED_KEY);
+        removeKey(storage, EXPIRES_KEY);
         warning = null;
       } catch {
         warning = CART_STORAGE_WARNING;
@@ -73,6 +120,10 @@ export function createDemoCartService(): CartService {
 
     getPersistenceWarning() {
       return warning;
+    },
+
+    getExpiryNotice() {
+      return expiryNotice;
     },
   };
 }

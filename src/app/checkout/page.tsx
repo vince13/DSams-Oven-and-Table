@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { CheckoutPage } from "@/components/checkout/checkout-page";
-import { services } from "@/services";
+import { serverServices } from "@/services/server";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -11,6 +11,6 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default async function Page() {
-  const business = await services.businessInfo.getBusinessInfo();
+  const business = await serverServices.businessInfo.getBusinessInfo();
   return <CheckoutPage business={business} />;
 }

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Clock, MapPin, Mail, Phone } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
-import { services } from "@/services/public";
+import { serverServices } from "@/services/server";
 
 const shopLinks = [
   { href: "/restaurant", label: "Restaurant menu" },
@@ -18,8 +18,15 @@ const companyLinks = [
   { href: "/careers", label: "Careers" },
 ];
 
+const policyLinks = [
+  { href: "/privacy", label: "Privacy (draft)" },
+  { href: "/terms", label: "Terms (draft)" },
+  { href: "/refunds", label: "Refunds (draft)" },
+  { href: "/allergens", label: "Allergens (draft)" },
+];
+
 export async function SiteFooter() {
-  const business = await services.businessInfo.getBusinessInfo();
+  const business = await serverServices.businessInfo.getBusinessInfo();
 
   return (
     <footer className="bg-cocoa text-white">
@@ -104,6 +111,17 @@ export async function SiteFooter() {
         <div className="mt-14 border-t border-white/10 pt-7">
           <div className="flex flex-col gap-4 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between">
             <p>© {new Date().getFullYear()} D Sams Oven &amp; Table. Frontend demonstration.</p>
+            <nav aria-label="Policy drafts" className="flex flex-wrap gap-x-5 gap-y-2">
+              {policyLinks.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-honey"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
             <p>No orders, payments or enquiries are transmitted from this preview.</p>
           </div>
         </div>

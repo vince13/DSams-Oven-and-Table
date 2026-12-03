@@ -13,7 +13,7 @@ import {
   Users,
 } from "lucide-react";
 import type { JobDepartment } from "@/types/careers";
-import { services } from "@/services";
+import { serverServices } from "@/services/server";
 import { JobApplicationForm } from "@/components/careers/job-application-form";
 import { JsonLd } from "@/components/seo/json-ld";
 import { pageMetadata } from "@/lib/seo";
@@ -34,7 +34,7 @@ const roleImageAlts: Record<JobDepartment, string> = {
 };
 
 export async function generateStaticParams() {
-  const roles = await services.careers.listOpenRoles();
+  const roles = await serverServices.careers.listOpenRoles();
   return roles.map((role) => ({ slug: role.slug }));
 }
 
@@ -44,7 +44,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const role = await services.careers.getRole(slug);
+  const role = await serverServices.careers.getRole(slug);
   if (!role) {
     return {
       title: "Role not found",
@@ -72,8 +72,8 @@ export default async function RolePage({
 }) {
   const { slug } = await params;
   const [role, roles] = await Promise.all([
-    services.careers.getRole(slug),
-    services.careers.listOpenRoles(),
+    serverServices.careers.getRole(slug),
+    serverServices.careers.listOpenRoles(),
   ]);
   if (!role) notFound();
 

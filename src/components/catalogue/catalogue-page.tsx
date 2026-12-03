@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight, Check, ShoppingBag } from "lucide-react";
-import { services } from "@/services";
+import { serverServices } from "@/services/server";
 import { CatalogueBrowser } from "@/components/catalogue/catalogue-browser";
 
 export type Collection = "restaurant" | "bakery" | "bread" | "cakes" | "all";
@@ -87,9 +87,9 @@ const collections = {
 export async function CataloguePage({ collection }: { collection: Collection }) {
   const content = collections[collection];
   const [allProducts, allCategories, menuProducts] = await Promise.all([
-    services.catalogue.listProducts(),
-    services.catalogue.listCategories(),
-    collection === "restaurant" ? services.menu.listMenuItems() : Promise.resolve([]),
+    serverServices.catalogue.listProducts(),
+    serverServices.catalogue.listCategories(),
+    collection === "restaurant" ? serverServices.menu.listMenuItems() : Promise.resolve([]),
   ]);
   const products = collection === "restaurant"
     ? [...menuProducts, ...allProducts.filter((product) => product.kind === "bundle" && product.categoryId !== "bread-bundles")]

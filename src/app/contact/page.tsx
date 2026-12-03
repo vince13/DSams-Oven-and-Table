@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { Clock3, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
-import { services } from "@/services/public";
+import { serverServices } from "@/services/server";
 import { EnquirySection } from "@/components/enquiries/enquiry-section";
-import type { EnquiryQuery } from "@/components/enquiries/enquiry-fields";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -15,8 +14,8 @@ export const metadata: Metadata = pageMetadata({
   keywords: ["D Sams contact", "Okposi restaurant location", "Ebonyi bakery"],
 });
 
-export default async function ContactPage({ searchParams }: { searchParams: Promise<EnquiryQuery> }) {
-  const [business, query] = await Promise.all([services.businessInfo.getBusinessInfo(), searchParams]);
+export default async function ContactPage() {
+  const business = await serverServices.businessInfo.getBusinessInfo();
   return (
     <>
       <header className="border-b border-line bg-shell/60 py-12 sm:py-16 lg:py-20">
@@ -45,7 +44,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
       <section aria-labelledby="contact-enquiry-heading" className="border-t border-line bg-shell/40 py-12 lg:py-16">
         <div className="container-page grid items-start gap-9 lg:grid-cols-[0.72fr_1.5fr] lg:gap-14">
           <div><p className="eyebrow text-ember">Try the enquiry experience</p><h2 id="contact-enquiry-heading" className="mt-4 font-display text-4xl leading-tight">A question, a cake,<br />a gathering?</h2><p className="mt-5 text-sm leading-7 text-muted">Use the demo form to explore custom cakes, bulk bread, catering, dining questions, events or a general enquiry.</p><div className="mt-7 rounded-3xl bg-cocoa p-6 text-cream"><ShieldCheck aria-hidden="true" className="h-7 w-7 text-honey" /><h3 className="mt-4 font-display text-2xl">Just a rehearsal.</h3><p className="mt-4 text-sm leading-7 text-cream/80">Use fictitious information only. The form saves in this browser, not to a business inbox. No real enquiry is sent, and no response or reservation is arranged.</p></div></div>
-          <EnquirySection query={query} />
+          <EnquirySection />
         </div>
       </section>
     </>

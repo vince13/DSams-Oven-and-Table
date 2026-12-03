@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, CakeSlice, UtensilsCrossed, Wheat } from "lucide-react";
-import { services } from "@/services/public";
+import { serverServices } from "@/services/server";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -30,7 +30,7 @@ const collections = [
 ];
 
 export default async function AboutPage() {
-  const business = await services.businessInfo.getBusinessInfo();
+  const business = await serverServices.businessInfo.getBusinessInfo();
   return (
     <>
       <header className="container-page py-12 sm:py-16 lg:py-20">

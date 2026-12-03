@@ -1,10 +1,9 @@
 import type { Product, ProductCategory } from "@/types";
-import { getCategory } from "@/data/categories";
 import { ProductCard } from "@/components/product/product-card";
 
 export function ProductGrid({
   products,
-  categories,
+  categories = [],
   priorityCount = 0,
   className,
 }: {
@@ -24,8 +23,7 @@ export function ProductGrid({
           key={product.id}
           product={product}
           categoryName={
-            categories?.find((category) => category.id === product.categoryId)?.name ??
-            getCategory(product.categoryId)?.name
+            categories.find((category) => category.id === product.categoryId)?.name
           }
           priority={index < priorityCount}
         />

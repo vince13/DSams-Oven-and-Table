@@ -12,7 +12,7 @@ import {
 } from "react";
 import Link from "next/link";
 import { CheckCircle2, X } from "lucide-react";
-import { services } from "@/services";
+import { clientServices } from "@/services/client";
 import type { Cart, CartItem, Product, SelectedVariation } from "@/types";
 import { clampQuantity, createCartItem, defaultSelections } from "@/lib/cart-helpers";
 const CART_STORAGE_WARNING = "Your cart is available in this tab only. Enable browser storage to keep it after a reload.";
@@ -43,6 +43,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [notice, setNotice] = useState<{ name: string; lineId: string } | null>(null);
   const noticeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [persistenceWarning, setPersistenceWarning] = useState<string | null>(null);
+  const [expiryNotice, setExpiryNotice] = useState<string | null>(null);
   const [cartError, setCartError] = useState<string | null>(null);
   const hydratedRef = useRef(false);
   const pendingChanges = useRef<Array<(current: Cart) => Cart>>([]);
@@ -60,9 +61,11 @@ export function CartProvider({ children }: { children: ReactNode }) {
     async function hydrate() {
       let restored = emptyCart;
       let warning: string | null = null;
+      let expired: string | null = null;
       try {
-        restored = await services.cart.loadCart();
-        warning = services.cart.getPersistenceWarning();
+        restored = await clientServices.cart.loadCart();
+        warning = clientServices.cart.getPersistenceWarning();
+        expired = clientServices.cart.getExpiryNotice?.() ?? null;
       } catch {
         warning = CART_STORAGE_WARNING;
       }
@@ -72,6 +75,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       hydratedRef.current = true;
       setCart(next);
       setPersistenceWarning(warning);
+      setExpiryNotice(expired);
       setHydrated(true);
     }
 
@@ -86,8 +90,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
     saveQueue.current = saveQueue.current.catch(() => {}).then(async () => {
       if (!active) return;
       try {
-        await services.cart.persistCart(cart);
-        if (active) setPersistenceWarning(services.cart.getPersistenceWarning());
+        await clientServices.cart.persistCart(cart);
+        if (active) setPersistenceWarning(clientServices.cart.getPersistenceWarning());
       } catch {
         if (active) setPersistenceWarning(CART_STORAGE_WARNING);
       }
@@ -162,6 +166,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, [changeCart]);
 
   const clearCart = useCallback(() => {
+    setExpiryNotice(null);
+    setCartError(null);
     changeCart((current) => ({
       ...current,
       items: [],
@@ -189,10 +195,22 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   return (
     <CartContext.Provider value={value}>
-      {(persistenceWarning || cartError) && (
+      {(persistenceWarning || cartError || expiryNotice) && (
         <div role="status" aria-live="polite" className="relative z-[80] border-b border-cocoa/20 bg-honey px-4 py-3 text-center text-sm text-cocoa">
           {persistenceWarning && <p>{persistenceWarning}</p>}
           {cartError && <p>{cartError}</p>}
+          {expiryNotice && (
+            <p className="inline-flex flex-wrap items-center justify-center gap-3">
+              <span>{expiryNotice}</span>
+              <button
+                type="button"
+                onClick={() => setExpiryNotice(null)}
+                className="underline underline-offset-4 hover:text-ember focus-visible:outline-2 focus-visible:outline-ember"
+              >
+                Dismiss
+              </button>
+            </p>
+          )}
         </div>
       )}
       {children}

@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import Link from "next/link";
 import { ArrowUpRight, CakeSlice, ClipboardList, Wheat } from "lucide-react";
 import { EnquirySection } from "@/components/enquiries/enquiry-section";
-import { enquiryTypes, type EnquiryQuery } from "@/components/enquiries/enquiry-fields";
+import { enquiryTypes } from "@/components/enquiries/enquiry-fields";
+import { EnquiryTypeNav } from "@/components/enquiries/enquiry-prefill-client";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -15,8 +17,7 @@ export const metadata: Metadata = pageMetadata({
   keywords: ["custom cake enquiry", "bulk bread order", "catering enquiry"],
 });
 
-export default async function EnquiriesPage({ searchParams }: { searchParams: Promise<EnquiryQuery> }) {
-  const query = await searchParams;
+export default function EnquiriesPage() {
   return (
     <>
       <header className="border-b border-line bg-shell/60 py-12 sm:py-16 lg:py-20">
@@ -34,7 +35,23 @@ export default async function EnquiriesPage({ searchParams }: { searchParams: Pr
             <p className="eyebrow text-ember">Room for every kind of plan</p>
             <h2 className="mt-3 font-display text-3xl">What are you thinking?</h2>
             <p className="mt-4 text-sm leading-7 text-muted">Pick a starting point, then add as much or as little detail as you know. All dates, options and budgets are unconfirmed requests.</p>
-            <nav aria-label="Enquiry types" className="mt-5 flex flex-wrap gap-2">{enquiryTypes.map((type) => <Link key={type.value} href={{ pathname: "/enquiries", query: { ...query, type: type.value } }} className="rounded-full border border-line bg-paper px-4 py-2.5 text-sm text-cocoa transition-colors hover:border-ember hover:text-ember focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember">{type.label}</Link>)}</nav>
+            <Suspense
+              fallback={
+                <nav aria-label="Enquiry types" className="mt-5 flex flex-wrap gap-2">
+                  {enquiryTypes.map((type) => (
+                    <Link
+                      key={type.value}
+                      href={`/enquiries?type=${type.value}`}
+                      className="rounded-full border border-line bg-paper px-4 py-2.5 text-sm text-cocoa transition-colors hover:border-ember hover:text-ember focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember"
+                    >
+                      {type.label}
+                    </Link>
+                  ))}
+                </nav>
+              }
+            >
+              <EnquiryTypeNav />
+            </Suspense>
           </section>
           <section className="rounded-3xl border border-line bg-paper p-6">
             <h2 className="font-display text-2xl">A few helpful details</h2>
@@ -51,7 +68,7 @@ export default async function EnquiriesPage({ searchParams }: { searchParams: Pr
             <Link href="/contact" className="mt-5 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-honey-light underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-honey">Contact details & location<ArrowUpRight aria-hidden="true" className="h-4 w-4" /></Link>
           </section>
         </aside>
-        <EnquirySection query={query} />
+        <EnquirySection />
       </div>
     </>
   );

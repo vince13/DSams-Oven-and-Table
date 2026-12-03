@@ -3,6 +3,7 @@ node_modules/
 out/
 playwright-report/
 test-results/
+qa-evidence-2026-12-01-controlled/
 *.log
 .DS_Store
 .env*.local

@@ -7,11 +7,12 @@
     "dev": "next dev --webpack",
     "build": "next build --webpack",
     "start": "next start",
+    "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "node --test src/services/demo/adapters.test.cjs src/components/product/product-options.test.mjs src/components/enquiries/enquiry-fields.test.mjs",
-        "test:checkout": "CHECKOUT_UNIT_ONLY=1 playwright test --config src/components/checkout/playwright.config.ts checkout-validation.spec.ts",
-        "test:e2e": "node tests/run-qa.mjs",
-        "test:visual": "node tests/contact-sheets.mjs"
+    "test:checkout": "CHECKOUT_UNIT_ONLY=1 playwright test --config src/components/checkout/playwright.config.ts checkout-validation.spec.ts",
+    "test:e2e": "node tests/run-qa.mjs",
+    "test:visual": "node tests/contact-sheets.mjs"
   },
   "dependencies": {
     "lucide-react": "^0.577.0",
@@ -25,6 +26,8 @@
     "@types/node": "^24.10.4",
     "@types/react": "^19.2.9",
     "@types/react-dom": "^19.2.3",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.4.6",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3"
   }

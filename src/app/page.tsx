@@ -15,10 +15,9 @@ import {
   Wheat,
 } from "lucide-react";
 import type { Metadata } from "next";
-import { services } from "@/services";
+import { serverServices } from "@/services/server";
 import { formatPrice } from "@/lib/format";
 import { ProductGrid } from "@/components/product/product-grid";
-import { ProductCard } from "@/components/product/product-card";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { pageMetadata } from "@/lib/seo";
 
@@ -40,9 +39,10 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default async function HomePage() {
-  const [products, business] = await Promise.all([
-    services.catalogue.listProducts(),
-    services.businessInfo.getBusinessInfo(),
+  const [products, categories, business] = await Promise.all([
+    serverServices.catalogue.listProducts(),
+    serverServices.catalogue.listCategories(),
+    serverServices.businessInfo.getBusinessInfo(),
   ]);
   const bestsellers = products.filter((product) => product.bestseller).slice(0, 4);
   const featuredDishes = products
@@ -309,7 +309,7 @@ export default async function HomePage() {
           />
           <ProductGrid
             products={bestsellers}
-            priorityCount={2}
+            categories={categories}
             className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
           />
         </div>
@@ -415,6 +415,7 @@ export default async function HomePage() {
           />
           <ProductGrid
             products={featuredDishes}
+            categories={categories}
             className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
           />
         </div>

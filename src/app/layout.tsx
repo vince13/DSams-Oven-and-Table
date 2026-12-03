@@ -6,7 +6,7 @@ import { CartProvider } from "@/components/cart/cart-provider";
 import { JsonLd } from "@/components/seo/json-ld";
 import { siteConfig, siteIndexable, siteUrl } from "@/lib/site";
 import { businessSchema, websiteSchema } from "@/lib/structured-data";
-import { services } from "@/services";
+import { serverServices } from "@/services/server";
 import "./globals.css";
 
 const fraunces = localFont({
@@ -79,7 +79,22 @@ export const metadata: Metadata = {
         },
       }
     : { index: false, follow: false },
-  icons: { icon: "/favicon.ico" },
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
+      { url: "/favicon-48x48.png", sizes: "48x48", type: "image/png" },
+      { url: "/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: "/icon-512.png", sizes: "512x512", type: "image/png" },
+    ],
+    shortcut: [{ url: "/favicon.ico" }],
+    apple: [{ url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png" }],
+  },
+  appleWebApp: {
+    capable: true,
+    title: siteConfig.shortName,
+    statusBarStyle: "default",
+  },
   manifest: "/manifest.webmanifest",
   formatDetection: { telephone: false, address: false, email: false },
 };
@@ -94,7 +109,7 @@ export const viewport: Viewport = {
 export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  const business = await services.businessInfo.getBusinessInfo();
+  const business = await serverServices.businessInfo.getBusinessInfo();
 
   return (
     <html lang="en-NG" data-scroll-behavior="smooth" className={`${fraunces.variable} ${manrope.variable}`}>

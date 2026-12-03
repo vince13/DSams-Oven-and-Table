@@ -10,7 +10,7 @@ import {
   Sparkles,
   Users,
 } from "lucide-react";
-import { services } from "@/services";
+import { serverServices } from "@/services/server";
 import { JobsExplorer } from "@/components/careers/jobs-explorer";
 import { JobApplicationForm } from "@/components/careers/job-application-form";
 import { pageMetadata } from "@/lib/seo";
@@ -69,7 +69,7 @@ const processSteps = [
 ];
 
 export default async function CareersPage() {
-  const roles = await services.careers.listOpenRoles();
+  const roles = await serverServices.careers.listOpenRoles();
   const departments = new Set(roles.map((role) => role.department));
 
   return (

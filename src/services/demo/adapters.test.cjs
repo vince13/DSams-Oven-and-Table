@@ -30,8 +30,10 @@ const { demoMenuService } = require("./menu.ts");
 const { demoProductCatalogue } = require("./catalogue.ts");
 const { demoCareersService } = require("./careers.ts");
 const { demoBusinessInfoService } = require("./business-info.ts");
-const { createDemoReference, createShortDemoReference } = require("./storage.ts");
-const { absoluteUrl, productionSiteUrl, siteConfig } = require("../../lib/site.ts");
+const { createDemoReference, createShortDemoReference, demoExpiryIso, isExpiredRecord } = require("./storage.ts");
+const { serverServices } = require("../server.ts");
+const { clientServices } = require("../client.ts");
+const { absoluteUrl, productionSiteUrl, resolveSiteEnvironment, siteConfig } = require("../../lib/site.ts");
 const { businessSchema, productSchema } = require("../../lib/structured-data.ts");
 const originalWindow = Object.getOwnPropertyDescriptor(globalThis, "window");
 let values;
@@ -423,4 +425,83 @@ test("site configuration, business info and structured data integrate the produc
 
   const prodSchema = productSchema(demoProducts[0]);
   assert.equal(prodSchema.url, `https://dsamsovenandtable.com/products/${demoProducts[0].slug}`);
+});
+
+test("resolveSiteEnvironment blocks indexing on Vercel Preview deployments unless overridden", () => {
+  const preview = resolveSiteEnvironment({
+    NODE_ENV: "production",
+    VERCEL_ENV: "preview",
+    VERCEL_URL: "dsams-git-preview.vercel.app",
+  });
+  assert.equal(preview.siteIndexable, false);
+  assert.equal(preview.siteUrl.origin, "https://dsams-git-preview.vercel.app");
+
+  const prod = resolveSiteEnvironment({
+    NODE_ENV: "production",
+    VERCEL_ENV: "production",
+  });
+  assert.equal(prod.siteIndexable, true);
+  assert.equal(prod.siteUrl.origin, "https://dsamsovenandtable.com");
+
+  const forcedOff = resolveSiteEnvironment({
+    NODE_ENV: "production",
+    VERCEL_ENV: "production",
+    NEXT_PUBLIC_SITE_INDEXABLE: "false",
+  });
+  assert.equal(forcedOff.siteIndexable, false);
+});
+
+test("serverServices and clientServices expose clean separate boundaries", async () => {
+  assert.equal(typeof serverServices.catalogue.listProducts, "function");
+  assert.equal(typeof serverServices.businessInfo.getBusinessInfo, "function");
+  assert.equal(typeof serverServices.careers.listOpenRoles, "function");
+  assert.equal("orders" in serverServices, false);
+
+  assert.equal(typeof clientServices.cart.loadCart, "function");
+  assert.equal(typeof clientServices.orders.createOrder, "function");
+  assert.equal(typeof clientServices.enquiries.submitEnquiry, "function");
+  assert.equal(typeof clientServices.careers.submitApplication, "function");
+  assert.equal("catalogue" in clientServices, false);
+});
+
+test("local demonstration storage expires stale records with explicit notices and supports explicit clearing", async () => {
+  const pastIso = new Date(Date.now() - 60_000).toISOString();
+  assert.equal(isExpiredRecord(pastIso), true);
+  assert.equal(isExpiredRecord(demoExpiryIso()), false);
+
+  // Expired cart
+  values.set("dsams-demo-cart-items", JSON.stringify([line(1)]));
+  values.set("dsams-demo-cart-expires-at", pastIso);
+  const cartSvc = createDemoCartService();
+  const loaded = await cartSvc.loadCart();
+  assert.equal(loaded.items.length, 0);
+  assert.match(cartSvc.getExpiryNotice() ?? "", /expired after 7 days/i);
+
+  // Explicit clear cart
+  await cartSvc.persistCart(cart([line(1)]));
+  assert.ok(values.get("dsams-demo-cart-expires-at"));
+  await cartSvc.clearCart();
+  assert.equal((await cartSvc.loadCart()).items.length, 0);
+
+  // Expired enquiry purged with notice, active retained
+  const { reference: activeRef } = await demoEnquiryService.submitEnquiry(enquiryInput());
+  const savedEnq = JSON.parse(values.get("dsams-demo-enquiries"));
+  savedEnq.push({ ...savedEnq[0], reference: "DS-ENQ-OLD", expiresAt: pastIso });
+  values.set("dsams-demo-enquiries", JSON.stringify(savedEnq));
+  assert.equal(await demoEnquiryService.countDemonstrationEnquiries(), 1);
+  assert.match(demoEnquiryService.getExpiryNotice() ?? "", /expired/i);
+  assert.equal(JSON.parse(values.get("dsams-demo-enquiries"))[0].reference, activeRef);
+  await demoEnquiryService.clearDemonstrationEnquiries();
+  assert.equal(await demoEnquiryService.countDemonstrationEnquiries(), 0);
+
+  // Expired application purged with notice, active retained
+  const { reference: jobRef } = await demoCareersService.submitApplication(jobApplicationInput());
+  const savedJobs = JSON.parse(values.get("dsams-demo-job-applications"));
+  savedJobs.push({ ...savedJobs[0], reference: "DS-JOB-OLD001", expiresAt: pastIso });
+  values.set("dsams-demo-job-applications", JSON.stringify(savedJobs));
+  assert.equal(await demoCareersService.countDemonstrationApplications(), 1);
+  assert.match(demoCareersService.getExpiryNotice() ?? "", /expired/i);
+  assert.equal(JSON.parse(values.get("dsams-demo-job-applications"))[0].reference, jobRef);
+  await demoCareersService.clearDemonstrationApplications();
+  assert.equal(await demoCareersService.countDemonstrationApplications(), 0);
 });
