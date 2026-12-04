@@ -9,10 +9,21 @@ import {
   Film,
   ImageDown,
   Play,
+  RotateCcw,
+  Type,
   X,
 } from "lucide-react";
 import type { BusinessInfo } from "@/types";
 import type { TvBoard } from "./menu-helpers";
+import {
+  clampTvScale,
+  isDefaultTvTypography,
+  TV_FONT_OPTIONS,
+  TV_MAX_CUSTOM_SCALE,
+  TV_MIN_CUSTOM_SCALE,
+  TV_SIZE_PRESETS,
+  type TvTypographyConfig,
+} from "./menu-typography";
 import {
   checkMp4ExportSupport,
   drawBoardPreview,
@@ -31,10 +42,13 @@ interface MenuTvExportModalProps {
   durationsByBoardId: Record<string, number>;
   defaultDurationSeconds: number;
   transition: TvTransitionStyle;
+  typography: TvTypographyConfig;
   onChangeSelection: (selectedIds: string[]) => void;
   onChangeDuration: (boardId: string, seconds: number) => void;
   onSetAllDurations: (seconds: number) => void;
   onChangeTransition: (transition: TvTransitionStyle) => void;
+  onChangeTypography: (typography: TvTypographyConfig) => void;
+  onResetTypography: () => void;
   onApplyToLiveTv: () => void;
   onClose: () => void;
 }
@@ -48,10 +62,13 @@ export function MenuTvExportModal({
   durationsByBoardId,
   defaultDurationSeconds,
   transition,
+  typography,
   onChangeSelection,
   onChangeDuration,
   onSetAllDurations,
   onChangeTransition,
+  onChangeTypography,
+  onResetTypography,
   onApplyToLiveTv,
   onClose,
 }: MenuTvExportModalProps) {
@@ -102,8 +119,15 @@ export function MenuTvExportModal({
   useEffect(() => {
     const canvas = previewCanvasRef.current;
     if (!canvas || !previewBoard) return;
-    void drawBoardPreview(canvas, previewBoard, business, safePreviewIdx, selectedBoards.length);
-  }, [business, previewBoard, safePreviewIdx, selectedBoards.length]);
+    void drawBoardPreview(
+      canvas,
+      previewBoard,
+      business,
+      safePreviewIdx,
+      selectedBoards.length,
+      typography,
+    );
+  }, [business, previewBoard, safePreviewIdx, selectedBoards.length, typography]);
 
   const totalDurationSeconds = selectedBoards.reduce(
     (sum, board) => sum + (durationsByBoardId[board.id] ?? defaultDurationSeconds),
@@ -158,6 +182,7 @@ export function MenuTvExportModal({
         })),
         business,
         transition,
+        typography,
         onProgress: setProgress,
         signal: controller.signal,
       });
@@ -188,7 +213,13 @@ export function MenuTvExportModal({
   const handleDownloadPng = async (board: TvBoard, slideIndex: number) => {
     setExportError(null);
     try {
-      const blob = await exportBoardAsPng(board, business, slideIndex, selectedBoards.length);
+      const blob = await exportBoardAsPng(
+        board,
+        business,
+        slideIndex,
+        selectedBoards.length,
+        typography,
+      );
       triggerDownload(blob, `dsams-tv-screen-${slideIndex + 1}.png`);
     } catch (err) {
       setExportError(err instanceof Error ? err.message : "Could not export PNG slide.");
@@ -352,10 +383,147 @@ export function MenuTvExportModal({
               </ul>
             </section>
 
+            {/* Display & Typography Controls */}
+            <section
+              aria-labelledby="tv-typography-heading"
+              className="rounded-xl border border-white/10 bg-cocoa/60 p-4"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <Type aria-hidden className="h-4 w-4 text-honey" />
+                  <h3 id="tv-typography-heading" className="font-display text-base text-white">
+                    2. Display &amp; Typography
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={onResetTypography}
+                  disabled={isDefaultTvTypography(typography)}
+                  className="inline-flex items-center gap-1 rounded-full border border-white/20 px-2.5 py-1 text-[11px] font-semibold text-white/85 hover:border-honey hover:text-honey disabled:opacity-35"
+                >
+                  <RotateCcw aria-hidden className="h-3 w-3" />
+                  Reset typography
+                </button>
+              </div>
+
+              <div className="mt-3 space-y-4">
+                <div>
+                  <p className="text-xs font-semibold text-white/75">Font style</p>
+                  <div className="mt-2 grid gap-2 sm:grid-cols-2" role="radiogroup" aria-label="TV font style">
+                    {TV_FONT_OPTIONS.map((font) => {
+                      const active = typography.fontId === font.id;
+                      return (
+                        <button
+                          key={font.id}
+                          type="button"
+                          role="radio"
+                          aria-checked={active}
+                          onClick={() =>
+                            onChangeTypography({
+                              ...typography,
+                              fontId: font.id,
+                            })
+                          }
+                          className={cn(
+                            "rounded-lg border px-3 py-2 text-left transition-colors",
+                            active
+                              ? "border-honey bg-honey/15 text-white"
+                              : "border-white/15 bg-ink/50 text-white/80 hover:border-honey/50",
+                          )}
+                        >
+                          <span className="block text-xs font-semibold text-honey-light">
+                            {font.label}
+                          </span>
+                          <span className="mt-0.5 block text-[11px] leading-snug text-white/65">
+                            {font.description}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <p className="text-xs font-semibold text-white/75">Text size</p>
+                    <span className="text-[11px] font-semibold text-honey">
+                      {Math.round(typography.scale * 100)}% scale
+                    </span>
+                  </div>
+                  <div className="mt-2 flex flex-wrap gap-1.5" role="radiogroup" aria-label="TV font size preset">
+                    {TV_SIZE_PRESETS.map((preset) => {
+                      const active = typography.sizePreset === preset.id;
+                      return (
+                        <button
+                          key={preset.id}
+                          type="button"
+                          role="radio"
+                          aria-checked={active}
+                          onClick={() =>
+                            onChangeTypography({
+                              ...typography,
+                              sizePreset: preset.id,
+                              scale: preset.scale,
+                            })
+                          }
+                          title={preset.hint}
+                          className={cn(
+                            "rounded-full px-3 py-1 text-xs font-semibold",
+                            active
+                              ? "bg-honey text-ink"
+                              : "border border-white/20 text-white hover:border-honey",
+                          )}
+                        >
+                          {preset.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <div className="mt-3 flex items-center gap-3">
+                    <label
+                      htmlFor="tv-custom-scale-range"
+                      className="shrink-0 text-[11px] font-medium text-white/70"
+                    >
+                      Custom scale
+                    </label>
+                    <input
+                      id="tv-custom-scale-range"
+                      type="range"
+                      min={Math.round(TV_MIN_CUSTOM_SCALE * 100)}
+                      max={Math.round(TV_MAX_CUSTOM_SCALE * 100)}
+                      step={2}
+                      value={Math.round(typography.scale * 100)}
+                      onChange={(event) => {
+                        const pct = Number.parseInt(event.target.value, 10);
+                        if (Number.isFinite(pct)) {
+                          onChangeTypography({
+                            ...typography,
+                            sizePreset: "custom",
+                            scale: clampTvScale(pct / 100),
+                          });
+                        }
+                      }}
+                      className="flex-1 accent-[#d4a34c]"
+                    />
+                    <span className="w-11 text-right text-xs font-semibold text-white tabular-nums">
+                      {Math.round(typography.scale * 100)}%
+                    </span>
+                  </div>
+
+                  {boards.length > 3 && (
+                    <p className="mt-2 text-[11px] leading-snug text-honey-light/90">
+                      Larger text distributes the full menu across {boards.length} clean screens so dishes remain legible without clipping.
+                    </p>
+                  )}
+                </div>
+              </div>
+            </section>
+
             {/* Timing & Transition Controls */}
             <section aria-labelledby="tv-timing-heading" className="rounded-xl border border-white/10 bg-cocoa/60 p-4">
               <h3 id="tv-timing-heading" className="font-display text-base text-white">
-                2. Timing &amp; transition
+                3. Timing &amp; transition
               </h3>
               <div className="mt-3 grid gap-4 sm:grid-cols-2">
                 <div>
@@ -423,7 +591,7 @@ export function MenuTvExportModal({
           <div className="flex min-w-0 flex-col justify-between gap-4 rounded-xl border border-white/10 bg-cocoa/70 p-4 sm:p-5">
             <div className="min-w-0">
               <div className="flex items-center justify-between gap-2">
-                <h3 className="font-display text-lg text-white">3. Sequence preview (1920×1080)</h3>
+                <h3 className="font-display text-lg text-white">4. Sequence preview (1920×1080)</h3>
                 <span className="text-xs font-semibold text-honey">
                   {selectedBoards.length} {selectedBoards.length === 1 ? "screen" : "screens"} ·{" "}
                   {totalDurationSeconds}s loop

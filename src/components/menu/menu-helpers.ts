@@ -285,10 +285,19 @@ function splitOversizedSection(section: MenuCategorySection, maxWeight: number):
 
 /**
  * Packs non-empty menu sections into balanced 3-column 16:9 boards designed to fit
- * comfortably inside both 1366x768 and 1920x1080 without scrolling or clipping.
+ * comfortably inside 1280x720, 1366x768, and 1920x1080 without scrolling or clipping.
+ *
+ * When a larger font scale is selected, `maxColumnWeight` tightens proportionally so
+ * items distribute cleanly across additional boards instead of shrinking text or clipping.
  */
-export function buildTvBoards(sections: MenuCategorySection[]): TvBoard[] {
-  const MAX_COLUMN_WEIGHT = 13.8;
+export function buildTvBoards(sections: MenuCategorySection[], fontScale = 1): TvBoard[] {
+  const safeScale = Number.isFinite(fontScale) ? Math.max(0.9, Math.min(1.5, fontScale)) : 1;
+  const BASE_COLUMN_WEIGHT = 13.8;
+  const MAX_COLUMN_WEIGHT =
+    safeScale <= 1.02
+      ? BASE_COLUMN_WEIGHT
+      : Math.max(5.8, Math.round((BASE_COLUMN_WEIGHT / Math.pow(safeScale, 1.85)) * 10) / 10);
+
   const UNITS = sections.flatMap((section) => splitOversizedSection(section, MAX_COLUMN_WEIGHT));
 
   if (UNITS.length === 0) return [];

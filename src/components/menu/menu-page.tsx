@@ -7,6 +7,10 @@ import { Logo } from "@/components/brand/logo";
 import type { BusinessInfo, Product, ProductCategory } from "@/types";
 import { buildMenuData, buildTvBoards, type MenuChapterId } from "./menu-helpers";
 import type { TvTransitionStyle } from "./menu-tv-canvas";
+import {
+  DEFAULT_TV_TYPOGRAPHY,
+  type TvTypographyConfig,
+} from "./menu-typography";
 import { MenuControls } from "./menu-controls";
 import { MenuSections } from "./menu-sections";
 import { MenuPrintLayout } from "./menu-print-layout";
@@ -27,20 +31,43 @@ export function MenuPage({ products, categories, business }: MenuPageProps) {
   const tvMode = searchParams.get("mode") === "tv";
 
   const [activeChapter, setActiveChapter] = useState<MenuChapterId | "all">("all");
+  const [typography, setTypography] = useState<TvTypographyConfig>(DEFAULT_TV_TYPOGRAPHY);
 
   const { sections, chapters, totalItems } = useMemo(
     () => buildMenuData(products, categories),
     [products, categories],
   );
 
-  const tvBoards = useMemo(() => buildTvBoards(sections), [sections]);
-
-  const [selectedBoardIds, setSelectedBoardIds] = useState<string[]>(() =>
-    tvBoards.map((board) => board.id),
+  const tvBoards = useMemo(
+    () => buildTvBoards(sections, typography.scale),
+    [sections, typography.scale],
   );
+
+  const [customSelectedBoardIds, setCustomSelectedBoardIds] = useState<string[] | null>(null);
   const [durationsByBoardId, setDurationsByBoardId] = useState<Record<string, number>>({});
   const [transition, setTransition] = useState<TvTransitionStyle>("cut");
   const [exportOpen, setExportOpen] = useState(false);
+
+  const selectedBoardIds = useMemo(() => {
+    if (customSelectedBoardIds === null) {
+      return tvBoards.map((board) => board.id);
+    }
+    const validIds = new Set(tvBoards.map((board) => board.id));
+    return customSelectedBoardIds.filter((id) => validIds.has(id));
+  }, [customSelectedBoardIds, tvBoards]);
+
+  const handleChangeTypography = (next: TvTypographyConfig) => {
+    if (next.scale !== typography.scale) {
+      // Scale changes redistribute items across boards; keep all newly packed boards selected cleanly.
+      setCustomSelectedBoardIds(null);
+    }
+    setTypography(next);
+  };
+
+  const handleResetTypography = () => {
+    setCustomSelectedBoardIds(null);
+    setTypography(DEFAULT_TV_TYPOGRAPHY);
+  };
 
   const handleChangeDuration = (boardId: string, seconds: number) => {
     setDurationsByBoardId((prev) => ({ ...prev, [boardId]: seconds }));
@@ -127,13 +154,16 @@ export function MenuPage({ products, categories, business }: MenuPageProps) {
           durationsByBoardId={durationsByBoardId}
           defaultDurationSeconds={DEFAULT_SLIDE_DURATION_SECONDS}
           transition={transition}
+          typography={typography}
           exportOpen={exportOpen}
           onOpenExport={() => setExportOpen(true)}
           onCloseExport={() => setExportOpen(false)}
-          onChangeSelection={setSelectedBoardIds}
+          onChangeSelection={setCustomSelectedBoardIds}
           onChangeDuration={handleChangeDuration}
           onSetAllDurations={handleSetAllDurations}
           onChangeTransition={setTransition}
+          onChangeTypography={handleChangeTypography}
+          onResetTypography={handleResetTypography}
           onExit={exitTvMode}
         />
       )}
@@ -147,10 +177,13 @@ export function MenuPage({ products, categories, business }: MenuPageProps) {
           durationsByBoardId={durationsByBoardId}
           defaultDurationSeconds={DEFAULT_SLIDE_DURATION_SECONDS}
           transition={transition}
-          onChangeSelection={setSelectedBoardIds}
+          typography={typography}
+          onChangeSelection={setCustomSelectedBoardIds}
           onChangeDuration={handleChangeDuration}
           onSetAllDurations={handleSetAllDurations}
           onChangeTransition={setTransition}
+          onChangeTypography={handleChangeTypography}
+          onResetTypography={handleResetTypography}
           onApplyToLiveTv={() => {
             setExportOpen(false);
             enterTvMode();

@@ -1,6 +1,11 @@
 import type { BusinessInfo } from "@/types";
 import type { MenuAvailabilityBadge, TvBoard } from "./menu-helpers";
 import { muxH264ToMp4, type EncodedVideoSample } from "./menu-mp4-muxer";
+import {
+  DEFAULT_TV_TYPOGRAPHY,
+  getTvFontOption,
+  type TvTypographyConfig,
+} from "./menu-typography";
 
 export type TvTransitionStyle = "cut" | "fade";
 
@@ -77,15 +82,60 @@ export async function checkMp4ExportSupport(): Promise<Mp4CodecSupport> {
   };
 }
 
-function loadFontFamilies(): { display: string; body: string } {
+interface ResolvedCanvasTypography {
+  display: string;
+  body: string;
+  displayWeight: number;
+  priceWeight: number;
+  scale: number;
+}
+
+function resolveCanvasTypography(config: TvTypographyConfig): ResolvedCanvasTypography {
+  const fontOption = getTvFontOption(config.fontId);
+  const scale = Number.isFinite(config.scale) ? Math.max(0.95, Math.min(1.4, config.scale)) : 1;
+
   if (typeof document === "undefined") {
-    return { display: "Georgia, serif", body: "Arial, sans-serif" };
+    return {
+      display: "Georgia, serif",
+      body: "Arial, sans-serif",
+      displayWeight: fontOption.displayWeight,
+      priceWeight: fontOption.priceWeight,
+      scale,
+    };
   }
-  const styles = getComputedStyle(document.documentElement);
-  const body = getComputedStyle(document.body).fontFamily || "Arial, sans-serif";
-  const frauncesVar = styles.getPropertyValue("--font-fraunces").trim();
-  const display = frauncesVar ? `${frauncesVar}, Georgia, serif` : "Georgia, serif";
-  return { display, body };
+
+  const rootStyles = getComputedStyle(document.documentElement);
+  const frauncesFamily = rootStyles.getPropertyValue("--font-fraunces").trim();
+  const manropeFamily = rootStyles.getPropertyValue("--font-manrope").trim();
+  const bodyDefault = getComputedStyle(document.body).fontFamily || "Arial, sans-serif";
+
+  const frauncesStack = frauncesFamily ? `${frauncesFamily}, Georgia, serif` : "Georgia, serif";
+  const manropeStack = manropeFamily ? `${manropeFamily}, ${bodyDefault}` : bodyDefault;
+
+  const display = fontOption.displayFontCss.includes("--font-manrope") ? manropeStack : frauncesStack;
+  const body = fontOption.bodyFontCss.includes("--font-fraunces") ? frauncesStack : manropeStack;
+
+  return {
+    display,
+    body,
+    displayWeight: fontOption.displayWeight,
+    priceWeight: fontOption.priceWeight,
+    scale,
+  };
+}
+
+async function ensureCanvasFontsLoaded(fonts: ResolvedCanvasTypography): Promise<void> {
+  if (typeof document === "undefined" || !document.fonts) return;
+  await document.fonts.ready;
+
+  const families = Array.from(new Set([fonts.display, fonts.body]));
+  const loads: Promise<unknown>[] = [];
+  for (const family of families) {
+    for (const weight of [400, 500, 600, 700, 800]) {
+      loads.push(document.fonts.load(`${weight} 28px ${family}`).catch(() => []));
+    }
+  }
+  await Promise.all(loads);
 }
 
 async function loadLogoImage(): Promise<HTMLImageElement | null> {
@@ -191,10 +241,21 @@ export function renderBoardToCanvas(
   board: TvBoard,
   business: BusinessInfo,
   logo: HTMLImageElement | null,
-  fonts: { display: string; body: string },
+  fonts: ResolvedCanvasTypography,
   slideIndex: number,
   totalSlides: number,
 ): void {
+  const s = fonts.scale;
+  const isDense = s >= 1.18;
+  const catPx = Math.round(25 * s);
+  const namePx = Math.round(22 * s);
+  const pricePx = Math.round(21 * s);
+  const summaryPx = Math.round(15.5 * s);
+  const metaPx = Math.round(13 * Math.min(s, 1.24));
+  const pillPx = Math.round(11.5 * Math.min(s, 1.22));
+  const nameLineH = Math.round(namePx * 1.18);
+  const summaryLineH = Math.round(summaryPx * 1.28);
+
   // Base backdrop (#1f1b17 brand ink)
   ctx.fillStyle = "#1f1b17";
   ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
@@ -217,9 +278,12 @@ export function renderBoardToCanvas(
 
   if (logo) {
     const pad = 10;
-    const scale = Math.min((logoBoxW - pad * 2) / logo.naturalWidth, (logoBoxH - pad * 2) / logo.naturalHeight);
-    const drawW = logo.naturalWidth * scale;
-    const drawH = logo.naturalHeight * scale;
+    const logoScale = Math.min(
+      (logoBoxW - pad * 2) / logo.naturalWidth,
+      (logoBoxH - pad * 2) / logo.naturalHeight,
+    );
+    const drawW = logo.naturalWidth * logoScale;
+    const drawH = logo.naturalHeight * logoScale;
     ctx.drawImage(
       logo,
       logoBoxX + (logoBoxW - drawW) / 2,
@@ -238,7 +302,7 @@ export function renderBoardToCanvas(
   ctx.fillText(`${business.name.toUpperCase()}${slideBadge}`, textX, headerTop + 6);
 
   ctx.fillStyle = "#ffffff";
-  ctx.font = `500 44px ${fonts.display}`;
+  ctx.font = `${fonts.displayWeight} 44px ${fonts.display}`;
   const titleLines = wrapTextLines(ctx, board.title, 1120, 1);
   ctx.fillText(titleLines[0] ?? board.title, textX, headerTop + 34);
 
@@ -263,9 +327,9 @@ export function renderBoardToCanvas(
   // Columns Grid
   const colCount = Math.max(1, board.columns.length);
   const gapX = 28;
-  const gridTop = headerBottom + 24;
-  const footerHeight = 46;
-  const gridHeight = CANVAS_HEIGHT - gridTop - footerHeight - 18;
+  const gridTop = headerBottom + 20;
+  const footerHeight = 44;
+  const gridHeight = CANVAS_HEIGHT - gridTop - footerHeight - 16;
   const colWidth = (CANVAS_WIDTH - marginX * 2 - gapX * (colCount - 1)) / colCount;
 
   for (let colIdx = 0; colIdx < board.columns.length; colIdx++) {
@@ -277,17 +341,18 @@ export function renderBoardToCanvas(
     ctx.lineWidth = 1.5;
     ctx.stroke();
 
-    const innerX = colX + 30;
-    const innerWidth = colWidth - 60;
-    let cursorY = gridTop + 26;
+    const padX = isDense ? 24 : 30;
+    const innerX = colX + padX;
+    const innerWidth = colWidth - padX * 2;
+    let cursorY = gridTop + (isDense ? 20 : 26);
 
     const sections = board.columns[colIdx];
     for (const section of sections) {
       // Category Heading
       ctx.fillStyle = "#f0d6a1";
-      ctx.font = `500 25px ${fonts.display}`;
+      ctx.font = `${fonts.displayWeight} ${catPx}px ${fonts.display}`;
       ctx.fillText(section.category.name, innerX, cursorY);
-      cursorY += 34;
+      cursorY += Math.round(catPx * 1.28);
 
       // Ember divider line
       ctx.strokeStyle = "rgba(150, 60, 36, 0.85)";
@@ -296,7 +361,7 @@ export function renderBoardToCanvas(
       ctx.moveTo(innerX, cursorY);
       ctx.lineTo(innerX + innerWidth, cursorY);
       ctx.stroke();
-      cursorY += 14;
+      cursorY += isDense ? 10 : 14;
 
       for (let itemIdx = 0; itemIdx < section.items.length; itemIdx++) {
         const entry = section.items[itemIdx];
@@ -305,36 +370,36 @@ export function renderBoardToCanvas(
         if (isSoldOut) ctx.globalAlpha = 0.65;
 
         // Measure price first so item name wraps cleanly around it without overlap
-        ctx.font = `700 21px ${fonts.body}`;
+        ctx.font = `${fonts.priceWeight} ${pricePx}px ${fonts.body}`;
         const priceWidth = ctx.measureText(entry.price.label).width;
-        const nameMaxWidth = Math.max(180, innerWidth - priceWidth - 18);
+        const nameMaxWidth = Math.max(160, innerWidth - priceWidth - 18);
 
-        ctx.font = `500 22px ${fonts.display}`;
+        ctx.font = `${fonts.displayWeight} ${namePx}px ${fonts.display}`;
         const nameLines = wrapTextLines(ctx, entry.product.name, nameMaxWidth, 2);
 
         // Draw price aligned to baseline of first line
         ctx.textAlign = "right";
         ctx.fillStyle = "#d4a34c";
-        ctx.font = `700 21px ${fonts.body}`;
+        ctx.font = `${fonts.priceWeight} ${pricePx}px ${fonts.body}`;
         ctx.fillText(entry.price.label, innerX + innerWidth, cursorY + 1);
         ctx.textAlign = "left";
 
         // Draw item title lines
         ctx.fillStyle = "#ffffff";
-        ctx.font = `500 22px ${fonts.display}`;
+        ctx.font = `${fonts.displayWeight} ${namePx}px ${fonts.display}`;
         for (const line of nameLines) {
           ctx.fillText(line, innerX, cursorY);
-          cursorY += 26;
+          cursorY += nameLineH;
         }
 
         if (entry.summary) {
-          ctx.fillStyle = "rgba(251, 247, 239, 0.76)";
-          ctx.font = `400 15.5px ${fonts.body}`;
+          ctx.fillStyle = "rgba(251, 247, 239, 0.78)";
+          ctx.font = `400 ${summaryPx}px ${fonts.body}`;
           const summaryLines = wrapTextLines(ctx, entry.summary, innerWidth, 2);
           cursorY += 2;
           for (const line of summaryLines) {
             ctx.fillText(line, innerX, cursorY);
-            cursorY += 20;
+            cursorY += summaryLineH;
           }
         }
 
@@ -342,26 +407,26 @@ export function renderBoardToCanvas(
           entry.statusBadge || entry.secondaryStatus || entry.price.qualifier || entry.variationSummary,
         );
         if (hasMetaRow) {
-          cursorY += 5;
+          cursorY += isDense ? 4 : 5;
           let chipX = innerX;
+          const pillH = Math.round(pillPx * 1.9);
 
           if (entry.statusBadge) {
             const palette = badgePalette(entry.statusBadge.tone);
             const label = entry.statusBadge.text.toUpperCase();
-            ctx.font = `700 11.5px ${fonts.body}`;
+            ctx.font = `700 ${pillPx}px ${fonts.body}`;
             const labelW = ctx.measureText(label).width;
             const pillW = labelW + 16;
-            const pillH = 22;
 
             ctx.fillStyle = palette.bg;
-            drawRoundedRect(ctx, chipX, cursorY, pillW, pillH, 11);
+            drawRoundedRect(ctx, chipX, cursorY, pillW, pillH, pillH / 2);
             ctx.fill();
             ctx.strokeStyle = palette.border;
             ctx.lineWidth = 1;
             ctx.stroke();
 
             ctx.fillStyle = palette.text;
-            ctx.fillText(label, chipX + 8, cursorY + 4);
+            ctx.fillText(label, chipX + 8, cursorY + Math.round((pillH - pillPx) * 0.45));
             chipX += pillW + 8;
           }
 
@@ -372,8 +437,8 @@ export function renderBoardToCanvas(
           if (noteText) {
             ctx.fillStyle = entry.price.qualifier
               ? "rgba(240, 214, 161, 0.90)"
-              : "rgba(251, 247, 239, 0.62)";
-            ctx.font = `500 13px ${fonts.body}`;
+              : "rgba(251, 247, 239, 0.64)";
+            ctx.font = `500 ${metaPx}px ${fonts.body}`;
             const availW = Math.max(80, innerX + innerWidth - chipX);
             const noteLine = wrapTextLines(ctx, noteText, availW, 1)[0];
             if (noteLine) {
@@ -381,22 +446,22 @@ export function renderBoardToCanvas(
             }
           }
 
-          cursorY += entry.statusBadge ? 25 : 18;
+          cursorY += entry.statusBadge ? pillH + 3 : Math.round(metaPx * 1.35);
         }
 
         ctx.globalAlpha = prevAlpha;
 
         if (itemIdx < section.items.length - 1) {
-          cursorY += 8;
+          cursorY += isDense ? 6 : 8;
           ctx.strokeStyle = "rgba(255, 255, 255, 0.10)";
           ctx.lineWidth = 1;
           ctx.beginPath();
           ctx.moveTo(innerX, cursorY);
           ctx.lineTo(innerX + innerWidth, cursorY);
           ctx.stroke();
-          cursorY += 10;
+          cursorY += isDense ? 7 : 10;
         } else {
-          cursorY += 20;
+          cursorY += isDense ? 14 : 20;
         }
       }
     }
@@ -420,7 +485,7 @@ async function createRenderedBoardCanvas(
   board: TvBoard,
   business: BusinessInfo,
   logo: HTMLImageElement | null,
-  fonts: { display: string; body: string },
+  fonts: ResolvedCanvasTypography,
   slideIndex: number,
   totalSlides: number,
 ): Promise<HTMLCanvasElement> {
@@ -439,11 +504,11 @@ export async function drawBoardPreview(
   business: BusinessInfo,
   slideIndex: number,
   totalSlides: number,
+  typography: TvTypographyConfig = DEFAULT_TV_TYPOGRAPHY,
 ): Promise<void> {
-  if (typeof document !== "undefined" && document.fonts) {
-    await document.fonts.ready;
-  }
-  const [logo, fonts] = await Promise.all([loadLogoImage(), Promise.resolve(loadFontFamilies())]);
+  const fonts = resolveCanvasTypography(typography);
+  await ensureCanvasFontsLoaded(fonts);
+  const logo = await loadLogoImage();
   canvas.width = CANVAS_WIDTH;
   canvas.height = CANVAS_HEIGHT;
   const ctx = canvas.getContext("2d");
@@ -456,11 +521,11 @@ export async function exportBoardAsPng(
   business: BusinessInfo,
   slideIndex: number,
   totalSlides: number,
+  typography: TvTypographyConfig = DEFAULT_TV_TYPOGRAPHY,
 ): Promise<Blob> {
-  if (typeof document !== "undefined" && document.fonts) {
-    await document.fonts.ready;
-  }
-  const [logo, fonts] = await Promise.all([loadLogoImage(), Promise.resolve(loadFontFamilies())]);
+  const fonts = resolveCanvasTypography(typography);
+  await ensureCanvasFontsLoaded(fonts);
+  const logo = await loadLogoImage();
   const canvas = await createRenderedBoardCanvas(
     board,
     business,
@@ -481,10 +546,12 @@ export async function generateTvMp4Video(params: {
   slides: TvExportSlide[];
   business: BusinessInfo;
   transition: TvTransitionStyle;
+  typography?: TvTypographyConfig;
   onProgress?: (progress: TvExportProgress) => void;
   signal?: AbortSignal;
 }): Promise<{ blob: Blob; durationSeconds: number; codec: string; width: number; height: number }> {
-  const { slides, business, transition, onProgress, signal } = params;
+  const { slides, business, transition, typography = DEFAULT_TV_TYPOGRAPHY, onProgress, signal } =
+    params;
   if (slides.length === 0) {
     throw new Error("Select at least one TV screen before generating a video.");
   }
@@ -497,13 +564,12 @@ export async function generateTvMp4Video(params: {
   onProgress?.({
     phase: "preparing",
     percent: 4,
-    label: "Preparing fonts, logo and 1920×1080 TV screens…",
+    label: "Loading typography fonts, logo and 1920×1080 TV screens…",
   });
 
-  if (typeof document !== "undefined" && document.fonts) {
-    await document.fonts.ready;
-  }
-  const [logo, fonts] = await Promise.all([loadLogoImage(), Promise.resolve(loadFontFamilies())]);
+  const fonts = resolveCanvasTypography(typography);
+  await ensureCanvasFontsLoaded(fonts);
+  const logo = await loadLogoImage();
 
   const renderedCanvases: HTMLCanvasElement[] = [];
   for (let i = 0; i < slides.length; i++) {

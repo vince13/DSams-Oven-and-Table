@@ -14,6 +14,7 @@ import {
 import type { BusinessInfo } from "@/types";
 import type { MenuAvailabilityBadge, TvBoard } from "./menu-helpers";
 import type { TvTransitionStyle } from "./menu-tv-canvas";
+import { getTvFontOption, type TvTypographyConfig } from "./menu-typography";
 import { MenuTvExportModal } from "./menu-tv-export-modal";
 import { cn } from "@/lib/utils";
 
@@ -24,6 +25,7 @@ interface MenuTvLayoutProps {
   durationsByBoardId: Record<string, number>;
   defaultDurationSeconds: number;
   transition: TvTransitionStyle;
+  typography: TvTypographyConfig;
   exportOpen: boolean;
   onOpenExport: () => void;
   onCloseExport: () => void;
@@ -31,6 +33,8 @@ interface MenuTvLayoutProps {
   onChangeDuration: (boardId: string, seconds: number) => void;
   onSetAllDurations: (seconds: number) => void;
   onChangeTransition: (transition: TvTransitionStyle) => void;
+  onChangeTypography: (typography: TvTypographyConfig) => void;
+  onResetTypography: () => void;
   onExit: () => void;
 }
 
@@ -54,6 +58,7 @@ export function MenuTvLayout({
   durationsByBoardId,
   defaultDurationSeconds,
   transition,
+  typography,
   exportOpen,
   onOpenExport,
   onCloseExport,
@@ -61,8 +66,11 @@ export function MenuTvLayout({
   onChangeDuration,
   onSetAllDurations,
   onChangeTransition,
+  onChangeTypography,
+  onResetTypography,
   onExit,
 }: MenuTvLayoutProps) {
+  const fontOption = getTvFontOption(typography.fontId);
   const boardMap = useMemo(() => new Map(boards.map((board) => [board.id, board])), [boards]);
   const orderedBoards = useMemo(() => {
     const selected = selectedBoardIds
@@ -165,6 +173,18 @@ export function MenuTvLayout({
       data-menu-tv-root="true"
       data-tv-board-id={activeBoard.id}
       data-tv-playing={isPlaying && orderedBoards.length > 1 ? "true" : "false"}
+      data-tv-font={typography.fontId}
+      data-tv-size={typography.sizePreset}
+      data-tv-dense={typography.scale >= 1.18 ? "true" : "false"}
+      style={
+        {
+          "--tv-scale": String(typography.scale),
+          "--tv-display-font": fontOption.displayFontCss,
+          "--tv-body-font": fontOption.bodyFontCss,
+          "--tv-display-weight": String(fontOption.displayWeight),
+          "--tv-price-weight": String(fontOption.priceWeight),
+        } as React.CSSProperties
+      }
       role="region"
       aria-label="Landscape TV Menu Display"
       className="tv-shell fixed inset-0 z-50 flex h-dvh w-screen flex-col overflow-hidden bg-ink text-cream"
@@ -343,21 +363,23 @@ export function MenuTvLayout({
             Prev
           </button>
 
-          <div className="flex items-center gap-1" role="group" aria-label="Select TV menu board">
+          <div className="flex flex-nowrap items-center gap-1 overflow-x-auto" role="group" aria-label="Select TV menu board">
             {orderedBoards.map((board, index) => (
               <button
                 key={board.id}
                 type="button"
                 onClick={() => setSlideIndex(index)}
                 aria-pressed={index === safeIndex}
+                title={`${index + 1} · ${board.title}`}
                 className={cn(
-                  "min-h-8 max-w-[230px] truncate rounded-full px-2.5 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-honey",
+                  "min-h-8 shrink-0 truncate rounded-full px-2.5 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-honey",
+                  orderedBoards.length > 4 ? "max-w-[110px]" : "max-w-[200px]",
                   index === safeIndex
                     ? "bg-honey text-ink"
                     : "border border-white/15 bg-cocoa text-white/85 hover:border-honey/60 hover:text-white",
                 )}
               >
-                {index + 1} · {board.title}
+                {orderedBoards.length > 4 ? `Screen ${index + 1}` : `${index + 1} · ${board.title}`}
               </button>
             ))}
           </div>
@@ -421,6 +443,7 @@ export function MenuTvLayout({
           durationsByBoardId={durationsByBoardId}
           defaultDurationSeconds={defaultDurationSeconds}
           transition={transition}
+          typography={typography}
           onChangeSelection={(ids) => {
             onChangeSelection(ids);
             setSlideIndex(0);
@@ -428,6 +451,14 @@ export function MenuTvLayout({
           onChangeDuration={onChangeDuration}
           onSetAllDurations={onSetAllDurations}
           onChangeTransition={onChangeTransition}
+          onChangeTypography={(next) => {
+            onChangeTypography(next);
+            setSlideIndex(0);
+          }}
+          onResetTypography={() => {
+            onResetTypography();
+            setSlideIndex(0);
+          }}
           onApplyToLiveTv={() => setSlideIndex(0)}
           onClose={onCloseExport}
         />

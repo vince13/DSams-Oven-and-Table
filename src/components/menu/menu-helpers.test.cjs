@@ -133,3 +133,23 @@ test("buildTvBoards packs all menu items into non-empty landscape boards without
   }
   assert.equal(packedCount, totalItems);
 });
+
+test("buildTvBoards redistributes large and extra-large font presets across additional screens without dropping items", () => {
+  const { sections, totalItems } = buildMenuData(demoProducts, productCategories);
+  const compact = buildTvBoards(sections, 1.0);
+  const large = buildTvBoards(sections, 1.22);
+  const extraLarge = buildTvBoards(sections, 1.36);
+
+  assert.ok(large.length > compact.length, "Large typography should distribute items across more boards");
+  assert.ok(extraLarge.length >= large.length, "Extra Large typography should preserve or increase distribution");
+
+  for (const [label, boards] of [
+    ["large", large],
+    ["extraLarge", extraLarge],
+  ]) {
+    const count = boards.reduce((sum, board) => sum + board.itemCount, 0);
+    assert.equal(count, totalItems, `${label} preset must include all ${totalItems} products`);
+    const uniqueIds = new Set(boards.map((board) => board.id));
+    assert.equal(uniqueIds.size, boards.length, `${label} board IDs must stay unique`);
+  }
+});
