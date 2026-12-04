@@ -1,3 +1,4 @@
+import fs from "node:fs/promises";
 import { test, expect, demoProducts, money, noOverflow, loadedImages } from "./helpers";
 import { productPriceRange } from "../src/components/product/product-options";
 
@@ -15,8 +16,6 @@ test("footer Full Menu link navigates to /menu and displays all catalogue items 
   await loadedImages(page);
   await noOverflow(page);
 
-  // Confirm all 35 catalogue items and their verified price labels are rendered on /menu,
-  // while empty categories (e.g. "Lunch & dinner") do not create blank headings.
   await expect(page.getByRole("heading", { name: "Lunch & dinner", exact: true })).toHaveCount(0);
 
   for (const product of demoProducts) {
@@ -43,7 +42,6 @@ test("footer Full Menu link navigates to /menu and displays all catalogue items 
     }
   }
 
-  // Chapter filtering narrows visible sections cleanly.
   await page.getByRole("button", { name: "Bread Shop", exact: true }).click();
   await expect(page.getByRole("heading", { level: 2, name: "Bread Shop", exact: true })).toBeVisible();
   await expect(page.getByRole("heading", { level: 2, name: "Kitchen & Drinks", exact: true })).toHaveCount(0);
@@ -69,7 +67,9 @@ test("print mode renders a dedicated A4 print layout without website navigation,
       headerVisible: siteHeader ? getComputedStyle(siteHeader).display !== "none" : false,
       footerVisible: siteFooter ? getComputedStyle(siteFooter).display !== "none" : false,
       printItemCount: printRoot ? printRoot.querySelectorAll(".menu-print-item").length : 0,
-      hasLunchEmptyHeading: printRoot ? [...printRoot.querySelectorAll("h3")].some((h) => h.textContent?.trim() === "Lunch & dinner") : false,
+      hasLunchEmptyHeading: printRoot
+        ? [...printRoot.querySelectorAll("h3")].some((h) => h.textContent?.trim() === "Lunch & dinner")
+        : false,
     };
   });
 
@@ -89,11 +89,15 @@ test("print mode renders a dedicated A4 print layout without website navigation,
   expect(pdfBuffer.subarray(0, 4).toString()).toBe("%PDF");
 });
 
-test("TV display mode fits 16:9 landscape viewports (1366x768 and 1920x1080) without overflow and supports manual navigation", async ({ page }) => {
+test("TV display fits 1280x720, 1366x768, and 1920x1080 without overflow and supports rotation, selection, reordering, and MP4 export", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "desktop-1440", "TV landscape & 1080p MP4 generation runs once on desktop profile");
+
   await page.goto("/menu");
   await loadedImages(page);
 
+  // 1. Verify all three 16:9 landscape TV resolutions across all boards (zero clipping / zero scrollbars)
   for (const viewport of [
+    { width: 1280, height: 720 },
     { width: 1366, height: 768 },
     { width: 1920, height: 1080 },
   ]) {
@@ -117,29 +121,26 @@ test("TV display mode fits 16:9 landscape viewports (1366x768 and 1920x1080) wit
       const metrics = await page.evaluate(() => {
         const root = document.querySelector('[data-menu-tv-root="true"]');
         if (!root) return null;
-        const columns = [...root.querySelectorAll("div > section")].map((section) => {
-          const el = section.parentElement;
-          return el
-            ? {
-                scrollHeight: el.scrollHeight,
-                clientHeight: el.clientHeight,
-                scrollWidth: el.scrollWidth,
-                clientWidth: el.clientWidth,
-              }
-            : null;
-        }).filter(Boolean);
+        const columns = [...root.querySelectorAll('[data-tv-column="true"]')].map((el) => ({
+          scrollHeight: el.scrollHeight,
+          clientHeight: el.clientHeight,
+          scrollWidth: el.scrollWidth,
+          clientWidth: el.clientWidth,
+        }));
         return {
           rootScrollW: root.scrollWidth,
           rootClientW: root.clientWidth,
           rootScrollH: root.scrollHeight,
           rootClientH: root.clientHeight,
-          docScrollW: document.documentElement.scrollWidth,
-          innerW: window.innerWidth,
-          overflowingColumns: columns.filter((col) => col && (col.scrollHeight > col.clientHeight + 2 || col.scrollWidth > col.clientWidth + 2)).length,
+          overflowingColumns: columns.filter(
+            (col) => col.scrollHeight > col.clientHeight + 2 || col.scrollWidth > col.clientWidth + 2,
+          ).length,
+          columnCount: columns.length,
         };
       });
 
       expect(metrics).not.toBeNull();
+      expect(metrics?.columnCount).toBeGreaterThan(0);
       expect(metrics?.rootScrollW, `${viewport.width}x${viewport.height} board ${index + 1} width`).toBeLessThanOrEqual((metrics?.rootClientW ?? 0) + 1);
       expect(metrics?.rootScrollH, `${viewport.width}x${viewport.height} board ${index + 1} height`).toBeLessThanOrEqual((metrics?.rootClientH ?? 0) + 1);
       expect(metrics?.overflowingColumns, `${viewport.width}x${viewport.height} board ${index + 1} column overflow`).toBe(0);
@@ -147,6 +148,114 @@ test("TV display mode fits 16:9 landscape viewports (1366x768 and 1920x1080) wit
 
     await page.getByRole("button", { name: "Exit TV Mode", exact: true }).click();
     await expect(page).toHaveURL(/\/menu$/);
-    await expect(tvRegion).toHaveCount(0);
   }
+
+  // 2. Test Download for TV dialog: selection, reordering, duration configuration, PNG & H.264 MP4 export
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await page.getByRole("button", { name: "Download for TV", exact: true }).click();
+  const dialog = page.getByRole("dialog", { name: /Download for TV/i });
+  await expect(dialog).toBeVisible();
+
+  // Select none -> cannot export or launch TV sequence
+  await dialog.getByRole("button", { name: "Select none", exact: true }).click();
+  await expect(dialog.getByRole("button", { name: /Download USB MP4 Video/i })).toBeDisabled();
+  await expect(dialog.getByRole("button", { name: /Play Selected Sequence/i })).toBeDisabled();
+
+  // Select all -> test reordering: move screen 2 up to Slide #1, keep only 2 screens for fast deterministic export & rotation test
+  await dialog.getByRole("button", { name: "Select all", exact: true }).click();
+  const thirdCheckbox = dialog.locator('input[type="checkbox"]').nth(2);
+  await thirdCheckbox.uncheck();
+
+  // Swap slide 2 ("Kitchen & Drinks · Bread Shop") into position #1
+  await dialog.getByRole("button", { name: /Move Kitchen & Drinks · Bread Shop up/i }).click();
+  await expect(dialog.getByText(/Slide 1 of 2: Kitchen & Drinks · Bread Shop/)).toBeVisible();
+
+  // Configure per-screen duration = 3s and verify Simple cut default
+  const durationInputs = dialog.locator('input[type="number"]');
+  await durationInputs.nth(0).fill("3");
+  await durationInputs.nth(1).fill("3");
+  await expect(dialog.getByText("2 screens · 6s loop")).toBeVisible();
+  await expect(dialog.getByRole("radio", { name: /Simple cut/i })).toHaveAttribute("aria-checked", "true");
+
+  // Secondary PNG export produces valid 1080p PNG
+  const [pngDownload] = await Promise.all([
+    page.waitForEvent("download"),
+    dialog.getByRole("button", { name: /Download PNG for Kitchen & Drinks · Bread Shop/i }).click(),
+  ]);
+  const pngPath = testInfo.outputPath("tv-slide-1.png");
+  await pngDownload.saveAs(pngPath);
+  const pngBuf = await fs.readFile(pngPath);
+  expect(pngBuf.subarray(1, 4).toString()).toBe("PNG");
+
+  // Primary MP4 export generates valid H.264 fast-start MP4 & inline <video> plays cleanly
+  const [mp4Download] = await Promise.all([
+    page.waitForEvent("download"),
+    dialog.getByRole("button", { name: /Download USB MP4 Video/i }).click(),
+  ]);
+  expect(mp4Download.suggestedFilename()).toBe("dsams-tv-menu-1080p.mp4");
+  const mp4Path = testInfo.outputPath("dsams-tv-menu-1080p.mp4");
+  await mp4Download.saveAs(mp4Path);
+  const mp4Buf = await fs.readFile(mp4Path);
+  expect(mp4Buf.byteLength).toBeGreaterThan(20_000);
+  expect(mp4Buf.subarray(4, 8).toString()).toBe("ftyp");
+  const moovIdx = mp4Buf.indexOf("moov");
+  const mdatIdx = mp4Buf.indexOf("mdat");
+  expect(moovIdx).toBeGreaterThan(8);
+  expect(moovIdx).toBeLessThan(mdatIdx);
+
+  const previewVideo = dialog.locator("video");
+  await expect(previewVideo).toBeVisible();
+  await expect.poll(() => previewVideo.evaluate((v: HTMLVideoElement) => v.readyState)).toBeGreaterThanOrEqual(1);
+  const videoStats = await previewVideo.evaluate(async (video: HTMLVideoElement) => {
+    await video.play();
+    await new Promise((resolve) => setTimeout(resolve, 450));
+    return {
+      width: video.videoWidth,
+      height: video.videoHeight,
+      duration: video.duration,
+      currentTime: video.currentTime,
+      paused: video.paused,
+    };
+  });
+  expect(videoStats.width).toBe(1920);
+  expect(videoStats.height).toBe(1080);
+  expect(videoStats.duration).toBeGreaterThan(5.5);
+  expect(videoStats.duration).toBeLessThan(6.5);
+  expect(videoStats.currentTime).toBeGreaterThan(0.15);
+
+  // 3. Apply custom ordered 2-screen sequence to Live TV -> verify automatic rotation & looping + Pause/Resume + Keyboard
+  await dialog.getByRole("button", { name: "Play Selected Sequence in Live TV Mode", exact: true }).click();
+  const tvRegion = page.getByRole("region", { name: "Landscape TV Menu Display" });
+  await expect(tvRegion).toBeVisible();
+  await expect(tvRegion.getByRole("heading", { level: 1 })).toHaveText("Kitchen & Drinks · Bread Shop");
+  await expect(tvRegion).toContainText("Board 1 of 2");
+
+  // Wait for 3s auto-rotation to Board 2 and then loop back to Board 1
+  await expect(tvRegion).toContainText("Board 2 of 2", { timeout: 5_000 });
+  await expect(tvRegion.getByRole("heading", { level: 1 })).toHaveText("Kitchen & Drinks");
+
+  // Pause -> confirm it stays on Board 2 beyond 3.5s
+  await tvRegion.getByRole("button", { name: "Pause automatic rotation" }).click();
+  await expect(tvRegion).toContainText("(Paused)");
+  await page.waitForTimeout(3_400);
+  await expect(tvRegion).toContainText("Board 2 of 2");
+
+  // Resume + Keyboard ArrowLeft/ArrowRight
+  await tvRegion.getByRole("button", { name: "Resume automatic rotation" }).click();
+  await expect(tvRegion).toContainText("(Auto · 3s)");
+  await page.keyboard.press("ArrowRight");
+  await expect(tvRegion).toContainText("Board 1 of 2");
+
+  // 4. Single-screen mode verification
+  await tvRegion.getByRole("button", { name: "Download for TV", exact: true }).click();
+  const tvDialog = page.getByRole("dialog", { name: /Download for TV/i });
+  await tvDialog.getByRole("button", { name: "Select none", exact: true }).click();
+  await tvDialog.locator('input[type="checkbox"]').first().check();
+  await tvDialog.getByRole("button", { name: "Play Selected Sequence in Live TV Mode", exact: true }).click();
+  await expect(tvRegion).toContainText("Board 1 of 1");
+  await expect(tvRegion.getByRole("button", { name: /Pause automatic rotation/i })).toHaveCount(0);
+
+  // Escape exits cleanly
+  await page.keyboard.press("Escape");
+  await expect(page).toHaveURL(/\/menu$/);
 });

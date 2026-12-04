@@ -6,16 +6,20 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Logo } from "@/components/brand/logo";
 import type { BusinessInfo, Product, ProductCategory } from "@/types";
 import { buildMenuData, buildTvBoards, type MenuChapterId } from "./menu-helpers";
+import type { TvTransitionStyle } from "./menu-tv-canvas";
 import { MenuControls } from "./menu-controls";
 import { MenuSections } from "./menu-sections";
 import { MenuPrintLayout } from "./menu-print-layout";
 import { MenuTvLayout } from "./menu-tv-layout";
+import { MenuTvExportModal } from "./menu-tv-export-modal";
 
 interface MenuPageProps {
   products: Product[];
   categories: ProductCategory[];
   business: BusinessInfo;
 }
+
+const DEFAULT_SLIDE_DURATION_SECONDS = 10;
 
 export function MenuPage({ products, categories, business }: MenuPageProps) {
   const router = useRouter();
@@ -31,11 +35,31 @@ export function MenuPage({ products, categories, business }: MenuPageProps) {
 
   const tvBoards = useMemo(() => buildTvBoards(sections), [sections]);
 
+  const [selectedBoardIds, setSelectedBoardIds] = useState<string[]>(() =>
+    tvBoards.map((board) => board.id),
+  );
+  const [durationsByBoardId, setDurationsByBoardId] = useState<Record<string, number>>({});
+  const [transition, setTransition] = useState<TvTransitionStyle>("cut");
+  const [exportOpen, setExportOpen] = useState(false);
+
+  const handleChangeDuration = (boardId: string, seconds: number) => {
+    setDurationsByBoardId((prev) => ({ ...prev, [boardId]: seconds }));
+  };
+
+  const handleSetAllDurations = (seconds: number) => {
+    const next: Record<string, number> = {};
+    for (const board of tvBoards) {
+      next[board.id] = seconds;
+    }
+    setDurationsByBoardId(next);
+  };
+
   const enterTvMode = () => {
     router.replace("/menu?mode=tv", { scroll: false });
   };
 
   const exitTvMode = () => {
+    setExportOpen(false);
     if (document.fullscreenElement) {
       document.exitFullscreen().catch(() => {});
     }
@@ -63,12 +87,14 @@ export function MenuPage({ products, categories, business }: MenuPageProps) {
             </div>
             <div className="text-xs leading-6 text-muted md:text-right">
               <p className="font-semibold text-cocoa">{business.locationDisplay}</p>
-              <p>{business.phoneDisplay} · {totalItems} menu selections</p>
+              <p>
+                {business.phoneDisplay} · {totalItems} menu selections
+              </p>
             </div>
           </div>
 
           <p className="mt-6 max-w-3xl text-sm leading-7 text-muted sm:text-base">
-            {business.description} Browse online at your own pace, print an A4 copy for the table, or open Landscape TV Display for digital counter screens.
+            {business.description} Browse online at your own pace, print an A4 copy for the table, open Live TV Display, or download a USB-ready MP4 video for counter screens.
           </p>
 
           <div className="mt-7">
@@ -78,6 +104,7 @@ export function MenuPage({ products, categories, business }: MenuPageProps) {
               onSelectChapter={setActiveChapter}
               onPrint={handlePrint}
               onEnterTvMode={enterTvMode}
+              onOpenTvExport={() => setExportOpen(true)}
             />
           </div>
         </header>
@@ -89,7 +116,45 @@ export function MenuPage({ products, categories, business }: MenuPageProps) {
       <MenuPrintLayout chapters={chapters} business={business} />
 
       {/* Dedicated 16:9 Landscape Digital Menu Board */}
-      {tvMode && <MenuTvLayout boards={tvBoards} business={business} onExit={exitTvMode} />}
+      {tvMode && (
+        <MenuTvLayout
+          boards={tvBoards}
+          business={business}
+          selectedBoardIds={selectedBoardIds}
+          durationsByBoardId={durationsByBoardId}
+          defaultDurationSeconds={DEFAULT_SLIDE_DURATION_SECONDS}
+          transition={transition}
+          exportOpen={exportOpen}
+          onOpenExport={() => setExportOpen(true)}
+          onCloseExport={() => setExportOpen(false)}
+          onChangeSelection={setSelectedBoardIds}
+          onChangeDuration={handleChangeDuration}
+          onSetAllDurations={handleSetAllDurations}
+          onChangeTransition={setTransition}
+          onExit={exitTvMode}
+        />
+      )}
+
+      {/* Allow opening "Download for TV" directly from /menu as well as inside Live TV mode */}
+      {!tvMode && exportOpen && (
+        <MenuTvExportModal
+          boards={tvBoards}
+          business={business}
+          selectedBoardIds={selectedBoardIds}
+          durationsByBoardId={durationsByBoardId}
+          defaultDurationSeconds={DEFAULT_SLIDE_DURATION_SECONDS}
+          transition={transition}
+          onChangeSelection={setSelectedBoardIds}
+          onChangeDuration={handleChangeDuration}
+          onSetAllDurations={handleSetAllDurations}
+          onChangeTransition={setTransition}
+          onApplyToLiveTv={() => {
+            setExportOpen(false);
+            enterTvMode();
+          }}
+          onClose={() => setExportOpen(false)}
+        />
+      )}
     </div>
   );
 }

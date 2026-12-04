@@ -1,6 +1,6 @@
 "use client";
 
-import { Monitor, Printer } from "lucide-react";
+import { Download, Monitor, Printer } from "lucide-react";
 import type { MenuChapter, MenuChapterId } from "./menu-helpers";
 import { cn } from "@/lib/utils";
 
@@ -10,6 +10,7 @@ interface MenuControlsProps {
   onSelectChapter: (chapter: MenuChapterId | "all") => void;
   onPrint: () => void;
   onEnterTvMode: () => void;
+  onOpenTvExport: () => void;
 }
 
 export function MenuControls({
@@ -18,6 +19,7 @@ export function MenuControls({
   onSelectChapter,
   onPrint,
   onEnterTvMode,
+  onOpenTvExport,
 }: MenuControlsProps) {
   return (
     <div
@@ -67,6 +69,14 @@ export function MenuControls({
         >
           <Printer aria-hidden className="h-4 w-4 text-ember" />
           Print Menu
+        </button>
+        <button
+          type="button"
+          onClick={onOpenTvExport}
+          className="inline-flex min-h-10 items-center gap-2 rounded-full border border-cocoa/25 bg-paper px-4 py-2 text-xs font-semibold text-cocoa transition-colors hover:border-cocoa hover:bg-shell focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember"
+        >
+          <Download aria-hidden className="h-4 w-4 text-ember" />
+          Download for TV
         </button>
         <button
           type="button"

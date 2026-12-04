@@ -122,7 +122,11 @@ test("buildTvBoards packs all menu items into non-empty landscape boards without
 
   assert.ok(boards.length >= 2);
   let packedCount = 0;
+  const ids = new Set();
   for (const board of boards) {
+    assert.ok(board.id && board.id.startsWith("tv-"));
+    assert.ok(!ids.has(board.id), `Duplicate board id: ${board.id}`);
+    ids.add(board.id);
     assert.ok(board.columns.length >= 1 && board.columns.length <= 3);
     assert.ok(board.title.length > 0);
     packedCount += board.itemCount;

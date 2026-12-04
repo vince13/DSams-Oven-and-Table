@@ -24,7 +24,11 @@ const eslintConfig = defineConfig([
     },
   },
   {
-    files: ["src/services/demo/adapters.test.cjs", "src/components/menu/menu-helpers.test.cjs"],
+    files: [
+      "src/services/demo/adapters.test.cjs",
+      "src/components/menu/menu-helpers.test.cjs",
+      "src/components/menu/menu-mp4-muxer.test.cjs",
+    ],
     rules: {
       "@typescript-eslint/no-require-imports": "off",
     },

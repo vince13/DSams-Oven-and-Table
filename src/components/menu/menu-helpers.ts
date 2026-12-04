@@ -38,6 +38,7 @@ export interface MenuChapter {
 }
 
 export interface TvBoard {
+  id: string;
   index: number;
   title: string;
   subtitle: string;
@@ -331,7 +332,11 @@ export function buildTvBoards(sections: MenuCategorySection[]): TvBoard[] {
     const categoryNames = Array.from(new Set(flatSections.map((sec) => sec.category.name)));
     const itemCount = flatSections.reduce((sum, sec) => sum + sec.items.length, 0);
 
+    const firstCat = flatSections[0]?.category.id ?? `screen-${index + 1}`;
+    const lastCat = flatSections[flatSections.length - 1]?.category.id ?? firstCat;
+
     return {
+      id: `tv-${index + 1}-${firstCat}-${lastCat}`,
       index,
       title,
       subtitle: categoryNames.join(" · "),

@@ -25,6 +25,150 @@ body:has([data-menu-mode="tv"]) > div > footer {
   display: none !important;
 }
 
+/* TV Display sizing: balanced for 1280x720 and 1366x768 first, expanding cleanly at >= 1600x900 (1920x1080). */
+.tv-shell {
+  padding: 0.75rem 1.25rem;
+}
+
+.tv-header {
+  padding-bottom: 0.55rem;
+}
+
+.tv-logo-img {
+  height: 2.25rem;
+}
+
+.tv-title {
+  font-size: 1.45rem;
+  line-height: 1.1;
+}
+
+.tv-grid {
+  margin-top: 0.65rem;
+  gap: 0.85rem;
+}
+
+.tv-col-panel {
+  padding: 0.65rem 0.95rem;
+  gap: 0.6rem;
+}
+
+.tv-cat-heading {
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.tv-item-list > li + li {
+  margin-top: 0.35rem;
+}
+
+.tv-item-row {
+  padding-bottom: 0.3rem;
+}
+
+.tv-item-name {
+  font-size: 0.875rem;
+  line-height: 1.2;
+}
+
+.tv-item-price {
+  font-size: 0.875rem;
+}
+
+.tv-item-summary {
+  font-size: 0.72rem;
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  overflow: hidden;
+}
+
+.tv-item-meta {
+  font-size: 0.65rem;
+}
+
+.tv-footer {
+  margin-top: 0.55rem;
+  padding-top: 0.5rem;
+}
+
+@media (min-width: 1600px) and (min-height: 900px) {
+  .tv-shell {
+    padding: 1.15rem 1.75rem;
+  }
+
+  .tv-header {
+    padding-bottom: 0.85rem;
+  }
+
+  .tv-logo-img {
+    height: 3rem;
+  }
+
+  .tv-title {
+    font-size: 2.25rem;
+  }
+
+  .tv-grid {
+    margin-top: 1rem;
+    gap: 1.5rem;
+  }
+
+  .tv-col-panel {
+    padding: 1.2rem 1.45rem;
+    gap: 1.1rem;
+  }
+
+  .tv-cat-heading {
+    font-size: 1.375rem;
+  }
+
+  .tv-item-list > li + li {
+    margin-top: 0.65rem;
+  }
+
+  .tv-item-row {
+    padding-bottom: 0.5rem;
+  }
+
+  .tv-item-name {
+    font-size: 1.15rem;
+  }
+
+  .tv-item-price {
+    font-size: 1.125rem;
+  }
+
+  .tv-item-summary {
+    font-size: 0.84rem;
+    line-height: 1.35;
+    -webkit-line-clamp: 2;
+  }
+
+  .tv-item-meta {
+    font-size: 0.72rem;
+  }
+
+  .tv-footer {
+    margin-top: 0.85rem;
+    padding-top: 0.65rem;
+  }
+}
+
+@keyframes tv-board-fade-in {
+  from {
+    opacity: 0.25;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.tv-board-fade {
+  animation: tv-board-fade-in 0.35s ease-out both;
+}
+
 /* Professional A4 portrait print sheet styling. */
 @media print {
   html,
