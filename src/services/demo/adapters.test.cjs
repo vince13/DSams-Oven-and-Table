@@ -427,28 +427,70 @@ test("site configuration, business info and structured data integrate the produc
   assert.equal(prodSchema.url, `https://dsamsovenandtable.com/products/${demoProducts[0].slug}`);
 });
 
-test("resolveSiteEnvironment blocks indexing on Vercel Preview deployments unless overridden", () => {
-  const preview = resolveSiteEnvironment({
+test("resolveSiteEnvironment always forces noindex on Vercel Preview and respects allowed overrides", () => {
+  // 1. VERCEL_ENV=preview + NEXT_PUBLIC_SITE_INDEXABLE=true -> must still be noindex
+  const previewWithTrueOverride = resolveSiteEnvironment({
+    NODE_ENV: "production",
+    VERCEL_ENV: "preview",
+    VERCEL_URL: "dsams-git-preview.vercel.app",
+    NEXT_PUBLIC_SITE_INDEXABLE: "true",
+  });
+  assert.equal(previewWithTrueOverride.siteIndexable, false);
+  assert.equal(previewWithTrueOverride.siteUrl.origin, "https://dsams-git-preview.vercel.app");
+
+  // 2. VERCEL_ENV=preview + NEXT_PUBLIC_SITE_INDEXABLE=false -> noindex
+  const previewWithFalseOverride = resolveSiteEnvironment({
+    NODE_ENV: "production",
+    VERCEL_ENV: "preview",
+    VERCEL_URL: "dsams-git-preview.vercel.app",
+    NEXT_PUBLIC_SITE_INDEXABLE: "false",
+  });
+  assert.equal(previewWithFalseOverride.siteIndexable, false);
+
+  // VERCEL_ENV=preview without override -> noindex
+  const previewDefault = resolveSiteEnvironment({
     NODE_ENV: "production",
     VERCEL_ENV: "preview",
     VERCEL_URL: "dsams-git-preview.vercel.app",
   });
-  assert.equal(preview.siteIndexable, false);
-  assert.equal(preview.siteUrl.origin, "https://dsams-git-preview.vercel.app");
+  assert.equal(previewDefault.siteIndexable, false);
 
-  const prod = resolveSiteEnvironment({
+  // 3. VERCEL_ENV=production + NEXT_PUBLIC_SITE_INDEXABLE=true -> indexable
+  const prodTrue = resolveSiteEnvironment({
+    NODE_ENV: "production",
+    VERCEL_ENV: "production",
+    NEXT_PUBLIC_SITE_INDEXABLE: "true",
+  });
+  assert.equal(prodTrue.siteIndexable, true);
+  assert.equal(prodTrue.siteUrl.origin, "https://dsamsovenandtable.com");
+
+  // VERCEL_ENV=production without override -> indexable
+  const prodDefault = resolveSiteEnvironment({
     NODE_ENV: "production",
     VERCEL_ENV: "production",
   });
-  assert.equal(prod.siteIndexable, true);
-  assert.equal(prod.siteUrl.origin, "https://dsamsovenandtable.com");
+  assert.equal(prodDefault.siteIndexable, true);
 
-  const forcedOff = resolveSiteEnvironment({
+  // 4. VERCEL_ENV=production + NEXT_PUBLIC_SITE_INDEXABLE=false -> noindex
+  const prodFalse = resolveSiteEnvironment({
     NODE_ENV: "production",
     VERCEL_ENV: "production",
     NEXT_PUBLIC_SITE_INDEXABLE: "false",
   });
-  assert.equal(forcedOff.siteIndexable, false);
+  assert.equal(prodFalse.siteIndexable, false);
+
+  // 5. Local development preserves intended non-indexable default & explicit opt-in
+  const localDevDefault = resolveSiteEnvironment({
+    NODE_ENV: "development",
+  });
+  assert.equal(localDevDefault.siteIndexable, false);
+  assert.equal(localDevDefault.siteUrl.origin, "https://dsamsovenandtable.com");
+
+  const localDevOptIn = resolveSiteEnvironment({
+    NODE_ENV: "development",
+    NEXT_PUBLIC_SITE_INDEXABLE: "true",
+  });
+  assert.equal(localDevOptIn.siteIndexable, true);
 });
 
 test("serverServices and clientServices expose clean separate boundaries", async () => {

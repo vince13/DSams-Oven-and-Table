@@ -27,21 +27,20 @@ export const productionSiteUrl = new URL("https://dsamsovenandtable.com");
 export function resolveSiteEnvironment(
   env: Record<string, string | undefined> = process.env,
 ) {
+  const isPreview = env.VERCEL_ENV?.trim().toLowerCase() === "preview";
   const explicitUrl =
     parseSiteUrl(env.NEXT_PUBLIC_SITE_URL) ?? parseSiteUrl(env.SITE_URL);
-  const previewUrl =
-    env.VERCEL_ENV === "preview" ? parseSiteUrl(env.VERCEL_URL) : null;
+  const previewUrl = isPreview ? parseSiteUrl(env.VERCEL_URL) : null;
   const siteUrl = explicitUrl ?? previewUrl ?? productionSiteUrl;
 
   const indexOverride = env.NEXT_PUBLIC_SITE_INDEXABLE?.trim().toLowerCase();
-  const siteIndexable =
-    indexOverride === "true"
+  const siteIndexable = isPreview
+    ? false
+    : indexOverride === "true"
       ? true
       : indexOverride === "false"
         ? false
-        : env.VERCEL_ENV === "preview"
-          ? false
-          : env.NODE_ENV === "production";
+        : env.NODE_ENV === "production";
 
   return { siteUrl, siteIndexable };
 }
@@ -51,8 +50,10 @@ export const siteUrl = resolved.siteUrl;
 
 /**
  * Production is indexable; development builds and Vercel Preview deployments
- * stay out of search results. NEXT_PUBLIC_SITE_INDEXABLE=true/false overrides
- * the default when needed.
+ * stay out of search results. Vercel Preview deployments always force
+ * noindex (`NEXT_PUBLIC_SITE_INDEXABLE` cannot override `VERCEL_ENV=preview`).
+ * Outside Preview deployments, `NEXT_PUBLIC_SITE_INDEXABLE=true/false`
+ * overrides the default when needed.
  */
 export const siteIndexable = resolved.siteIndexable;
 
