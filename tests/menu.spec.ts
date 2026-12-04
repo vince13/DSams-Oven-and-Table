@@ -205,23 +205,22 @@ test("TV display fits 1280x720, 1366x768, and 1920x1080 without overflow and sup
 
   const previewVideo = dialog.locator("video");
   await expect(previewVideo).toBeVisible();
-  await expect.poll(() => previewVideo.evaluate((v: HTMLVideoElement) => v.readyState)).toBeGreaterThanOrEqual(1);
-  const videoStats = await previewVideo.evaluate(async (video: HTMLVideoElement) => {
+  await expect.poll(() => previewVideo.evaluate((v: HTMLVideoElement) => v.readyState)).toBeGreaterThanOrEqual(3);
+  await previewVideo.evaluate(async (video: HTMLVideoElement) => {
+    video.muted = true;
     await video.play();
-    await new Promise((resolve) => setTimeout(resolve, 450));
-    return {
-      width: video.videoWidth,
-      height: video.videoHeight,
-      duration: video.duration,
-      currentTime: video.currentTime,
-      paused: video.paused,
-    };
   });
+  await expect.poll(() => previewVideo.evaluate((v: HTMLVideoElement) => v.currentTime), { timeout: 5_000 }).toBeGreaterThan(0.15);
+  const videoStats = await previewVideo.evaluate((video: HTMLVideoElement) => ({
+    width: video.videoWidth,
+    height: video.videoHeight,
+    duration: video.duration,
+    paused: video.paused,
+  }));
   expect(videoStats.width).toBe(1920);
   expect(videoStats.height).toBe(1080);
   expect(videoStats.duration).toBeGreaterThan(5.5);
   expect(videoStats.duration).toBeLessThan(6.5);
-  expect(videoStats.currentTime).toBeGreaterThan(0.15);
 
   // 3. Apply custom ordered 2-screen sequence to Live TV -> verify automatic rotation & looping + Pause/Resume + Keyboard
   await dialog.getByRole("button", { name: "Play Selected Sequence in Live TV Mode", exact: true }).click();

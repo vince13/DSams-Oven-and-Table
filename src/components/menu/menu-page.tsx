@@ -73,7 +73,10 @@ export function MenuPage({ products, categories, business }: MenuPageProps) {
   return (
     <div data-menu-root="true" data-menu-mode={tvMode ? "tv" : "online"}>
       {/* Online Editorial Masthead & Controls (hidden during Print & TV mode) */}
-      <article className="container-page pb-20 pt-8 sm:pt-12" data-menu-screen-only="true">
+      <article
+        className={tvMode ? "hidden" : "container-page pb-20 pt-8 sm:pt-12"}
+        data-menu-screen-only="true"
+      >
         <header className="rounded-3xl border border-line bg-paper px-6 py-8 shadow-soft sm:px-10 sm:py-12">
           <div className="flex flex-col items-start justify-between gap-6 border-b border-line pb-8 md:flex-row md:items-center">
             <div className="flex items-center gap-5">

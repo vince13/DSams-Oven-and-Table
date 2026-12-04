@@ -202,10 +202,10 @@ export function MenuTvExportModal({
       aria-labelledby="tv-export-dialog-title"
       className="fixed inset-0 z-[70] flex items-center justify-center bg-black/80 p-3 backdrop-blur-xs sm:p-6"
     >
-      <div className="flex max-h-[92dvh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-honey/30 bg-ink text-cream shadow-2xl">
+      <div className="flex max-h-[92dvh] w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-honey/30 bg-ink text-cream shadow-2xl">
         {/* Modal Header */}
         <div className="flex shrink-0 items-center justify-between gap-4 border-b border-white/10 px-5 py-4 sm:px-7">
-          <div>
+          <div className="min-w-0">
             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-honey">
               TV Playlist &amp; Offline USB Export
             </p>
@@ -217,16 +217,16 @@ export function MenuTvExportModal({
             type="button"
             onClick={onClose}
             aria-label="Close TV export dialog"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-white hover:border-honey hover:text-honey focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-honey"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/20 text-white hover:border-honey hover:text-honey focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-honey"
           >
             <X aria-hidden className="h-5 w-5" />
           </button>
         </div>
 
         {/* Scrollable Body */}
-        <div className="grid flex-1 gap-6 overflow-y-auto px-5 py-5 lg:grid-cols-[1.15fr_0.85fr] sm:px-7">
+        <div className="grid flex-1 gap-6 overflow-y-auto px-5 py-5 lg:grid-cols-[1.08fr_0.92fr] sm:px-7">
           {/* Left Column: Screen Selection, Order & Per-Screen Duration */}
-          <div className="space-y-6">
+          <div className="min-w-0 space-y-6">
             <section aria-labelledby="tv-screens-heading">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
@@ -264,7 +264,7 @@ export function MenuTvExportModal({
                     <li
                       key={board.id}
                       className={cn(
-                        "flex items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5",
+                        "flex flex-wrap items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 sm:flex-nowrap",
                         isSelected
                           ? "border-honey/55 bg-cocoa"
                           : "border-white/10 bg-cocoa/40 opacity-75",
@@ -276,15 +276,15 @@ export function MenuTvExportModal({
                           checked={isSelected}
                           onChange={() => toggleBoard(board.id)}
                           aria-label={`Include screen: ${board.title}`}
-                          className="mt-1 h-4 w-4 accent-[#d4a34c]"
+                          className="mt-1 h-4 w-4 shrink-0 accent-[#d4a34c]"
                         />
-                        <div className="min-w-0">
-                          <div className="flex items-center gap-2">
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-wrap items-center gap-2">
                             <span className="font-display text-sm font-medium text-white">
                               {board.title}
                             </span>
                             {isSelected && (
-                              <span className="rounded-full bg-honey px-2 py-0.5 text-[10px] font-bold text-ink">
+                              <span className="shrink-0 rounded-full bg-honey px-2 py-0.5 text-[10px] font-bold text-ink">
                                 Slide #{orderPos + 1}
                               </span>
                             )}
@@ -420,8 +420,8 @@ export function MenuTvExportModal({
           </div>
 
           {/* Right Column: Live Export Sequence Preview & Download */}
-          <div className="flex flex-col justify-between gap-4 rounded-xl border border-white/10 bg-cocoa/70 p-4">
-            <div>
+          <div className="flex min-w-0 flex-col justify-between gap-4 rounded-xl border border-white/10 bg-cocoa/70 p-4 sm:p-5">
+            <div className="min-w-0">
               <div className="flex items-center justify-between gap-2">
                 <h3 className="font-display text-lg text-white">3. Sequence preview (1920×1080)</h3>
                 <span className="text-xs font-semibold text-honey">
