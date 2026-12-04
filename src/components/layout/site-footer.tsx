@@ -4,6 +4,7 @@ import { Logo } from "@/components/brand/logo";
 import { serverServices } from "@/services/server";
 
 const shopLinks = [
+  { href: "/menu", label: "Full Menu" },
   { href: "/restaurant", label: "Restaurant menu" },
   { href: "/bakery", label: "The bakery" },
   { href: "/bread", label: "Bread shop" },

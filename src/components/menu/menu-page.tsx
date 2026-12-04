@@ -1,0 +1,95 @@
+"use client";
+
+import "./menu.css";
+import { useMemo, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { Logo } from "@/components/brand/logo";
+import type { BusinessInfo, Product, ProductCategory } from "@/types";
+import { buildMenuData, buildTvBoards, type MenuChapterId } from "./menu-helpers";
+import { MenuControls } from "./menu-controls";
+import { MenuSections } from "./menu-sections";
+import { MenuPrintLayout } from "./menu-print-layout";
+import { MenuTvLayout } from "./menu-tv-layout";
+
+interface MenuPageProps {
+  products: Product[];
+  categories: ProductCategory[];
+  business: BusinessInfo;
+}
+
+export function MenuPage({ products, categories, business }: MenuPageProps) {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+  const tvMode = searchParams.get("mode") === "tv";
+
+  const [activeChapter, setActiveChapter] = useState<MenuChapterId | "all">("all");
+
+  const { sections, chapters, totalItems } = useMemo(
+    () => buildMenuData(products, categories),
+    [products, categories],
+  );
+
+  const tvBoards = useMemo(() => buildTvBoards(sections), [sections]);
+
+  const enterTvMode = () => {
+    router.replace("/menu?mode=tv", { scroll: false });
+  };
+
+  const exitTvMode = () => {
+    if (document.fullscreenElement) {
+      document.exitFullscreen().catch(() => {});
+    }
+    router.replace("/menu", { scroll: false });
+  };
+
+  const handlePrint = () => {
+    window.print();
+  };
+
+  return (
+    <div data-menu-root="true" data-menu-mode={tvMode ? "tv" : "online"}>
+      {/* Online Editorial Masthead & Controls (hidden during Print & TV mode) */}
+      <article className="container-page pb-20 pt-8 sm:pt-12" data-menu-screen-only="true">
+        <header className="rounded-3xl border border-line bg-paper px-6 py-8 shadow-soft sm:px-10 sm:py-12">
+          <div className="flex flex-col items-start justify-between gap-6 border-b border-line pb-8 md:flex-row md:items-center">
+            <div className="flex items-center gap-5">
+              <Logo variant="transparent" className="[&_img]:h-16 sm:[&_img]:h-20" />
+              <div>
+                <p className="eyebrow text-ember">{business.tagline}</p>
+                <h1 className="display-title mt-1.5 text-[clamp(2.1rem,4vw,3.4rem)] text-cocoa">
+                  Full Kitchen &amp; Bakery Menu
+                </h1>
+              </div>
+            </div>
+            <div className="text-xs leading-6 text-muted md:text-right">
+              <p className="font-semibold text-cocoa">{business.locationDisplay}</p>
+              <p>{business.phoneDisplay} · {totalItems} menu selections</p>
+            </div>
+          </div>
+
+          <p className="mt-6 max-w-3xl text-sm leading-7 text-muted sm:text-base">
+            {business.description} Browse online at your own pace, print an A4 copy for the table, or open Landscape TV Display for digital counter screens.
+          </p>
+
+          <div className="mt-7">
+            <MenuControls
+              chapters={chapters}
+              activeChapter={activeChapter}
+              onSelectChapter={setActiveChapter}
+              onPrint={handlePrint}
+              onEnterTvMode={enterTvMode}
+            />
+          </div>
+        </header>
+
+        <MenuSections chapters={chapters} activeChapter={activeChapter} business={business} />
+      </article>
+
+      {/* Dedicated A4 Portrait Print Document (active inside @media print) */}
+      <MenuPrintLayout chapters={chapters} business={business} />
+
+      {/* Dedicated 16:9 Landscape Digital Menu Board */}
+      {tvMode && <MenuTvLayout boards={tvBoards} business={business} onExit={exitTvMode} />}
+    </div>
+  );
+}

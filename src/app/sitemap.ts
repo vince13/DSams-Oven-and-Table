@@ -8,6 +8,7 @@ const staticRoutes: Array<{
   priority: number;
 }> = [
   { path: "/", changeFrequency: "weekly", priority: 1 },
+  { path: "/menu", changeFrequency: "weekly", priority: 0.9 },
   { path: "/restaurant", changeFrequency: "weekly", priority: 0.9 },
   { path: "/bakery", changeFrequency: "weekly", priority: 0.9 },
   { path: "/bread", changeFrequency: "weekly", priority: 0.9 },
