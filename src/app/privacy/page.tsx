@@ -6,11 +6,12 @@ import {
 } from "@/components/layout/policy-draft-page";
 import { DemoDataResetPanel } from "@/components/layout/demo-data-reset-panel";
 import { serverServices } from "@/services/server";
+import { bomiStorefrontConfigured } from "@/services/bomi/config";
 
 export const metadata: Metadata = pageMetadata({
   title: "Privacy notice (Draft)",
-  description:
-    "Unapproved privacy-notice structure and current local-only demonstration storage disclosure for D Sams Oven & Table.",
+    description:
+    "Unapproved privacy-notice structure for D Sams Oven & Table awaiting business-owner review.",
   path: "/privacy",
   noIndex: true,
 });
@@ -23,7 +24,9 @@ export default async function PrivacyPage() {
       id: "data-controller",
       title: "Who controls customer data",
       summary:
-        "This site currently runs as a standalone frontend demonstration with no backend transmission, no customer accounts, and no analytics cookies.",
+        bomiStorefrontConfigured()
+          ? "This website is connected for catalogue and guest ordering. The approved privacy notice is still awaiting business confirmation."
+          : "This site currently runs as a standalone frontend demonstration with no backend transmission, no customer accounts, and no analytics cookies.",
       ownerDecisions: [
         `Confirm the legal business entity name and address (${business.locationDisplay}).`,
         `Confirm the privacy contact email (currently ${business.emailDisplay}) and any Data Protection Officer details under NDPA.`,
@@ -33,7 +36,9 @@ export default async function PrivacyPage() {
       id: "data-collected",
       title: "Personal data collected when live",
       summary:
-        "Today, checkout, enquiry, and career inputs stay only in browser localStorage for up to 7 days. Once connected to BOMI, submitted details will be transmitted to the business.",
+        bomiStorefrontConfigured()
+          ? "Guest checkout can transmit order details to the business after publication. The exact fields and consent wording still require owner approval."
+          : "Today, checkout, enquiry, and career inputs stay only in browser localStorage for up to 7 days. Once connected to BOMI, submitted details will be transmitted to the business.",
       ownerDecisions: [
         "Approve exact fields collected at checkout, enquiries, and job applications.",
         "Confirm lawful basis, consent wording, and whether optional customer accounts or analytics will be enabled.",
@@ -53,7 +58,9 @@ export default async function PrivacyPage() {
       id: "cookies-and-storage",
       title: "Cookies & browser storage",
       summary:
-        "The demonstration uses localStorage keys only (dsams-demo-cart-*, dsams-demo-orders, dsams-demo-enquiries, dsams-demo-job-applications) with a 7-day automatic expiry.",
+        bomiStorefrontConfigured()
+          ? "This website can keep a cart in the browser. Approved cookie and retention wording still requires business confirmation."
+          : "The demonstration uses localStorage keys only (dsams-demo-cart-*, dsams-demo-orders, dsams-demo-enquiries, dsams-demo-job-applications) with a 7-day automatic expiry.",
       ownerDecisions: [
         "Approve final essential cookie/session notice when BOMI cart or checkout sessions are introduced.",
         "Approve cookie consent banner wording if analytics or marketing tags are added.",

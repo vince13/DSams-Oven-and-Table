@@ -20,7 +20,7 @@ export default async function AllergensPage() {
   const sections: PolicyDraftSection[] = [
     {
       id: "no-unverified-claims",
-      title: "Current demonstration status",
+      title: "Current allergen status",
       summary:
         "No product description, variation, or photo in this preview asserts confirmed ingredients, allergen presence, or allergen-free preparation.",
       ownerDecisions: [
@@ -54,7 +54,7 @@ export default async function AllergensPage() {
       eyebrow="Draft policy structure"
       title="Allergens & dietary guidance"
       intro="A safety disclosure structure awaiting verified kitchen recipes, ingredient matrices, and cross-contamination guidance from D Sams Oven & Table."
-      verifiedScope="Do not infer allergens, ingredients, or dietary suitability from sample names or photographs in this demonstration (noindex)."
+      verifiedScope="Do not infer allergens, ingredients, or dietary suitability from unpublished catalogue names or photographs (noindex)."
       sections={sections}
     />
   );

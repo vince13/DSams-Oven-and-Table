@@ -16,15 +16,19 @@ import {
 } from "lucide-react";
 import type { Metadata } from "next";
 import { serverServices } from "@/services/server";
+import { loadCatalogueSnapshot } from "@/services/bomi/safe-catalogue";
 import { formatPrice } from "@/lib/format";
 import { ProductGrid } from "@/components/product/product-grid";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { pageMetadata } from "@/lib/seo";
+import { bomiStorefrontConfigured } from "@/services/bomi/config";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = pageMetadata({
   title: "D Sams Oven & Table | Bakery, Restaurant & Celebrations",
   description:
-    "Fresh bread, beautiful cakes and generous food—made under one roof in Okposi, Ebonyi State. Explore the D Sams demonstration restaurant, bakery and celebration experience.",
+    "Fresh bread, beautiful cakes and generous food—made under one roof in Okposi, Ebonyi State.",
   path: "/",
   image: "/images/hero-bread.jpg",
   imageAlt: "Three rustic seeded loaves of bread resting on a dark bakery table",
@@ -39,11 +43,12 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default async function HomePage() {
-  const [products, categories, business] = await Promise.all([
-    serverServices.catalogue.listProducts(),
-    serverServices.catalogue.listCategories(),
+  const [snapshot, business] = await Promise.all([
+    loadCatalogueSnapshot(),
     serverServices.businessInfo.getBusinessInfo(),
   ]);
+  const { products, categories } = snapshot;
+  const connected = bomiStorefrontConfigured();
   const bestsellers = products.filter((product) => product.bestseller).slice(0, 4);
   const featuredDishes = products
     .filter((product) => product.kind === "restaurant" && product.featured)
@@ -88,6 +93,9 @@ export default async function HomePage() {
 
   return (
     <>
+    {!snapshot.available ? (
+      <p className="container-page pt-6 text-sm leading-7 text-muted">Online ordering is not open yet. The approved catalogue is unavailable, so sample products are not shown in its place.</p>
+    ) : null}
       <section className="relative overflow-hidden bg-cream">
         <div
           aria-hidden
@@ -296,7 +304,7 @@ export default async function HomePage() {
           <SectionHeading
             eyebrow="Everyone's favourites"
             title="The ones people come back for."
-            description="A small taste of the most-loved sample dishes and bakes across the business."
+            description={connected ? "Approved dishes and bakes appear here after the catalogue is published." : "A small taste of the most-loved sample dishes and bakes across the business."}
             action={
               <Link
                 href="/restaurant"
@@ -342,7 +350,7 @@ export default async function HomePage() {
             </h2>
             <p className="mt-5 max-w-xl text-base leading-7 text-muted">
               Bread sits at the heart of D Sams. From a soft everyday loaf to a
-              seeded crust made for slow breakfasts, our sample bakery is designed
+              seeded crust made for slow breakfasts, the bakery is designed
               to make the everyday feel considered.
             </p>
 
@@ -430,9 +438,9 @@ export default async function HomePage() {
               <em className="font-light italic text-honey"> cake.</em>
             </h2>
             <p className="mt-5 max-w-xl text-base leading-7 text-white/60">
-              Celebrations, birthdays, weddings, quiet wins. Choose a sample cake
-              to start with, or tell us what you have in mind and we&apos;ll show
-              you how a personal order comes together.
+              {connected
+                ? "Celebrations, birthdays, weddings, quiet wins. Approved cakes will appear after the catalogue is published, or you can tell us what you have in mind."
+                : "Celebrations, birthdays, weddings, quiet wins. Choose a sample cake to start with, or tell us what you have in mind and we'll show you how a personal order comes together."}
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link
@@ -564,7 +572,11 @@ export default async function HomePage() {
           <SectionHeading
             eyebrow="Simple by design"
             title="From our oven to your table."
-            description="Ordering should feel as easy as pulling up a chair. Here is how the customer journey works in this demonstration."
+            description={
+              connected
+                ? "Ordering should feel as easy as pulling up a chair. Browse the approved catalogue, choose collection or delivery, and place a guest order. Payment is not taken on this website."
+                : "Ordering should feel as easy as pulling up a chair. Here is how the customer journey works in this demonstration."
+            }
             align="center"
           />
           <div className="mt-11 grid gap-8 sm:grid-cols-3">
@@ -579,13 +591,17 @@ export default async function HomePage() {
                 icon: Clock3,
                 number: "02",
                 title: "Pick your moment",
-                body: "Choose collection or local delivery and a preferred demonstration time.",
+                body: connected
+                  ? "Choose collection or local delivery and a preferred time when those options are published."
+                  : "Choose collection or local delivery and a preferred demonstration time.",
               },
               {
                 icon: Truck,
                 number: "03",
                 title: "We bring it together",
-                body: "Review your order and complete the demonstration checkout. No real payment is taken.",
+                body: connected
+                  ? "Review your order and complete guest checkout. Payment is not taken on this website."
+                  : "Review your order and complete the demonstration checkout. No real payment is taken.",
               },
             ].map((step) => (
               <div key={step.number} className="relative border-t border-line pt-6 text-center">
@@ -605,7 +621,9 @@ export default async function HomePage() {
             ))}
           </div>
           <p className="mt-10 text-center text-[11px] text-muted">
-            All prices, availability and timings are illustrative sample data.
+            {connected
+              ? "Prices, availability and fulfilment details appear only after they are approved and published."
+              : "All prices, availability and timings are illustrative sample data."}
           </p>
         </div>
       </section>
@@ -671,7 +689,7 @@ export default async function HomePage() {
             </h2>
             <p className="mt-4 max-w-lg text-base leading-7 text-muted">
               Find us in {business.locationDisplay}. Call or email to speak
-              with the team, or send a demonstration enquiry. Opening hours and the
+              with the team, or send an enquiry. Opening hours and the
               exact map pin are still being confirmed.
             </p>
 
@@ -680,15 +698,21 @@ export default async function HomePage() {
                 <p className="text-[10px] font-bold uppercase tracking-wider text-ember">
                   Opening hours
                 </p>
-                <dl className="mt-3 space-y-2 text-sm">
-                  {business.openingHours.map((entry) => (
-                    <div key={entry.days} className="flex justify-between gap-4">
-                      <dt className="text-muted">{entry.days}</dt>
-                      <dd className="font-medium text-cocoa">{entry.hours}</dd>
-                    </div>
-                  ))}
-                </dl>
-                <p className="mt-2 text-[10px] text-muted">Sample hours only</p>
+                {connected ? (
+                  <p className="mt-3 text-sm text-muted">Opening hours to be confirmed.</p>
+                ) : (
+                  <>
+                    <dl className="mt-3 space-y-2 text-sm">
+                      {business.openingHours.map((entry) => (
+                        <div key={entry.days} className="flex justify-between gap-4">
+                          <dt className="text-muted">{entry.days}</dt>
+                          <dd className="font-medium text-cocoa">{entry.hours}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                    <p className="mt-2 text-[10px] text-muted">Sample hours only</p>
+                  </>
+                )}
               </div>
               <div>
                 <p className="text-[10px] font-bold uppercase tracking-wider text-ember">
@@ -761,7 +785,7 @@ export default async function HomePage() {
               <p className="mt-3 font-display text-xl text-cocoa">Map preview</p>
               <p className="mt-1 max-w-xs text-xs leading-5 text-muted">
                 {business.locationDisplay}. An exact map pin is still to be
-                confirmed; no live map is connected in this demonstration.
+                confirmed. A live map is not connected yet.
               </p>
             </div>
           </div>

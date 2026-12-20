@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowUpRight, CakeSlice, UtensilsCrossed, Wheat } from "lucide-react";
 import { serverServices } from "@/services/server";
 import { pageMetadata } from "@/lib/seo";
+import { bomiStorefrontConfigured } from "@/services/bomi/config";
 
 export const metadata: Metadata = pageMetadata({
   title: "Our story",
@@ -24,13 +25,14 @@ const proposedStory = [
 ];
 
 const collections = [
-  { title: "From the oven", description: "Explore the demo bread collection, from everyday loaves to bakes for a bigger table.", href: "/bread", action: "Explore bread", Icon: Wheat, number: "01" },
-  { title: "Around the table", description: "Browse the sample restaurant menu and imagine a meal worth making time for.", href: "/restaurant", action: "See the menu", Icon: UtensilsCrossed, number: "02" },
-  { title: "For the occasion", description: "Find cake and pastry inspiration, or try a custom celebration enquiry.", href: "/cakes", action: "Discover cakes", Icon: CakeSlice, number: "03" },
+  { title: "From the oven", description: "Explore bread, from everyday loaves to bakes for a bigger table.", href: "/bread", action: "Explore bread", Icon: Wheat, number: "01" },
+  { title: "Around the table", description: "Browse the restaurant menu and imagine a meal worth making time for.", href: "/restaurant", action: "See the menu", Icon: UtensilsCrossed, number: "02" },
+  { title: "For the occasion", description: "Find cake and pastry inspiration, or start a custom celebration enquiry.", href: "/cakes", action: "Discover cakes", Icon: CakeSlice, number: "03" },
 ];
 
 export default async function AboutPage() {
   const business = await serverServices.businessInfo.getBusinessInfo();
+  const connected = bomiStorefrontConfigured();
   return (
     <>
       <header className="container-page py-12 sm:py-16 lg:py-20">
@@ -46,10 +48,10 @@ export default async function AboutPage() {
         </div>
       </section>
       <section aria-labelledby="collections-heading" className="container-page py-12 sm:py-16 lg:py-20">
-        <p className="eyebrow text-ember">Explore the demonstration</p><h2 id="collections-heading" className="mt-4 font-display text-4xl sm:text-5xl">One name. A few lovely possibilities.</h2>
+        <p className="eyebrow text-ember">Explore D Sams</p><h2 id="collections-heading" className="mt-4 font-display text-4xl sm:text-5xl">One name. A few lovely possibilities.</h2>
         <div className="mt-9 grid gap-5 md:grid-cols-3">{collections.map(({ title, description, href, action, Icon, number }) => <article key={href} className="flex flex-col rounded-3xl border border-line bg-paper p-7"><div className="flex items-center justify-between"><Icon aria-hidden="true" className="h-7 w-7 text-ember" /><span aria-hidden="true" className="font-display text-3xl text-muted/50">{number}</span></div><h3 className="mt-7 font-display text-3xl">{title}</h3><p className="mb-6 mt-4 text-sm leading-7 text-muted">{description}</p><Link href={href} className="mt-auto inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-ember underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ember">{action}<ArrowUpRight aria-hidden="true" className="h-4 w-4" /></Link></article>)}</div>
       </section>
-      <section aria-labelledby="about-enquiry-heading" className="container-page pb-12 lg:pb-20"><div className="rounded-[2rem] bg-cocoa px-6 py-10 text-cream sm:p-12 lg:flex lg:items-center lg:justify-between lg:gap-12"><div className="max-w-2xl"><p className="eyebrow text-honey">Something in mind?</p><h2 id="about-enquiry-heading" className="mt-4 font-display text-4xl leading-tight">Start with a little inspiration.</h2><p className="mt-4 text-sm leading-7 text-cream/80">Try a demo enquiry for a celebration or gathering. Fictitious information only; this preview does not send anything to the business.</p></div><Link href="/enquiries" className="mt-7 inline-flex min-h-12 shrink-0 items-center gap-2 rounded-full bg-cream px-6 text-sm font-semibold text-cocoa hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-honey lg:mt-0">Explore enquiries<ArrowUpRight aria-hidden="true" className="h-4 w-4" /></Link></div></section>
+      <section aria-labelledby="about-enquiry-heading" className="container-page pb-12 lg:pb-20"><div className="rounded-[2rem] bg-cocoa px-6 py-10 text-cream sm:p-12 lg:flex lg:items-center lg:justify-between lg:gap-12"><div className="max-w-2xl"><p className="eyebrow text-honey">Something in mind?</p><h2 id="about-enquiry-heading" className="mt-4 font-display text-4xl leading-tight">Start with a little inspiration.</h2><p className="mt-4 text-sm leading-7 text-cream/80">{connected ? "Send an enquiry for a celebration or gathering. Enquiry handling is not live yet, so this form does not yet reach the business inbox." : "Try a demo enquiry for a celebration or gathering. Fictitious information only; this preview does not send anything to the business."}</p></div><Link href="/enquiries" className="mt-7 inline-flex min-h-12 shrink-0 items-center gap-2 rounded-full bg-cream px-6 text-sm font-semibold text-cocoa hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-honey lg:mt-0">Explore enquiries<ArrowUpRight aria-hidden="true" className="h-4 w-4" /></Link></div></section>
     </>
   );
 }

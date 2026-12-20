@@ -5,6 +5,7 @@ import { SiteFooter } from "@/components/layout/site-footer";
 import { CartProvider } from "@/components/cart/cart-provider";
 import { JsonLd } from "@/components/seo/json-ld";
 import { siteConfig, siteIndexable, siteUrl } from "@/lib/site";
+import { bomiStorefrontConfigured } from "@/services/bomi/config";
 import { businessSchema, websiteSchema } from "@/lib/structured-data";
 import { serverServices } from "@/services/server";
 import "./globals.css";
@@ -110,6 +111,7 @@ export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   const business = await serverServices.businessInfo.getBusinessInfo();
+  const connected = bomiStorefrontConfigured();
 
   return (
     <html lang="en-NG" data-scroll-behavior="smooth" className={`${fraunces.variable} ${manrope.variable}`}>
@@ -123,7 +125,7 @@ export default async function RootLayout({
         </a>
         <CartProvider>
           <div className="flex min-h-screen flex-col">
-            <SiteHeader />
+            <SiteHeader connected={connected} />
             <main id="main-content" className="flex-1">
               {children}
             </main>

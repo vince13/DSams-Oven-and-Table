@@ -1,6 +1,6 @@
 import type { ClientServiceContainer } from "@/services/contracts";
-import { demoCartService } from "@/services/demo/cart";
-import { demoOrderService } from "@/services/demo/orders";
+import { websiteCartService } from "@/services/cart";
+import { websiteOrderService } from "@/services/bomi/orders";
 import { demoEnquiryService } from "@/services/demo/enquiries";
 import { demoCareersService } from "@/services/demo/careers";
 
@@ -10,8 +10,8 @@ import { demoCareersService } from "@/services/demo/careers";
  * Handlers / Server Actions instead of bundling backend logic or datasets.
  */
 export const clientServices: ClientServiceContainer = {
-  cart: demoCartService,
-  orders: demoOrderService,
+  cart: websiteCartService,
+  orders: websiteOrderService,
   enquiries: demoEnquiryService,
   careers: {
     submitApplication: demoCareersService.submitApplication,

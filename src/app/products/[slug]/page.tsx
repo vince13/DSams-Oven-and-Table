@@ -3,6 +3,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Clock3, MapPin, ShieldCheck } from "lucide-react";
 import { serverServices } from "@/services/server";
+import { bomiStorefrontConfigured } from "@/services/bomi/config";
+import { knownWebsiteProductSlugs } from "@/services/bomi/catalogue";
+import { loadCatalogueSnapshot, loadProductBySlug } from "@/services/bomi/safe-catalogue";
 import { formatPrice } from "@/lib/format";
 import { ProductGallery } from "@/components/product/product-gallery";
 import { ProductPurchase } from "@/components/product/product-purchase";
@@ -13,9 +16,14 @@ import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema, productSchema } from "@/lib/structured-data";
 import type { ProductKind } from "@/types";
 
+export const dynamic = "force-dynamic";
+export const dynamicParams = true;
+
 export async function generateStaticParams() {
-  const products = await serverServices.catalogue.listProducts();
-  return products.map((product) => ({ slug: product.slug }));
+  const slugs = new Set(bomiStorefrontConfigured() ? knownWebsiteProductSlugs() : []);
+  const snapshot = await loadCatalogueSnapshot();
+  for (const product of snapshot.products) slugs.add(product.slug);
+  return [...slugs].map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({
@@ -24,7 +32,15 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const product = await serverServices.catalogue.getProductBySlug(slug);
+  let product;
+  try {
+    product = await loadProductBySlug(slug);
+  } catch {
+    return {
+      title: "Catalogue unavailable",
+      robots: { index: false, follow: false },
+    };
+  }
   if (!product) {
     return {
       title: "Product not found",
@@ -63,14 +79,28 @@ export default async function ProductPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const product = await serverServices.catalogue.getProductBySlug(slug);
+  let product;
+  try {
+    product = await loadProductBySlug(slug);
+  } catch {
+    return (
+      <section className="container-page py-20 text-center sm:py-28">
+        <p className="eyebrow text-ember">Catalogue unavailable</p>
+        <h1 className="display-title mt-4 text-4xl sm:text-5xl">This product cannot be shown just now.</h1>
+        <p className="mx-auto mt-6 max-w-lg text-base leading-8 text-muted">
+          Online ordering is not open yet. The approved catalogue is unavailable, so sample products are not shown and this address has not been replaced with another item.
+        </p>
+      </section>
+    );
+  }
   if (!product) notFound();
 
-  const [categories, related, business] = await Promise.all([
-    serverServices.catalogue.listCategories(),
-    serverServices.catalogue.getRelatedProducts(product.id, 4),
+  const snapshot = await loadCatalogueSnapshot();
+  const [related, business] = await Promise.all([
+    snapshot.available ? serverServices.catalogue.getRelatedProducts(product.id, 4) : Promise.resolve([]),
     serverServices.businessInfo.getBusinessInfo(),
   ]);
+  const categories = snapshot.categories;
   const category = categories.find((item) => item.id === product.categoryId);
   const section = sectionForKind[product.kind];
 
@@ -141,7 +171,7 @@ export default async function ProductPage({
                   {category?.name ?? product.kind}
                 </span>
                 <span className="text-xs font-medium text-muted">
-                  {product.availabilityNote ?? "Sample product"}
+                  {product.availabilityNote ?? (bomiStorefrontConfigured() ? "From the current catalogue" : "Sample product")}
                 </span>
               </div>
 
@@ -184,7 +214,9 @@ export default async function ProductPage({
                   <div>
                     <p className="font-semibold text-cocoa">Local delivery</p>
                     <p className="mt-0.5 text-xs leading-5 text-muted">
-                      Sample timing shown at checkout
+                      {bomiStorefrontConfigured()
+                        ? "Delivery timing is confirmed at checkout when published."
+                        : "Sample timing shown at checkout"}
                     </p>
                   </div>
                 </div>
@@ -192,8 +224,9 @@ export default async function ProductPage({
 
               <p className="mt-5 flex gap-2 text-[11px] leading-5 text-muted">
                 <ShieldCheck aria-hidden className="mt-0.5 h-4 w-4 shrink-0" />
-                Illustrative product, price and availability for this frontend
-                demonstration. No payment is taken in this preview.
+                {bomiStorefrontConfigured()
+                  ? "Price and availability come from the published catalogue. Payment is not taken on this website."
+                  : "Illustrative product, price and availability for this frontend demonstration. No payment is taken in this preview."}
               </p>
             </div>
           </div>

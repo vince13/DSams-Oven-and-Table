@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Clock, MapPin, Mail, Phone } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
 import { serverServices } from "@/services/server";
+import { bomiStorefrontConfigured } from "@/services/bomi/config";
 
 const shopLinks = [
   { href: "/menu", label: "Full Menu" },
@@ -28,6 +29,7 @@ const policyLinks = [
 
 export async function SiteFooter() {
   const business = await serverServices.businessInfo.getBusinessInfo();
+  const connected = bomiStorefrontConfigured();
 
   return (
     <footer className="bg-cocoa text-white">
@@ -39,8 +41,9 @@ export async function SiteFooter() {
               Good food. Warm moments.
             </p>
             <p className="mt-4 max-w-md text-sm leading-7 text-white/60">
-              A demonstration digital experience for a bakery, restaurant and celebration
-              kitchen. Sample content will be replaced with approved business information.
+              {connected
+                ? "Bakery, restaurant and celebration kitchen in Okposi, Ebonyi State."
+                : "A demonstration digital experience for a bakery, restaurant and celebration kitchen. Sample content will be replaced with approved business information."}
             </p>
           </div>
 
@@ -100,8 +103,16 @@ export async function SiteFooter() {
                 <li className="flex gap-2.5">
                   <Clock aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-honey/80" />
                   <span>
-                    {business.openingHours.map((row) => <span key={row.days} className="block">{row.days}: {row.hours}</span>)}
-                    <span className="mt-1 block text-xs text-white/60">Sample hours · to be confirmed</span>
+                    {connected ? (
+                      <span className="block">Hours to be confirmed</span>
+                    ) : (
+                      <>
+                        {business.openingHours.map((row) => <span key={row.days} className="block">{row.days}: {row.hours}</span>)}
+                        <span className="mt-1 block text-xs text-white/60">
+                          Sample hours · to be confirmed
+                        </span>
+                      </>
+                    )}
                   </span>
                 </li>
               </ul>
@@ -111,7 +122,10 @@ export async function SiteFooter() {
 
         <div className="mt-14 border-t border-white/10 pt-7">
           <div className="flex flex-col gap-4 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between">
-            <p>© {new Date().getFullYear()} D Sams Oven &amp; Table. Frontend demonstration.</p>
+            <p>
+              © {new Date().getFullYear()} D Sams Oven &amp; Table
+              {connected ? "." : ". Frontend demonstration."}
+            </p>
             <nav aria-label="Policy drafts" className="flex flex-wrap gap-x-5 gap-y-2">
               {policyLinks.map((item) => (
                 <Link
@@ -123,7 +137,11 @@ export async function SiteFooter() {
                 </Link>
               ))}
             </nav>
-            <p>No orders, payments or enquiries are transmitted from this preview.</p>
+            <p>
+              {connected
+                ? "Payment is not taken on this website. Online ordering opens when the approved catalogue is published."
+                : "No orders, payments or enquiries are transmitted from this preview."}
+            </p>
           </div>
         </div>
       </div>

@@ -36,6 +36,7 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 2_678_400,
+    localPatterns: [{ pathname: "/images/**" }, { pathname: "/api/storefront/media/**" }],
   },
   async redirects() {
     return [

@@ -1,5 +1,5 @@
-import type { CartItem, Product, SelectedVariation } from "@/types";
-import { createLineId, unitPriceFor } from "@/lib/format";
+import type { CartItem, Product, SelectedVariation } from "../types";
+import { createLineId, unitPriceFor } from "./format";
 
 export function clampQuantity(value: unknown): number {
   if (typeof value !== "number" || !Number.isFinite(value)) {
@@ -71,6 +71,7 @@ export function createCartItem(
   if (!Number.isSafeInteger(unitPrice) || unitPrice < 0 || product.currency !== "NGN") {
     throw new Error(`${product.name} does not have a valid online price.`);
   }
+  const variantSelection = selectedVariations.find((item) => item.variationId === "bomi-variant");
   return {
     lineId: createLineId(product.id, selectedVariations),
     productId: product.id,
@@ -82,6 +83,7 @@ export function createCartItem(
     unitPrice,
     currency: product.currency,
     selectedVariations,
+    variantId: variantSelection?.optionId ?? product.defaultVariantId,
   };
 }
 

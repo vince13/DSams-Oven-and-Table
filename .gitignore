@@ -11,3 +11,4 @@ qa-evidence-2026-12-01-controlled/
 .env.local
 .env.example
 NOW
+.vercel

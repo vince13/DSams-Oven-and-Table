@@ -25,12 +25,14 @@ interface CartContextValue {
   addToCart: (product: Product, selections?: SelectedVariation[], quantity?: number) => void;
   updateQuantity: (lineId: string, quantity: number) => void;
   removeItem: (lineId: string) => void;
+  removeUnresolvedItem: (key: string) => void;
   clearCart: () => void;
 }
 
 const emptyCart: Cart = {
   id: "demo-cart",
   items: [],
+  unresolvedItems: [],
   currency: "NGN",
   updatedAt: new Date(0).toISOString(),
 };
@@ -46,6 +48,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [expiryNotice, setExpiryNotice] = useState<string | null>(null);
   const [cartError, setCartError] = useState<string | null>(null);
   const hydratedRef = useRef(false);
+  const loadFailedRef = useRef(false);
   const pendingChanges = useRef<Array<(current: Cart) => Cart>>([]);
   const saveQueue = useRef<Promise<void>>(Promise.resolve());
 
@@ -66,10 +69,20 @@ export function CartProvider({ children }: { children: ReactNode }) {
         restored = await clientServices.cart.loadCart();
         warning = clientServices.cart.getPersistenceWarning();
         expired = clientServices.cart.getExpiryNotice?.() ?? null;
-      } catch {
-        warning = CART_STORAGE_WARNING;
+      } catch (error) {
+        loadFailedRef.current = true;
+        warning =
+          error instanceof Error && error.message.includes("catalogue")
+            ? "Online ordering is not open yet. Your saved cart has been kept and will be restored when the approved catalogue can be loaded."
+            : CART_STORAGE_WARNING;
       }
       if (!active) return;
+      if (loadFailedRef.current) {
+        setPersistenceWarning(warning);
+        setCartError(null);
+        setHydrated(true);
+        return;
+      }
       const next = pendingChanges.current.reduce((current, change) => change(current), restored);
       pendingChanges.current = [];
       hydratedRef.current = true;
@@ -84,7 +97,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    if (!hydrated) return;
+    if (!hydrated || loadFailedRef.current) return;
     let active = true;
     // Serialize saves and ignore obsolete completions, including during Strict Mode cleanup.
     saveQueue.current = saveQueue.current.catch(() => {}).then(async () => {
@@ -165,18 +178,29 @@ export function CartProvider({ children }: { children: ReactNode }) {
     }));
   }, [changeCart]);
 
+  const removeUnresolvedItem = useCallback((key: string) => {
+    changeCart((current) => ({
+      ...current,
+      unresolvedItems: (current.unresolvedItems ?? []).filter((item) => item.key !== key),
+      updatedAt: new Date().toISOString(),
+    }));
+  }, [changeCart]);
+
   const clearCart = useCallback(() => {
     setExpiryNotice(null);
     setCartError(null);
     changeCart((current) => ({
       ...current,
       items: [],
+      unresolvedItems: [],
       updatedAt: new Date().toISOString(),
     }));
   }, [changeCart]);
 
   const value = useMemo(() => {
-    const itemCount = cart.items.reduce((sum, item) => sum + item.quantity, 0);
+    const itemCount =
+      cart.items.reduce((sum, item) => sum + item.quantity, 0) +
+      (cart.unresolvedItems ?? []).reduce((sum, item) => sum + item.quantity, 0);
     const subtotal = cart.items.reduce(
       (sum, item) => sum + item.unitPrice * item.quantity,
       0,
@@ -189,9 +213,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
       addToCart,
       updateQuantity,
       removeItem,
+      removeUnresolvedItem,
       clearCart,
     };
-  }, [cart, hydrated, addToCart, updateQuantity, removeItem, clearCart]);
+  }, [cart, hydrated, addToCart, updateQuantity, removeItem, removeUnresolvedItem, clearCart]);
 
   return (
     <CartContext.Provider value={value}>

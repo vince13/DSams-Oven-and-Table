@@ -3,11 +3,12 @@ import { Clock3, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
 import { serverServices } from "@/services/server";
 import { EnquirySection } from "@/components/enquiries/enquiry-section";
 import { pageMetadata } from "@/lib/seo";
+import { bomiStorefrontConfigured } from "@/services/bomi/config";
 
 export const metadata: Metadata = pageMetadata({
   title: "Contact & location",
   description:
-    "Find D Sams Oven & Table at Court Area Okposi, Ohaozara LGA, Ebonyi State, view our phone and email, or explore a local-only demo enquiry.",
+    "Find D Sams Oven & Table at Court Area Okposi, Ohaozara LGA, Ebonyi State, view phone and email, or send an enquiry.",
   path: "/contact",
   image: "/images/restaurant-interior.jpg",
   imageAlt: "A warm, inviting restaurant dining room",
@@ -21,7 +22,7 @@ export default async function ContactPage() {
       <header className="border-b border-line bg-shell/60 py-12 sm:py-16 lg:py-20">
         <div className="container-page grid gap-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-end lg:gap-16">
           <div><p className="eyebrow text-ember">Contact & location</p><h1 className="display-title mt-5 text-5xl sm:text-6xl lg:text-7xl">Let’s find a<br />place at the table.</h1></div>
-          <div><p className="max-w-xl leading-8 text-muted">Contact details for {business.name}, with a little space to try out your next idea.</p><p className="mt-4 text-sm font-semibold leading-6 text-ember">This is a frontend demonstration. Operating hours still need business confirmation.</p></div>
+          <div><p className="max-w-xl leading-8 text-muted">Contact details for {business.name}.</p><p className="mt-4 text-sm font-semibold leading-6 text-ember">{bomiStorefrontConfigured() ? "Operating hours still need business confirmation." : "This is a frontend demonstration. Operating hours still need business confirmation."}</p></div>
         </div>
       </header>
       <section aria-labelledby="contact-details-heading" className="container-page py-12 lg:py-16">
@@ -36,14 +37,18 @@ export default async function ContactPage() {
           </div>
           <section aria-labelledby="hours-heading" className="rounded-3xl border border-line bg-paper p-6 sm:p-8">
             <Clock3 aria-hidden="true" className="h-6 w-6 text-ember" /><h2 id="hours-heading" className="mt-4 font-display text-3xl">Opening hours</h2><p className="mt-3 text-sm leading-6 text-ember">{business.hoursNote}</p>
-            <dl className="mt-5 divide-y divide-line">{business.openingHours.map((entry) => <div key={entry.days} className="flex flex-wrap justify-between gap-x-5 gap-y-1 py-4 text-sm"><dt className="font-semibold">{entry.days}</dt><dd className="text-muted">{entry.hours}</dd></div>)}</dl>
-            <p className="mt-4 text-xs leading-6 text-muted">Please do not plan a visit around these illustrative hours. {business.socialNote}</p>
+            {bomiStorefrontConfigured() ? (
+              <p className="mt-5 text-sm leading-7 text-muted">Opening hours to be confirmed.</p>
+            ) : (
+              <dl className="mt-5 divide-y divide-line">{business.openingHours.map((entry) => <div key={entry.days} className="flex flex-wrap justify-between gap-x-5 gap-y-1 py-4 text-sm"><dt className="font-semibold">{entry.days}</dt><dd className="text-muted">{entry.hours}</dd></div>)}</dl>
+            )}
+            <p className="mt-4 text-xs leading-6 text-muted">{bomiStorefrontConfigured() ? "Please do not plan a visit around unconfirmed hours." : "Please do not plan a visit around these illustrative hours."} {business.socialNote}</p>
           </section>
         </div>
       </section>
       <section aria-labelledby="contact-enquiry-heading" className="border-t border-line bg-shell/40 py-12 lg:py-16">
         <div className="container-page grid items-start gap-9 lg:grid-cols-[0.72fr_1.5fr] lg:gap-14">
-          <div><p className="eyebrow text-ember">Try the enquiry experience</p><h2 id="contact-enquiry-heading" className="mt-4 font-display text-4xl leading-tight">A question, a cake,<br />a gathering?</h2><p className="mt-5 text-sm leading-7 text-muted">Use the demo form to explore custom cakes, bulk bread, catering, dining questions, events or a general enquiry.</p><div className="mt-7 rounded-3xl bg-cocoa p-6 text-cream"><ShieldCheck aria-hidden="true" className="h-7 w-7 text-honey" /><h3 className="mt-4 font-display text-2xl">Just a rehearsal.</h3><p className="mt-4 text-sm leading-7 text-cream/80">Use fictitious information only. The form saves in this browser, not to a business inbox. No real enquiry is sent, and no response or reservation is arranged.</p></div></div>
+          <div><p className="eyebrow text-ember">{bomiStorefrontConfigured() ? "Send an enquiry" : "Try the enquiry experience"}</p><h2 id="contact-enquiry-heading" className="mt-4 font-display text-4xl leading-tight">A question, a cake,<br />a gathering?</h2><p className="mt-5 text-sm leading-7 text-muted">{bomiStorefrontConfigured() ? "Use the form for custom cakes, bulk bread, catering, dining questions, events or a general enquiry." : "Use the demo form to explore custom cakes, bulk bread, catering, dining questions, events or a general enquiry."}</p><div className="mt-7 rounded-3xl bg-cocoa p-6 text-cream"><ShieldCheck aria-hidden="true" className="h-7 w-7 text-honey" /><h3 className="mt-4 font-display text-2xl">{bomiStorefrontConfigured() ? "Enquiry handling is not live yet." : "Just a rehearsal."}</h3><p className="mt-4 text-sm leading-7 text-cream/80">{bomiStorefrontConfigured() ? "This form currently saves in this browser and does not yet send a message to the business inbox. No response or reservation is arranged from this form." : "Use fictitious information only. The form saves in this browser, not to a business inbox. No real enquiry is sent, and no response or reservation is arranged."}</p></div></div>
           <EnquirySection />
         </div>
       </section>

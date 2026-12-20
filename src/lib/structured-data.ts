@@ -42,7 +42,7 @@ export function businessSchema(business: BusinessInfo) {
       name: "Ohaozara LGA, Ebonyi State",
     },
     disambiguatingDescription:
-      "Frontend demonstration. Menu items, prices, availability, opening hours and fulfilment details are illustrative and require business approval.",
+      "Menu items, prices, availability, opening hours and fulfilment details appear only after business approval.",
   };
 }
 
@@ -56,7 +56,7 @@ export function websiteSchema() {
     inLanguage: siteConfig.language,
     publisher: { "@id": businessId },
     disambiguatingDescription:
-      "Customer-facing frontend demonstration for D Sams Oven & Table.",
+      "Customer-facing website for D Sams Oven & Table.",
   };
 }
 
@@ -124,6 +124,6 @@ export function productSchema(product: Product) {
           },
         }),
     disambiguatingDescription:
-      "Illustrative demonstration product. Price, ingredients, allergens and availability require business approval.",
+      "Price, ingredients, allergens and availability require business approval.",
   };
 }

@@ -21,10 +21,13 @@ const staticRoutes: Array<{
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [products, roles] = await Promise.all([
-    serverServices.catalogue.listProducts(),
-    serverServices.careers.listOpenRoles(),
-  ]);
+  const roles = await serverServices.careers.listOpenRoles();
+  let products: Awaited<ReturnType<typeof serverServices.catalogue.listProducts>> = [];
+  try {
+    products = await serverServices.catalogue.listProducts();
+  } catch {
+    products = [];
+  }
 
   return [
     ...staticRoutes.map((route) => ({

@@ -2,7 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight, Check, ShoppingBag } from "lucide-react";
 import { serverServices } from "@/services/server";
+import { loadCatalogueSnapshot } from "@/services/bomi/safe-catalogue";
 import { CatalogueBrowser } from "@/components/catalogue/catalogue-browser";
+import { bomiStorefrontConfigured } from "@/services/bomi/config";
 
 export type Collection = "restaurant" | "bakery" | "bread" | "cakes" | "all";
 
@@ -20,7 +22,7 @@ const collections = {
     enquiryTitle: "A bigger table. The same warm welcome.",
     enquiryDescription: "Planning an office lunch, a family gathering or a special event? Start a catering enquiry to explore a menu around your occasion.",
     enquiryAction: "Discuss catering",
-    details: ["Breakfast, lunch & dinner", "Mix and match your plate", "Collection & delivery demo"],
+    details: ["Breakfast, lunch & dinner", "Mix and match your plate", "Collection & delivery"],
   },
   bakery: {
     eyebrow: "Welcome to the bakery",
@@ -70,7 +72,7 @@ const collections = {
   all: {
     eyebrow: "The whole table",
     title: "From the oven.\nFrom the heart.",
-    description: "A comforting meal, your daily loaf or something sweet to celebrate. Discover the full demonstration collection, all in one place.",
+    description: "A comforting meal, your daily loaf or something sweet to celebrate. Browse the current collection in one place.",
     image: "/images/bakery-table.jpg",
     alt: "A generous spread of freshly baked bread and food to share",
     browse: "Browse everything",
@@ -78,7 +80,7 @@ const collections = {
     enquiryType: "general",
     enquiryLabel: "Something a little different?",
     enquiryTitle: "Let’s make room for your ideas.",
-    enquiryDescription: "Planning a gathering, a custom cake or a larger bread order? Tell us what you have in mind and explore a demonstration enquiry.",
+    enquiryDescription: "Planning a gathering, a custom cake or a larger bread order? Tell us what you have in mind and start an enquiry.",
     enquiryAction: "Start an enquiry",
     details: ["Restaurant favourites", "Fresh bread & bundles", "Cakes, pastries & desserts"],
   },
@@ -86,11 +88,11 @@ const collections = {
 
 export async function CataloguePage({ collection }: { collection: Collection }) {
   const content = collections[collection];
-  const [allProducts, allCategories, menuProducts] = await Promise.all([
-    serverServices.catalogue.listProducts(),
-    serverServices.catalogue.listCategories(),
-    collection === "restaurant" ? serverServices.menu.listMenuItems() : Promise.resolve([]),
-  ]);
+  const connected = bomiStorefrontConfigured();
+  const snapshot = await loadCatalogueSnapshot();
+  const allProducts = snapshot.products;
+  const allCategories = snapshot.categories;
+  const menuProducts = collection === "restaurant" && snapshot.available ? await serverServices.menu.listMenuItems() : [];
   const products = collection === "restaurant"
     ? [...menuProducts, ...allProducts.filter((product) => product.kind === "bundle" && product.categoryId !== "bread-bundles")]
     : allProducts.filter((product) => {
@@ -122,7 +124,7 @@ export async function CataloguePage({ collection }: { collection: Collection }) 
             <div className="absolute inset-0 bg-linear-to-t from-cocoa/60 via-transparent to-transparent" />
             <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between gap-3 text-white sm:bottom-8 sm:left-8 sm:right-8">
               <p className="max-w-56 font-display text-2xl leading-tight">A little warmth.<br />A lot to love.</p>
-              <span className="rounded-full border border-white/50 bg-cocoa/40 px-3 py-2 text-[10px] font-bold uppercase tracking-wider">Sample imagery</span>
+              <span className="rounded-full border border-white/50 bg-cocoa/40 px-3 py-2 text-[10px] font-bold uppercase tracking-wider">{connected ? "Website photograph" : "Sample imagery"}</span>
             </div>
           </div>
         </div>
@@ -138,7 +140,11 @@ export async function CataloguePage({ collection }: { collection: Collection }) 
         </nav>
       )}
 
-      <CatalogueBrowser products={products} categories={categories} showMealPeriods={collection === "restaurant" || collection === "all"} title={content.catalogueTitle} />
+      {!snapshot.available ? (
+        <p className="container-page py-8 text-sm leading-7 text-muted">Online ordering is not open yet. The approved catalogue is unavailable, so sample products are not shown in its place.</p>
+      ) : (
+        <CatalogueBrowser products={products} categories={categories} showMealPeriods={collection === "restaurant" || collection === "all"} title={content.catalogueTitle} />
+      )}
 
       <section aria-labelledby="enquiry-heading" className="container-page pb-10 sm:pb-16">
         <div className="relative overflow-hidden rounded-[1.8rem] bg-cocoa px-6 py-10 text-cream sm:px-10 lg:flex lg:items-center lg:justify-between lg:gap-12 lg:px-12 lg:py-14">
@@ -151,7 +157,7 @@ export async function CataloguePage({ collection }: { collection: Collection }) 
         </div>
         <div className="mt-7 flex items-start gap-3 rounded-2xl border border-line p-5 text-sm text-muted">
           <ShoppingBag aria-hidden className="mt-0.5 h-5 w-5 shrink-0 text-ember" />
-          <p className="leading-6"><span className="font-semibold text-cocoa">Make yourself at home.</span> Mix products in one demo cart, then explore collection or delivery at checkout. No payment is taken and no real order or enquiry is sent.</p>
+          <p className="leading-6"><span className="font-semibold text-cocoa">Make yourself at home.</span> {connected ? "Add approved products to one cart, then choose collection or delivery at checkout. Payment is not taken on this website." : "Mix products in one demo cart, then explore collection or delivery at checkout. No payment is taken and no real order or enquiry is sent."}</p>
         </div>
       </section>
     </>

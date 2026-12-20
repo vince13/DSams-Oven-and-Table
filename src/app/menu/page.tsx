@@ -3,6 +3,9 @@ import { Suspense } from "react";
 import { MenuPage } from "@/components/menu/menu-page";
 import { pageMetadata } from "@/lib/seo";
 import { serverServices } from "@/services/server";
+import { loadCatalogueSnapshot } from "@/services/bomi/safe-catalogue";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = pageMetadata({
   title: "Full Menu",
@@ -20,11 +23,11 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default async function FullMenuPage() {
-  const [products, categories, business] = await Promise.all([
-    serverServices.catalogue.listProducts(),
-    serverServices.catalogue.listCategories(),
+  const [snapshot, business] = await Promise.all([
+    loadCatalogueSnapshot(),
     serverServices.businessInfo.getBusinessInfo(),
   ]);
+  const { products, categories } = snapshot;
 
   return (
     <Suspense
@@ -34,7 +37,11 @@ export default async function FullMenuPage() {
         </div>
       }
     >
-      <MenuPage products={products} categories={categories} business={business} />
+      {!snapshot.available ? (
+        <p className="container-page py-16 text-sm leading-7 text-muted">Online ordering is not open yet. The approved catalogue is unavailable, so sample products are not shown in its place.</p>
+      ) : (
+        <MenuPage products={products} categories={categories} business={business} />
+      )}
     </Suspense>
   );
 }

@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import { CataloguePage } from "@/components/catalogue/catalogue-page";
 import { pageMetadata } from "@/lib/seo";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = pageMetadata({
   title: "Explore the Collection",
   description:
-    "Browse the complete D Sams demonstration catalogue: restaurant dishes, bread, cakes, pastries and bundles.",
+    "Browse D Sams restaurant dishes, bread, cakes, pastries and bundles.",
   path: "/products",
   image: "/images/bakery-table.jpg",
   imageAlt: "A generous spread of freshly baked bread and food to share",

@@ -1,4 +1,4 @@
-import type { Cart } from "@/types";
+import type { Cart, Product } from "@/types";
 import type { CartService } from "@/services/contracts";
 import { demoProducts } from "@/data/products";
 import { rebuildCartItems } from "@/lib/cart-helpers";
@@ -26,7 +26,9 @@ function removeKey(storage: Storage, key: string) {
   else storage.setItem(key, "");
 }
 
-export function createDemoCartService(): CartService {
+export function createDemoCartService(
+  loadProducts: () => Promise<readonly Product[]> = async () => demoProducts,
+): CartService {
   let memory: Cart | undefined;
   let warning: string | null = null;
   let expiryNotice: string | null = null;
@@ -41,9 +43,10 @@ export function createDemoCartService(): CartService {
         const rawExpires = storage.getItem(EXPIRES_KEY);
         const raw = storage.getItem(ITEMS_KEY);
         let items: Cart["items"] = [];
+        const products = await loadProducts();
         if (isExpiredRecord(rawExpires)) {
           try {
-            const previous = raw ? rebuildCartItems(JSON.parse(raw), demoProducts) : [];
+            const previous = raw ? rebuildCartItems(JSON.parse(raw), products) : [];
             if (previous.length > 0) expiryNotice = CART_EXPIRY_NOTICE;
           } catch {
             expiryNotice = CART_EXPIRY_NOTICE;
@@ -56,7 +59,7 @@ export function createDemoCartService(): CartService {
           return structuredClone(memory);
         }
         try {
-          items = raw ? rebuildCartItems(JSON.parse(raw), demoProducts) : [];
+          items = raw ? rebuildCartItems(JSON.parse(raw), products) : [];
         } catch {
           warning = "The saved cart was unreadable and has been reset. You can add items again.";
         }
@@ -77,7 +80,7 @@ export function createDemoCartService(): CartService {
     async persistCart(cart) {
       memory = {
         id: typeof cart.id === "string" && cart.id.trim() ? cart.id : "demo-cart",
-        items: rebuildCartItems(cart.items, demoProducts),
+        items: rebuildCartItems(cart.items, await loadProducts()),
         currency: "NGN",
         updatedAt: validTimestamp(cart.updatedAt),
       };

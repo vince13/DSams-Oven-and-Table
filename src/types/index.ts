@@ -50,6 +50,8 @@ export interface Product {
   /** Base price in kobo. Illustrative demonstration value. */
   price: number;
   currency: Currency;
+  /** BOMI variant used when the product has a single sellable option. */
+  defaultVariantId?: string;
   image: ProductImage;
   gallery?: ProductImage[];
   galleryNote?: string;
@@ -95,11 +97,24 @@ export interface CartItem {
   unitPrice: number;
   currency: Currency;
   selectedVariations: SelectedVariation[];
+  /** BOMI variant identifier when the website is connected. */
+  variantId?: string;
+}
+
+export interface UnresolvedCartItem {
+  key: string;
+  name: string;
+  slug?: string;
+  quantity: number;
+  reason: string;
+  saved?: unknown;
 }
 
 export interface Cart {
   id: string;
   items: CartItem[];
+  /** Saved lines that could not be matched unambiguously after a catalogue change. */
+  unresolvedItems?: UnresolvedCartItem[];
   currency: Currency;
   updatedAt: string;
 }
@@ -138,6 +153,9 @@ export interface CreateOrderInput {
   preferredTime: string;
   notes?: string;
   items: CartItem[];
+  collectionPointId?: string;
+  stateId?: string;
+  lgaId?: string;
 }
 
 export interface OrderItem extends CartItem {
@@ -147,7 +165,7 @@ export interface OrderItem extends CartItem {
 export interface Order {
   id: string;
   reference: string;
-  status: "demonstration";
+  status: "demonstration" | "pending" | "confirmed" | "preparing" | "ready" | "out_for_delivery" | "completed" | "cancelled" | "rejected";
   createdAt: string;
   expiresAt?: string;
   customer: Customer;

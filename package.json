@@ -9,7 +9,7 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "node --test src/services/demo/adapters.test.cjs src/components/product/product-options.test.mjs src/components/enquiries/enquiry-fields.test.mjs src/components/menu/menu-helpers.test.cjs src/components/menu/menu-mp4-muxer.test.cjs",
+    "test": "node --experimental-strip-types --import ./tests/register-ts.mjs --test src/services/demo/adapters.test.cjs src/services/bomi/map-catalogue.test.mjs src/services/bomi/transition.test.mjs src/components/product/product-options.test.mjs src/components/enquiries/enquiry-fields.test.mjs src/components/menu/menu-helpers.test.cjs src/components/menu/menu-mp4-muxer.test.cjs",
     "test:checkout": "CHECKOUT_UNIT_ONLY=1 playwright test --config src/components/checkout/playwright.config.ts checkout-validation.spec.ts",
     "test:e2e": "node tests/run-qa.mjs",
     "test:visual": "node tests/contact-sheets.mjs"

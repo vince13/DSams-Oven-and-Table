@@ -16,7 +16,7 @@ const navigation = [
   { href: "/contact", label: "Contact" },
 ];
 
-export function SiteHeader() {
+export function SiteHeader({ connected = false }: { connected?: boolean }) {
   const pathname = usePathname();
   const [openPath, setOpenPath] = useState<string | null>(null);
   const menuOpen = openPath === pathname;
@@ -72,10 +72,12 @@ export function SiteHeader() {
       <div className="bg-cocoa text-white">
         <div className="container-page flex h-9 items-center justify-between gap-4 text-[11px] font-medium tracking-wide">
           <p className="truncate text-white/75">
-            Frontend demonstration · Sample menu, pricing and ordering
+            {connected
+              ? "Bakery, restaurant and celebrations · Online ordering"
+              : "Frontend demonstration · Sample menu, pricing and ordering"}
           </p>
           <span className="hidden shrink-0 rounded-full border border-honey/40 px-3 py-1 font-semibold uppercase tracking-[0.14em] text-honey sm:inline-flex">
-            Demo experience
+            {connected ? "Okposi, Ebonyi State" : "Demo experience"}
           </span>
         </div>
       </div>
@@ -192,7 +194,9 @@ export function SiteHeader() {
             </div>
             <button type="button" onClick={() => setOpenPath(null)} className="mt-4 inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-line px-4 text-sm font-semibold"><X aria-hidden className="h-4 w-4" />Close navigation</button>
             <p className="mt-4 text-xs leading-relaxed text-muted">
-              Browse as a guest. No account or payment is required for this demonstration.
+              {connected
+                ? "Browse as a guest. Payment is not taken on this website."
+                : "Browse as a guest. No account or payment is required for this demonstration."}
             </p>
           </nav>
         </div>

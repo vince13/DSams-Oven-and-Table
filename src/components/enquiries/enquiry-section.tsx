@@ -1,12 +1,12 @@
 import { Suspense } from "react";
-import { serverServices } from "@/services/server";
+import { loadCatalogueSnapshot } from "@/services/bomi/safe-catalogue";
 import { EnquiryForm } from "./enquiry-form";
 import { emptyEnquiryFields } from "./enquiry-fields";
 import { EnquiryPrefillClient } from "./enquiry-prefill-client";
 
 export async function EnquirySection() {
-  const catalogue = await serverServices.catalogue.listProducts();
-  const products = catalogue.map(({ id, slug, name }) => ({ id, slug, name }));
+  const snapshot = await loadCatalogueSnapshot();
+  const products = snapshot.products.map(({ id, slug, name }) => ({ id, slug, name }));
 
   return (
     <Suspense

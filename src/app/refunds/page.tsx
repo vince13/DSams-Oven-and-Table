@@ -55,7 +55,7 @@ export default async function RefundsPage() {
       eyebrow="Draft policy structure"
       title="Refunds & cancellations"
       intro="A checklist of cancellation, replacement, and refund rules that must be confirmed by the business owner before payments are enabled."
-      verifiedScope="No payment is taken in this demonstration and no refund policy is currently in force (noindex)."
+      verifiedScope="Payment is not taken on this website and no refund policy is currently in force (noindex)."
       sections={sections}
     />
   );

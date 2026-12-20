@@ -17,7 +17,7 @@ Open **http://localhost:3000**. If that port is occupied, Next prints the altern
 npm run dev -- --port 3001
 ```
 
-No `.env` file, credentials or external service is required — the production domain defaults to https://dsamsovenandtable.com (`.env.example` documents the optional overrides). Dependencies need network access on first install. Images and the Fraunces/Manrope Latin fonts are bundled locally; running/building the installed application does not need a font or image CDN. Both dev/build scripts use webpack for reproducibility in constrained local environments.
+No `.env` file, credentials or external service is required for the local demonstration — the production domain defaults to https://dsamsovenandtable.com (`.env.example` documents the optional overrides, including the server-only BOMI storefront variables). Dependencies need network access on first install. Images and the Fraunces/Manrope Latin fonts are bundled locally; running/building the installed application does not need a font or image CDN. Both dev/build scripts use webpack for reproducibility in constrained local environments.
 
 Production preview:
 
@@ -95,7 +95,9 @@ tests/                       Browser flows and screenshot/review helpers
 
 Money is integer **kobo**, displayed as Nigerian naira. Product prices, recipes, availability, delivery fees, hours and preparation times are not approved business facts. Replace data centrally rather than editing page components. The header and footer use the business-supplied logo variants; the surrounding colour/type system remains a design proposal.
 
-`docs/FUTURE-BOMI-INTEGRATION.md` maps each service to future capabilities, request/response expectations, errors, stock/fulfilment dependencies, authentication and payment boundaries. Replace bindings with a reviewed API adapter when BOMI is ready; do not connect this demo to a live transaction system by simply changing a URL. Demo status, local reset and success messaging require explicit production review.
+`docs/FUTURE-BOMI-INTEGRATION.md` maps each service to future capabilities, request/response expectations, errors, stock/fulfilment dependencies, authentication and payment boundaries.
+
+When the four server-only BOMI variables in `.env.example` are set, the website reads the published BOMI catalogue and places guest orders through the signed Storefront Commerce API. The browser talks only to this origin. Signing secrets must never be prefixed with `NEXT_PUBLIC_`. Without those variables, the site stays on the demonstration catalogue and local checkout. After the variables are set, BOMI is the only catalogue: demonstration products are not mixed in, and a BOMI failure does not restore the demonstration catalogue. Existing `/products/[slug]` URLs, saved carts and local photographs are preserved where they can be matched unambiguously. `/api/storefront/status` reports configuration and catalogue health without returning secrets. Payments remain off; connected checkout uses `paymentMethod: not_required`. Demo status, local reset and success messaging still require explicit production review before live launch.
 
 `docs/QA-HANDOVER.md` records the latest verified checks, incomplete browser coverage and rerun instructions. `docs/PROJECT-REVIEW.md` records the initial codebase audit, research sources and design decisions. `docs/ASSETS.md` records image sources, illustrative use and required owner replacements. Font licensing is in `src/app/fonts/OFL.txt`.
 
@@ -143,4 +145,4 @@ Reports/screenshots are written under ignored `playwright-report/` and `test-res
 
 ## Before a real launch
 
-Approve actual branding, product/menu content, relevant final photographs, allergens/ingredients, prices, lead times, contact/address/map, hours, delivery zones/charges, privacy and cancellation terms. Approve all eight recruitment specifications, employment terms, application questions and the careers photography before live hiring. Then separately review BOMI APIs, server-authoritative pricing/stock, secure order lookup, idempotency, fulfilment slots, consent/retention, abuse protection, authentication (where needed) and payment integration. This repository does not authorise any changes to BOMI.
+Approve actual branding, product/menu content, relevant final photographs, allergens/ingredients, prices, lead times, contact/address/map, hours, delivery zones/charges, privacy and cancellation terms. Approve all eight recruitment specifications, employment terms, application questions and the careers photography before live hiring. Connect this website only after the matching BOMI business has a published storefront, published catalogue, fulfilment coverage, privacy policy, recorded hostname and a server-side storefront credential. Payment integration remains a separate authorised step. This repository does not authorise unrelated BOMI changes.

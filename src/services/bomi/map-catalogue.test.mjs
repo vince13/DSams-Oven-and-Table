@@ -1,0 +1,99 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { mapBomiCatalogue, mapBomiProduct } from "./map-catalogue.ts";
+import { signStorefrontRequest } from "./sign.ts";
+import { bomiStorefrontConfigured } from "./config.ts";
+
+test("maps a published BOMI product onto the website product contract", () => {
+  const product = mapBomiProduct({
+    id: "11111111-1111-4111-8111-111111111111",
+    slug: "agege-bread",
+    name: "Agege Bread",
+    description: "Soft loaf",
+    productType: "goods",
+    attributes: { kind: "bread" },
+    categorySlug: "bread",
+    categoryName: "Bread",
+    variants: [
+      {
+        id: "22222222-2222-4222-8222-222222222222",
+        sku: "BRD-1",
+        name: "Regular",
+        optionValues: {},
+        amountMinor: 150000,
+        availabilityStatus: "in_stock",
+      },
+    ],
+    media: [{ url: "https://media.example.test/loaf.jpg", altText: "Loaf" }],
+  });
+  assert.equal(product?.kind, "bread");
+  assert.equal(product?.price, 150000);
+  assert.equal(product?.defaultVariantId, "22222222-2222-4222-8222-222222222222");
+  assert.match(product?.image.src ?? "", /^\/api\/storefront\/media\/[A-Za-z0-9_-]+$/);
+});
+
+test("maps multiple variants to a required website option", () => {
+  const mapped = mapBomiCatalogue({
+    products: [
+      {
+        id: "11111111-1111-4111-8111-111111111111",
+        slug: "party-jollof-rice",
+        name: "Party Jollof Rice",
+        description: "Rice",
+        productType: "menu_item",
+        attributes: {},
+        categorySlug: "rice",
+        categoryName: "Rice",
+        variants: [
+          {
+            id: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+            sku: "JOL-1",
+            name: "Chicken",
+            optionValues: {},
+            amountMinor: 650000,
+            availabilityStatus: "in_stock",
+          },
+          {
+            id: "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb",
+            sku: "JOL-2",
+            name: "Fish",
+            optionValues: {},
+            amountMinor: 700000,
+            availabilityStatus: "in_stock",
+          },
+        ],
+        media: [],
+      },
+    ],
+  });
+  assert.equal(mapped.products[0]?.variations?.[0]?.id, "bomi-variant");
+  assert.equal(mapped.products[0]?.variations?.[0]?.options[1]?.priceDelta, 50000);
+  assert.equal(mapped.categories[0]?.id, "rice");
+  assert.equal(mapped.products[0]?.image.src, "/images/jollof-rice.jpg");
+});
+
+test("signs storefront requests without exposing the secret in headers", () => {
+  const signed = signStorefrontRequest({
+    keyPrefix: "sf_00000000000000aa",
+    signingSecret: "test-secret",
+    method: "GET",
+    path: "/api/v1/storefront/catalogue",
+    timestamp: "1700000000",
+    nonce: "abcd",
+  });
+  assert.equal(signed.headers["x-storefront-key"], "sf_00000000000000aa");
+  assert.equal(signed.headers["x-storefront-signature"]?.length, 64);
+  assert.equal(JSON.stringify(signed).includes("test-secret"), false);
+});
+
+test("treats missing BOMI credentials as disconnected", () => {
+  assert.equal(bomiStorefrontConfigured({}), false);
+  assert.equal(
+    bomiStorefrontConfigured({
+      BOMI_API_URL: "https://bomi-gtxf.onrender.com",
+      BOMI_STOREFRONT_KEY_PREFIX: "sf_00000000000000aa",
+      BOMI_STOREFRONT_SIGNING_SECRET: "secret",
+    }),
+    true,
+  );
+});
