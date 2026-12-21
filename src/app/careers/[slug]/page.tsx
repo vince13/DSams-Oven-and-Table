@@ -12,7 +12,7 @@ import {
   Sparkles,
   Users,
 } from "lucide-react";
-import { loadPublishedCareerRole, loadPublishedCareersCatalogue } from "@/services/bomi/careers";
+import { loadPublishedCareersCatalogue } from "@/services/bomi/careers";
 import { serverServices } from "@/services/server";
 import { JobApplicationForm } from "@/components/careers/job-application-form";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -50,7 +50,15 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const role = await loadPublishedCareerRole(slug);
+  const catalogue = await loadPublishedCareersCatalogue();
+  if (catalogue.status !== "ready") {
+    return pageMetadata({
+      title: "Careers",
+      description: "Published vacancies could not be loaded. Please try again later.",
+      path: `/careers/${slug}`,
+    });
+  }
+  const role = catalogue.roles.find((item) => item.slug === slug);
   if (!role) notFound();
   return pageMetadata({
     title: `${role.title} — Careers`,
@@ -72,13 +80,11 @@ export default async function RolePage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const [role, catalogue] = await Promise.all([
-    loadPublishedCareerRole(slug),
-    loadPublishedCareersCatalogue(),
-  ]);
+  const catalogue = await loadPublishedCareersCatalogue();
   if (catalogue.status !== "ready") {
     throw new Error(catalogue.message ?? "Published vacancies could not be loaded.");
   }
+  const role = catalogue.roles.find((item) => item.slug === slug);
   const roles = catalogue.roles;
   const intakeEnabled = catalogue.intakeEnabled === true;
   if (!role) notFound();
