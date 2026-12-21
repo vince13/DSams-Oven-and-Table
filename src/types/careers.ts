@@ -16,6 +16,10 @@ export interface JobPosition {
   reportsTo: string;
   openings: number;
   applyBy?: string;
+  salaryLabel?: string;
+  skills?: string[];
+  experienceRequirements?: string[];
+  publishedAt?: string;
 }
 
 export type ApplicationStatus = "submitted";
@@ -41,4 +45,5 @@ export interface CareersCatalogue {
   status: "ready" | "unavailable";
   roles: JobPosition[];
   message: string | null;
+  intakeEnabled: boolean;
 }

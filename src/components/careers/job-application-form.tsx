@@ -99,11 +99,13 @@ export function JobApplicationForm({
   initialRole,
   compact = false,
   unavailable = false,
+  intakeUnavailable = false,
 }: {
   roles: JobPosition[];
   initialRole?: string;
   compact?: boolean;
   unavailable?: boolean;
+  intakeUnavailable?: boolean;
 }) {
   const [fields, setFields] = useState<FormFields>({
     roleSlug: readInitialRole(roles, initialRole),
@@ -240,14 +242,16 @@ export function JobApplicationForm({
     }
   }
 
-  if (roles.length === 0) {
+  if (roles.length === 0 || intakeUnavailable) {
     return (
       <div className="rounded-[1.75rem] border border-line bg-paper p-6 sm:p-9">
         <h2 className="font-display text-3xl tracking-tight text-cocoa">Applications</h2>
         <p className="mt-3 text-sm leading-6 text-muted">
           {unavailable
             ? "Published vacancies could not be loaded, so applications cannot be submitted."
-            : "There are currently no published vacancies, so applications cannot be submitted."}
+            : intakeUnavailable
+              ? "Online applications are temporarily unavailable. Published vacancies remain listed for review, and no application will be recorded until intake is enabled."
+              : "There are currently no published vacancies, so applications cannot be submitted."}
         </p>
       </div>
     );

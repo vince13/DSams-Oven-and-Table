@@ -12,6 +12,7 @@ export const demoCareersService: CareersService = {
       status: "unavailable",
       roles: [],
       message: "Published vacancies are served from BOMI, not from local demonstration data.",
+      intakeEnabled: false,
     };
   },
 

@@ -18,6 +18,16 @@ type PublishedOpening = {
   niceToHave: string[];
   reportsTo: string | null;
   openings: number;
+  salaryLabel?: string | null;
+  skills?: string[];
+  experienceRequirements?: string[];
+  applicationDeadline?: string | null;
+  publishedAt?: string | null;
+};
+
+type RecruitmentStatus = {
+  intakeEnabled?: boolean;
+  publishedCount?: number;
 };
 
 const UNAVAILABLE =
@@ -45,6 +55,11 @@ function mapOpening(opening: PublishedOpening): JobPosition {
     niceToHave: asList(opening.niceToHave),
     reportsTo: opening.reportsTo ?? "",
     openings: opening.openings,
+    salaryLabel: opening.salaryLabel ?? "",
+    skills: asList(opening.skills),
+    experienceRequirements: asList(opening.experienceRequirements),
+    applyBy: opening.applicationDeadline ?? undefined,
+    publishedAt: opening.publishedAt ?? undefined,
   };
 }
 
@@ -54,20 +69,26 @@ export async function getPublishedCareersCatalogue(): Promise<CareersCatalogue> 
       status: "unavailable",
       roles: [],
       message: "Recruitment applications are not open on this website yet.",
+      intakeEnabled: false,
     };
   }
   try {
-    const openings = await requestBomiStorefront<PublishedOpening[]>(
-      "/api/v1/storefront/recruitment/openings",
-      { timeoutMs: 8_000 },
-    );
+    const [openings, status] = await Promise.all([
+      requestBomiStorefront<PublishedOpening[]>("/api/v1/storefront/recruitment/openings", {
+        timeoutMs: 8_000,
+      }),
+      requestBomiStorefront<RecruitmentStatus>("/api/v1/storefront/recruitment/status", {
+        timeoutMs: 8_000,
+      }).catch(() => ({ intakeEnabled: false })),
+    ]);
     return {
       status: "ready",
       roles: openings.map(mapOpening),
       message: openings.length === 0 ? "There are currently no published vacancies." : null,
+      intakeEnabled: status.intakeEnabled === true,
     };
   } catch {
-    return { status: "unavailable", roles: [], message: UNAVAILABLE };
+    return { status: "unavailable", roles: [], message: UNAVAILABLE, intakeEnabled: false };
   }
 }
 
@@ -87,3 +108,5 @@ export const bomiCareersReadService = {
 export const loadPublishedCareerRole = cache(async (slug: string) =>
   bomiCareersReadService.getRole(slug),
 );
+
+export const loadPublishedCareersCatalogue = cache(getPublishedCareersCatalogue);

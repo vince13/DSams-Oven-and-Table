@@ -12,7 +12,7 @@ import {
   Sparkles,
   Users,
 } from "lucide-react";
-import { loadPublishedCareerRole } from "@/services/bomi/careers";
+import { loadPublishedCareerRole, loadPublishedCareersCatalogue } from "@/services/bomi/careers";
 import { serverServices } from "@/services/server";
 import { JobApplicationForm } from "@/components/careers/job-application-form";
 import { JsonLd } from "@/components/seo/json-ld";
@@ -72,10 +72,12 @@ export default async function RolePage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const [role, roles] = await Promise.all([
+  const [role, catalogue] = await Promise.all([
     loadPublishedCareerRole(slug),
-    serverServices.careers.listOpenRoles(),
+    loadPublishedCareersCatalogue(),
   ]);
+  const roles = catalogue.roles;
+  const intakeEnabled = catalogue.intakeEnabled === true;
   if (!role) notFound();
 
   const roleIndex = roles.findIndex((item) => item.slug === role.slug);
@@ -133,7 +135,7 @@ export default async function RolePage({
                 href="#role-application"
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-ember px-6 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(150,60,36,0.18)] transition-colors hover:bg-ember-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember active:scale-[0.98]"
               >
-                Apply for this role
+                {intakeEnabled ? "Apply for this role" : "Applications temporarily unavailable"}
                 <ArrowRight aria-hidden className="h-4 w-4" />
               </Link>
               <Link
@@ -241,6 +243,35 @@ export default async function RolePage({
             </div>
             ) : null}
 
+            {(role.experienceRequirements?.length ?? 0) > 0 || (role.skills?.length ?? 0) > 0 ? (
+            <div className="mt-12 grid gap-10 sm:grid-cols-2">
+              {(role.experienceRequirements?.length ?? 0) > 0 ? (
+              <div>
+                <h2 className="font-display text-2xl tracking-tight text-cocoa">
+                  Experience
+                </h2>
+                <ul className="mt-5 space-y-3.5">
+                  {role.experienceRequirements?.map((item) => (
+                    <li key={item} className="text-sm leading-6 text-cocoa/75">{item}</li>
+                  ))}
+                </ul>
+              </div>
+              ) : null}
+              {(role.skills?.length ?? 0) > 0 ? (
+              <div>
+                <h2 className="font-display text-2xl tracking-tight text-cocoa">
+                  Skills
+                </h2>
+                <ul className="mt-5 space-y-3.5">
+                  {role.skills?.map((item) => (
+                    <li key={item} className="text-sm leading-6 text-cocoa/75">{item}</li>
+                  ))}
+                </ul>
+              </div>
+              ) : null}
+            </div>
+            ) : null}
+
             {role.requirements.length > 0 || role.niceToHave.length > 0 ? (
             <div className="mt-12 grid gap-10 sm:grid-cols-2">
               {role.requirements.length > 0 ? (
@@ -318,7 +349,7 @@ export default async function RolePage({
                       Type
                     </dt>
                     <dd className="mt-0.5 text-sm font-medium text-cocoa">
-                      {role.employmentType}
+                      {role.employmentType || "Confirmed during recruitment"}
                     </dd>
                   </div>
                 </div>
@@ -344,17 +375,41 @@ export default async function RolePage({
                     </dd>
                   </div>
                 </div>
+                <div className="flex gap-3">
+                  <BriefcaseBusiness aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-ember" />
+                  <div>
+                    <dt className="text-[10px] font-bold uppercase tracking-wider text-muted">
+                      Compensation
+                    </dt>
+                    <dd className="mt-0.5 text-sm font-medium text-cocoa">
+                      {role.salaryLabel || "Awaiting confirmation"}
+                    </dd>
+                  </div>
+                </div>
+                {role.applyBy ? (
+                  <div className="flex gap-3">
+                    <Clock3 aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-ember" />
+                    <div>
+                      <dt className="text-[10px] font-bold uppercase tracking-wider text-muted">
+                        Apply by
+                      </dt>
+                      <dd className="mt-0.5 text-sm font-medium text-cocoa">{role.applyBy}</dd>
+                    </div>
+                  </div>
+                ) : null}
               </dl>
               <div className="border-t border-line p-6 pt-5">
                 <Link
                   href="#role-application"
                   className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-ember px-5 text-sm font-semibold text-white transition-colors hover:bg-ember-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember"
                 >
-                  Apply for this role
+                  {intakeEnabled ? "Apply for this role" : "Applications temporarily unavailable"}
                   <ArrowRight aria-hidden className="h-4 w-4" />
                 </Link>
                 <p className="mt-3 text-center text-[11px] text-muted">
-                  Your application is received by D Sams for recruitment review.
+                  {intakeEnabled
+                    ? "Your application is received by D Sams for recruitment review."
+                    : "Online applications are temporarily unavailable. This listing is for review only."}
                 </p>
               </div>
             </div>
@@ -382,7 +437,12 @@ export default async function RolePage({
               Back to all roles
             </Link>
           </div>
-          <JobApplicationForm roles={roles} initialRole={role.slug} compact />
+          <JobApplicationForm
+            roles={roles}
+            initialRole={role.slug}
+            compact
+            intakeUnavailable={!intakeEnabled}
+          />
         </div>
       </section>
     </>

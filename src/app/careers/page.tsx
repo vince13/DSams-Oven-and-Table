@@ -76,6 +76,8 @@ export default async function CareersPage() {
   const departments = new Set(roles.map((role) => role.department));
   const hiringOpen = catalogue.status === "ready" && roles.length > 0;
   const vacanciesUnavailable = catalogue.status !== "ready";
+  const intakeEnabled = catalogue.intakeEnabled === true;
+  const applicationsOpen = hiringOpen && intakeEnabled;
 
   return (
     <>
@@ -133,7 +135,7 @@ export default async function CareersPage() {
                 href="#apply"
                 className="inline-flex min-h-13 items-center justify-center gap-2 rounded-full border border-white/25 px-7 text-sm font-semibold text-white transition-colors hover:border-white/60 hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-honey"
               >
-                Apply to join
+                {applicationsOpen ? "Apply to join" : "View vacancies"}
                 <ArrowUpRight aria-hidden className="h-4 w-4" />
               </Link>
             </div>
@@ -202,7 +204,7 @@ export default async function CareersPage() {
         <div className="container-page grid divide-y divide-line sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4">
           {[
             { icon: Users, label: hiringOpen ? `${roles.length} published ${roles.length === 1 ? "vacancy" : "vacancies"}` : vacanciesUnavailable ? "Vacancies unavailable" : "No published vacancies", detail: vacanciesUnavailable ? "Please try again later" : "Approved openings only" },
-            { icon: Clock3, label: hiringOpen ? "Applications open" : "Applications closed", detail: hiringOpen ? "For published roles" : vacanciesUnavailable ? "Until vacancies can be loaded" : "Until a vacancy is published" },
+            { icon: Clock3, label: applicationsOpen ? "Applications open" : "Applications closed", detail: applicationsOpen ? "For published roles" : hiringOpen ? "Online intake temporarily unavailable" : vacanciesUnavailable ? "Until vacancies can be loaded" : "Until a vacancy is published" },
             { icon: MapPin, label: "One location", detail: "Court Area Okposi, Ebonyi State" },
             { icon: CheckCircle2, label: "No application fee", detail: "Ever" },
           ].map((item, index) => (
@@ -273,7 +275,7 @@ export default async function CareersPage() {
               </h2>
               <p className="mt-4 text-base leading-7 text-muted">
                 Every role includes a full description, responsibilities and
-                requirements. Choose one to read more and apply.
+                requirements. Choose one to read the full listing.
               </p>
             </div>
             <p className="max-w-xs text-xs leading-5 text-muted sm:pb-2 sm:text-right">
@@ -362,7 +364,11 @@ export default async function CareersPage() {
               .
             </p>
           </div>
-          <JobApplicationForm roles={roles} unavailable={vacanciesUnavailable} />
+          <JobApplicationForm
+            roles={roles}
+            unavailable={vacanciesUnavailable}
+            intakeUnavailable={!intakeEnabled}
+          />
         </div>
       </section>
 
