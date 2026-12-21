@@ -50,19 +50,40 @@ const nextConfig: NextConfig = {
     ];
   },
   async headers() {
+    const productionExtras =
+      process.env.NODE_ENV === "production"
+        ? [
+            {
+              key: "Strict-Transport-Security",
+              value: "max-age=63072000; includeSubDomains; preload",
+            },
+          ]
+        : [];
+    const policyNoStore = [
+      { key: "Cache-Control", value: "private, no-cache, no-store, max-age=0, must-revalidate" },
+      { key: "CDN-Cache-Control", value: "no-store" },
+      { key: "Vercel-CDN-Cache-Control", value: "no-store" },
+    ];
     return [
       {
         source: "/:path*",
-        headers:
-          process.env.NODE_ENV === "production"
-            ? [
-                ...securityHeaders,
-                {
-                  key: "Strict-Transport-Security",
-                  value: "max-age=63072000; includeSubDomains; preload",
-                },
-              ]
-            : securityHeaders,
+        headers: [...securityHeaders, ...productionExtras],
+      },
+      {
+        source: "/privacy",
+        headers: policyNoStore,
+      },
+      {
+        source: "/terms",
+        headers: policyNoStore,
+      },
+      {
+        source: "/refunds",
+        headers: policyNoStore,
+      },
+      {
+        source: "/allergens",
+        headers: policyNoStore,
       },
     ];
   },

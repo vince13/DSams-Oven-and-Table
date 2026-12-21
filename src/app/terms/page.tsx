@@ -7,6 +7,8 @@ import {
   websitePolicyMetadata,
 } from "@/lib/website-policy";
 
+export const dynamic = "force-dynamic";
+
 export async function generateMetadata(): Promise<Metadata> {
   return websitePolicyMetadata("terms");
 }
