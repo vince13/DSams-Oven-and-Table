@@ -1,7 +1,7 @@
 import { cache } from "react";
 import type { CareersCatalogue, JobDepartment, JobPosition } from "@/types/careers";
 import { bomiStorefrontConfigured } from "@/services/bomi/config";
-import { requestBomiStorefront } from "@/services/bomi/client";
+import { BomiStorefrontError, requestBomiStorefront } from "@/services/bomi/client";
 
 type PublishedOpening = {
   slug: string;
@@ -63,6 +63,19 @@ function mapOpening(opening: PublishedOpening): JobPosition {
   };
 }
 
+async function requestRecruitment<T>(path: string): Promise<T> {
+  let lastError: unknown;
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    try {
+      return await requestBomiStorefront<T>(path, { timeoutMs: 15_000 });
+    } catch (error) {
+      lastError = error;
+      if (error instanceof BomiStorefrontError && error.status === 404) throw error;
+    }
+  }
+  throw lastError instanceof Error ? lastError : new Error(UNAVAILABLE);
+}
+
 export async function getPublishedCareersCatalogue(): Promise<CareersCatalogue> {
   if (!bomiStorefrontConfigured()) {
     return {
@@ -74,12 +87,10 @@ export async function getPublishedCareersCatalogue(): Promise<CareersCatalogue> 
   }
   try {
     const [openings, status] = await Promise.all([
-      requestBomiStorefront<PublishedOpening[]>("/api/v1/storefront/recruitment/openings", {
-        timeoutMs: 8_000,
-      }),
-      requestBomiStorefront<RecruitmentStatus>("/api/v1/storefront/recruitment/status", {
-        timeoutMs: 8_000,
-      }).catch(() => ({ intakeEnabled: false })),
+      requestRecruitment<PublishedOpening[]>("/api/v1/storefront/recruitment/openings"),
+      requestRecruitment<RecruitmentStatus>("/api/v1/storefront/recruitment/status").catch(() => ({
+        intakeEnabled: false,
+      })),
     ]);
     return {
       status: "ready",
@@ -92,6 +103,19 @@ export async function getPublishedCareersCatalogue(): Promise<CareersCatalogue> 
   }
 }
 
+export async function getPublishedCareerRole(slug: string): Promise<JobPosition | undefined> {
+  if (!bomiStorefrontConfigured()) return undefined;
+  try {
+    const opening = await requestRecruitment<PublishedOpening>(
+      `/api/v1/storefront/recruitment/openings/${encodeURIComponent(slug)}`,
+    );
+    return mapOpening(opening);
+  } catch (error) {
+    if (error instanceof BomiStorefrontError && error.status === 404) return undefined;
+    throw error;
+  }
+}
+
 export const bomiCareersReadService = {
   async getCatalogue() {
     return getPublishedCareersCatalogue();
@@ -100,13 +124,12 @@ export const bomiCareersReadService = {
     return (await getPublishedCareersCatalogue()).roles;
   },
   async getRole(slug: string) {
-    const catalogue = await getPublishedCareersCatalogue();
-    return catalogue.roles.find((role) => role.slug === slug);
+    return getPublishedCareerRole(slug);
   },
 };
 
 export const loadPublishedCareerRole = cache(async (slug: string) =>
-  bomiCareersReadService.getRole(slug),
+  getPublishedCareerRole(slug),
 );
 
 export const loadPublishedCareersCatalogue = cache(getPublishedCareersCatalogue);

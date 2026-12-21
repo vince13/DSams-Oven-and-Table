@@ -76,6 +76,9 @@ export default async function RolePage({
     loadPublishedCareerRole(slug),
     loadPublishedCareersCatalogue(),
   ]);
+  if (catalogue.status !== "ready") {
+    throw new Error(catalogue.message ?? "Published vacancies could not be loaded.");
+  }
   const roles = catalogue.roles;
   const intakeEnabled = catalogue.intakeEnabled === true;
   if (!role) notFound();
