@@ -13,7 +13,7 @@ export function PublishedPolicyPage({
   return (
     <>
       <header className="border-b border-line bg-shell/60 py-12 sm:py-16">
-        <div className="container-page">
+        <div className="container-page max-w-3xl">
           <Link
             href="/"
             className="mb-6 inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-muted hover:text-ember focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember"
@@ -22,10 +22,10 @@ export function PublishedPolicyPage({
             Back to home
           </Link>
           <p className="eyebrow text-ember">{pathLabel}</p>
-          <h1 className="display-title mt-4 max-w-3xl text-4xl text-cocoa sm:text-6xl">
+          <h1 className="display-title mt-4 text-4xl text-cocoa sm:text-6xl">
             {policy.title}
           </h1>
-          <p className="mt-5 max-w-2xl text-base leading-8 text-muted">
+          <p className="mt-5 text-base leading-8 text-muted">
             Version {policy.version}
             {policy.publishedAt ? ` · Published ${policy.publishedAt.slice(0, 10)}` : ""}
           </p>
