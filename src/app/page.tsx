@@ -22,6 +22,7 @@ import { ProductGrid } from "@/components/product/product-grid";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { pageMetadata } from "@/lib/seo";
 import { bomiStorefrontConfigured } from "@/services/bomi/config";
+import { hoursAreConfirmed, loadStorefrontSiteContent } from "@/services/bomi/site-content";
 
 export const dynamic = "force-dynamic";
 
@@ -43,12 +44,16 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default async function HomePage() {
-  const [snapshot, business] = await Promise.all([
+  const [snapshot, business, siteContent] = await Promise.all([
     loadCatalogueSnapshot(),
     serverServices.businessInfo.getBusinessInfo(),
+    loadStorefrontSiteContent(),
   ]);
   const { products, categories } = snapshot;
   const connected = bomiStorefrontConfigured();
+  const confirmedHours = hoursAreConfirmed(siteContent.openingHoursNote)
+    ? siteContent.openingHoursNote
+    : "";
   const bestsellers = products.filter((product) => product.bestseller).slice(0, 4);
   const featuredDishes = products
     .filter((product) => product.kind === "restaurant" && product.featured)
@@ -689,8 +694,10 @@ export default async function HomePage() {
             </h2>
             <p className="mt-4 max-w-lg text-base leading-7 text-muted">
               Find us in {business.locationDisplay}. Call or email to speak
-              with the team, or send an enquiry. Opening hours and the
-              exact map pin are still being confirmed.
+              with the team, or send an enquiry.{" "}
+              {confirmedHours
+                ? `Opening hours: ${confirmedHours}. The exact map pin is still being confirmed.`
+                : "Opening hours and the exact map pin are still being confirmed."}
             </p>
 
             <div className="mt-7 grid gap-5 sm:grid-cols-2">
@@ -698,7 +705,9 @@ export default async function HomePage() {
                 <p className="text-[10px] font-bold uppercase tracking-wider text-ember">
                   Opening hours
                 </p>
-                {connected ? (
+                {confirmedHours ? (
+                  <p className="mt-3 text-sm text-muted">{confirmedHours}</p>
+                ) : connected ? (
                   <p className="mt-3 text-sm text-muted">Opening hours to be confirmed.</p>
                 ) : (
                   <>

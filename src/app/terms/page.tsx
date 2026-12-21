@@ -1,18 +1,15 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/seo";
 import {
   PolicyDraftPage,
   type PolicyDraftSection,
 } from "@/components/layout/policy-draft-page";
+import { PublishedPolicyPage } from "@/components/layout/published-policy-page";
 import { bomiStorefrontConfigured } from "@/services/bomi/config";
+import { loadPublishedWebsitePolicy, websitePolicyMetadata } from "@/lib/website-policy";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Terms of use (Draft)",
-  description:
-    "Unapproved terms-of-use structure for D Sams Oven & Table awaiting business-owner review.",
-  path: "/terms",
-  noIndex: true,
-});
+export async function generateMetadata(): Promise<Metadata> {
+  return websitePolicyMetadata("terms");
+}
 
 const sections: PolicyDraftSection[] = [
   {
@@ -62,7 +59,11 @@ const sections: PolicyDraftSection[] = [
   },
 ];
 
-export default function TermsPage() {
+export default async function TermsPage() {
+  const published = await loadPublishedWebsitePolicy("terms");
+  if (published) {
+    return <PublishedPolicyPage policy={published} pathLabel="Terms of use" />;
+  }
   return (
     <PolicyDraftPage
       eyebrow="Draft policy structure"

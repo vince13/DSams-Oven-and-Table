@@ -1,20 +1,22 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/seo";
 import {
   PolicyDraftPage,
   type PolicyDraftSection,
 } from "@/components/layout/policy-draft-page";
+import { PublishedPolicyPage } from "@/components/layout/published-policy-page";
 import { serverServices } from "@/services/server";
+import { loadPublishedWebsitePolicy, websitePolicyMetadata } from "@/lib/website-policy";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Refunds & cancellations (Draft)",
-  description:
-    "Unapproved refunds and cancellations policy structure for D Sams Oven & Table awaiting owner approval.",
-  path: "/refunds",
-  noIndex: true,
-});
+export async function generateMetadata(): Promise<Metadata> {
+  return websitePolicyMetadata("returns");
+}
 
 export default async function RefundsPage() {
+  const published = await loadPublishedWebsitePolicy("returns");
+  if (published) {
+    return <PublishedPolicyPage policy={published} pathLabel="Refunds & cancellations" />;
+  }
+
   const business = await serverServices.businessInfo.getBusinessInfo();
 
   const sections: PolicyDraftSection[] = [

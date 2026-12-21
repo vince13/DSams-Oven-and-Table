@@ -3,6 +3,7 @@ import { Clock, MapPin, Mail, Phone } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
 import { serverServices } from "@/services/server";
 import { bomiStorefrontConfigured } from "@/services/bomi/config";
+import { hoursAreConfirmed, loadStorefrontSiteContent } from "@/services/bomi/site-content";
 
 const shopLinks = [
   { href: "/menu", label: "Full Menu" },
@@ -20,18 +21,21 @@ const companyLinks = [
   { href: "/careers", label: "Careers" },
 ];
 
-const policyLinks = [
-  { href: "/privacy", label: "Privacy (draft)" },
-  { href: "/terms", label: "Terms (draft)" },
-  { href: "/refunds", label: "Refunds (draft)" },
-  { href: "/allergens", label: "Allergens (draft)" },
-];
-
 export async function SiteFooter() {
   const business = await serverServices.businessInfo.getBusinessInfo();
   const connected = bomiStorefrontConfigured();
+  const siteContent = await loadStorefrontSiteContent();
+  const confirmedHours = hoursAreConfirmed(siteContent.openingHoursNote)
+    ? siteContent.openingHoursNote
+    : "";
   const publishedRoles = await serverServices.careers.listOpenRoles().catch(() => []);
   const hiringOpen = publishedRoles.length > 0;
+  const policyLinks = [
+    { href: "/privacy", label: siteContent.websitePolicies.privacy ? "Privacy" : "Privacy (draft)" },
+    { href: "/terms", label: siteContent.websitePolicies.terms ? "Terms" : "Terms (draft)" },
+    { href: "/refunds", label: siteContent.websitePolicies.returns ? "Refunds" : "Refunds (draft)" },
+    { href: "/allergens", label: siteContent.websitePolicies.allergens ? "Allergens" : "Allergens (draft)" },
+  ];
 
   return (
     <footer className="bg-cocoa text-white">
@@ -106,7 +110,7 @@ export async function SiteFooter() {
                   <Clock aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-honey/80" />
                   <span>
                     {connected ? (
-                      <span className="block">Hours to be confirmed</span>
+                      <span className="block">{confirmedHours || "Hours to be confirmed"}</span>
                     ) : (
                       <>
                         {business.openingHours.map((row) => <span key={row.days} className="block">{row.days}: {row.hours}</span>)}
@@ -128,7 +132,7 @@ export async function SiteFooter() {
               © {new Date().getFullYear()} D Sams Oven &amp; Table
               {connected ? "." : ". Frontend demonstration."}
             </p>
-            <nav aria-label="Policy drafts" className="flex flex-wrap gap-x-5 gap-y-2">
+            <nav aria-label="Policies" className="flex flex-wrap gap-x-5 gap-y-2">
               {policyLinks.map((item) => (
                 <Link
                   key={item.href}

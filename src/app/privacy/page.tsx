@@ -1,22 +1,24 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/seo";
 import {
   PolicyDraftPage,
   type PolicyDraftSection,
 } from "@/components/layout/policy-draft-page";
+import { PublishedPolicyPage } from "@/components/layout/published-policy-page";
 import { DemoDataResetPanel } from "@/components/layout/demo-data-reset-panel";
 import { serverServices } from "@/services/server";
 import { bomiStorefrontConfigured } from "@/services/bomi/config";
+import { loadPublishedWebsitePolicy, websitePolicyMetadata } from "@/lib/website-policy";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Privacy notice (Draft)",
-    description:
-    "Unapproved privacy-notice structure for D Sams Oven & Table awaiting business-owner review.",
-  path: "/privacy",
-  noIndex: true,
-});
+export async function generateMetadata(): Promise<Metadata> {
+  return websitePolicyMetadata("privacy");
+}
 
 export default async function PrivacyPage() {
+  const published = await loadPublishedWebsitePolicy("privacy");
+  if (published) {
+    return <PublishedPolicyPage policy={published} pathLabel="Privacy notice" />;
+  }
+
   const business = await serverServices.businessInfo.getBusinessInfo();
 
   const sections: PolicyDraftSection[] = [

@@ -1,20 +1,22 @@
 import type { Metadata } from "next";
-import { pageMetadata } from "@/lib/seo";
 import {
   PolicyDraftPage,
   type PolicyDraftSection,
 } from "@/components/layout/policy-draft-page";
+import { PublishedPolicyPage } from "@/components/layout/published-policy-page";
 import { serverServices } from "@/services/server";
+import { loadPublishedWebsitePolicy, websitePolicyMetadata } from "@/lib/website-policy";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Allergens & dietary guidance (Draft)",
-  description:
-    "Unapproved allergen and dietary disclosure structure for D Sams Oven & Table. No ingredient or allergen-free claims are made in this demo.",
-  path: "/allergens",
-  noIndex: true,
-});
+export async function generateMetadata(): Promise<Metadata> {
+  return websitePolicyMetadata("allergens");
+}
 
 export default async function AllergensPage() {
+  const published = await loadPublishedWebsitePolicy("allergens");
+  if (published) {
+    return <PublishedPolicyPage policy={published} pathLabel="Allergens & dietary guidance" />;
+  }
+
   const business = await serverServices.businessInfo.getBusinessInfo();
 
   const sections: PolicyDraftSection[] = [
