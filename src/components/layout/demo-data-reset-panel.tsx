@@ -8,20 +8,19 @@ import { clientServices } from "@/services/client";
 
 export function DemoDataResetPanel() {
   const { itemCount, clearCart } = useCart();
-  const [counts, setCounts] = useState({ orders: 0, enquiries: 0, applications: 0 });
+  const [counts, setCounts] = useState({ orders: 0, enquiries: 0 });
   const [confirming, setConfirming] = useState(false);
   const [status, setStatus] = useState("");
 
   useEffect(() => {
     let active = true;
     async function loadCounts() {
-      const [orders, enquiries, applications] = await Promise.all([
+      const [orders, enquiries] = await Promise.all([
         clientServices.orders.countDemonstrationOrders?.() ?? Promise.resolve(0),
         clientServices.enquiries.countDemonstrationEnquiries?.() ?? Promise.resolve(0),
-        clientServices.careers.countDemonstrationApplications?.() ?? Promise.resolve(0),
       ]);
       if (active) {
-        setCounts({ orders, enquiries, applications });
+        setCounts({ orders, enquiries });
       }
     }
     void loadCounts();
@@ -30,7 +29,7 @@ export function DemoDataResetPanel() {
     };
   }, []);
 
-  const totalRecords = itemCount + counts.orders + counts.enquiries + counts.applications;
+  const totalRecords = itemCount + counts.orders + counts.enquiries;
 
   async function clearAll() {
     setStatus("");
@@ -39,10 +38,9 @@ export function DemoDataResetPanel() {
       await Promise.all([
         clientServices.orders.clearDemonstrationOrders(),
         clientServices.enquiries.clearDemonstrationEnquiries?.(),
-        clientServices.careers.clearDemonstrationApplications?.(),
       ]);
       setConfirming(false);
-      setCounts({ orders: 0, enquiries: 0, applications: 0 });
+      setCounts({ orders: 0, enquiries: 0 });
       setStatus("All locally stored demonstration data in this browser has been cleared.");
     } catch {
       setStatus("This browser blocked clearing local storage. Use your browser’s site-data settings to clear it.");
@@ -65,8 +63,7 @@ export function DemoDataResetPanel() {
             <strong className="text-cocoa">
               {itemCount} cart {itemCount === 1 ? "item" : "items"}, {counts.orders} demo{" "}
               {counts.orders === 1 ? "order" : "orders"}, {counts.enquiries} demo{" "}
-              {counts.enquiries === 1 ? "enquiry" : "enquiries"}, and {counts.applications} demo{" "}
-              {counts.applications === 1 ? "application" : "applications"}
+              {counts.enquiries === 1 ? "enquiry" : "enquiries"}
             </strong>
             .
           </p>
@@ -86,7 +83,7 @@ export function DemoDataResetPanel() {
           {confirming && (
             <div className="mt-4 rounded-2xl border border-line bg-shell/50 p-4 text-sm">
               <p className="font-semibold text-cocoa">
-                Remove your demo cart, orders, enquiries, and applications from this browser?
+                Remove your demo cart, orders and enquiries from this browser? Careers applications are not stored here.
               </p>
               <div className="mt-3 flex flex-wrap gap-3">
                 <Button type="button" onClick={clearAll}>

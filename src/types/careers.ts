@@ -1,4 +1,4 @@
-export type JobDepartment = "Bakery" | "Kitchen" | "Front of House" | "Operations";
+export type JobDepartment = "Bakery" | "Kitchen" | "Front of House" | "Operations" | string;
 
 export interface JobPosition {
   id: string;
@@ -18,11 +18,9 @@ export interface JobPosition {
   applyBy?: string;
 }
 
-export type ApplicationStatus = "demonstration" | "submitted";
+export type ApplicationStatus = "submitted";
 
 export interface JobApplication {
-  id?: string;
-  reference?: string;
   roleSlug: string;
   roleTitle: string;
   fullName: string;
@@ -34,8 +32,13 @@ export interface JobApplication {
   currentRole?: string;
   portfolioUrl?: string;
   message: string;
-  declaration: boolean;
-  status?: ApplicationStatus;
-  createdAt?: string;
-  expiresAt?: string;
+  consent: boolean;
+  privacyNoticeVersion: string;
+  cv?: File;
+}
+
+export interface CareersCatalogue {
+  status: "ready" | "unavailable";
+  roles: JobPosition[];
+  message: string | null;
 }

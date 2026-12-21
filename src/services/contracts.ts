@@ -76,15 +76,14 @@ export interface BusinessInfoService {
 export interface CareersReadService {
   listOpenRoles(): Promise<JobPosition[]>;
   getRole(slug: string): Promise<JobPosition | undefined>;
+  getCatalogue(): Promise<import("@/types/careers").CareersCatalogue>;
 }
 
 export interface CareersApplicationService {
   submitApplication(
-    input: Omit<JobApplication, "id" | "reference" | "status" | "createdAt" | "expiresAt">,
-  ): Promise<{ reference: string }>;
-  countDemonstrationApplications?(): Promise<number>;
-  getExpiryNotice?(): string | null;
-  clearDemonstrationApplications?(): Promise<void>;
+    input: JobApplication,
+    options?: { idempotencyKey?: string },
+  ): Promise<{ reference: string; cvStored: boolean }>;
 }
 
 export interface CareersService

@@ -9,9 +9,30 @@ export const test = base.extend<{ browserHealth: void }>({
   browserHealth: [async ({ page }, use) => {
     const errors: string[] = [];
     page.on("pageerror", (error) => errors.push(error.message));
-    page.on("response", (response) => { if (response.status() >= 400 && new URL(response.url()).pathname !== "/favicon.ico") errors.push(`${response.status()} ${response.url()}`); });
+    page.on("response", (response) => {
+      const path = new URL(response.url()).pathname;
+      const unpublishedCareer =
+        response.status() === 404 &&
+        /^\/careers\/(?!privacy$|not-open$)[^/]+$/.test(path);
+      if (response.status() >= 400 && path !== "/favicon.ico" && !unpublishedCareer) {
+        errors.push(`${response.status()} ${response.url()}`);
+      }
+    });
     page.on("console", (message) => { // The browser-requested favicon has a dedicated regression test, avoiding duplicate failures in every flow.
-        if (message.type() === "error" && !message.location().url.endsWith("/favicon.ico")) errors.push(`${message.text()} (${message.location().url})`); });
+        if (message.type() !== "error" || message.location().url.endsWith("/favicon.ico")) return;
+        try {
+          const path = new URL(message.location().url).pathname;
+          if (
+            message.text().includes("404") &&
+            /^\/careers\/(?!privacy$|not-open$)[^/]+$/.test(path)
+          ) {
+            return;
+          }
+        } catch {
+          // Keep the original console error if the location is not a URL.
+        }
+        errors.push(`${message.text()} (${message.location().url})`);
+      });
     await use();
     expect(errors, "Browser exceptions, console errors, and HTTP errors").toEqual([]);
   }, { auto: true }],

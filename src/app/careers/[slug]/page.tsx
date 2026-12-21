@@ -12,30 +12,36 @@ import {
   Sparkles,
   Users,
 } from "lucide-react";
-import type { JobDepartment } from "@/types/careers";
+import { loadPublishedCareerRole } from "@/services/bomi/careers";
 import { serverServices } from "@/services/server";
 import { JobApplicationForm } from "@/components/careers/job-application-form";
 import { JsonLd } from "@/components/seo/json-ld";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema } from "@/lib/structured-data";
 
-const roleImages: Record<JobDepartment, string> = {
+export const dynamic = "force-dynamic";
+export const dynamicParams = true;
+
+const roleImages: Record<string, string> = {
   Bakery: "/images/bakery-table.jpg",
   Kitchen: "/images/chef-kitchen.jpg",
   "Front of House": "/images/restaurant-interior.jpg",
   Operations: "/images/restaurant-interior.jpg",
 };
 
-const roleImageAlts: Record<JobDepartment, string> = {
+const roleImageAlts: Record<string, string> = {
   Bakery: "Fresh artisan bread and pastries on a bakery table",
   Kitchen: "A chef at work in a professional kitchen",
   "Front of House": "A warm, inviting restaurant dining room",
   Operations: "A welcoming restaurant interior ready for service",
 };
 
-export async function generateStaticParams() {
-  const roles = await serverServices.careers.listOpenRoles();
-  return roles.map((role) => ({ slug: role.slug }));
+function roleImage(department: string): string {
+  return roleImages[department] ?? roleImages.Operations;
+}
+
+function roleImageAlt(department: string): string {
+  return roleImageAlts[department] ?? roleImageAlts.Operations;
 }
 
 export async function generateMetadata({
@@ -44,19 +50,14 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const role = await serverServices.careers.getRole(slug);
-  if (!role) {
-    return {
-      title: "Role not found",
-      robots: { index: false, follow: false },
-    };
-  }
+  const role = await loadPublishedCareerRole(slug);
+  if (!role) notFound();
   return pageMetadata({
     title: `${role.title} — Careers`,
     description: `${role.summary} Explore requirements and apply for the ${role.title} role at D Sams Oven & Table.`,
     path: `/careers/${role.slug}`,
-    image: roleImages[role.department],
-    imageAlt: roleImageAlts[role.department],
+    image: roleImage(role.department),
+    imageAlt: roleImageAlt(role.department),
     keywords: [
       `${role.title} job Okposi`,
       `${role.department} jobs Ebonyi`,
@@ -72,7 +73,7 @@ export default async function RolePage({
 }) {
   const { slug } = await params;
   const [role, roles] = await Promise.all([
-    serverServices.careers.getRole(slug),
+    loadPublishedCareerRole(slug),
     serverServices.careers.listOpenRoles(),
   ]);
   if (!role) notFound();
@@ -114,9 +115,11 @@ export default async function RolePage({
               <span className="rounded-full bg-ember px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-white">
                 Open role · {role.department}
               </span>
-              <span className="rounded-full border border-cocoa/15 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-muted">
-                {role.employmentType}
-              </span>
+              {role.employmentType ? (
+                <span className="rounded-full border border-cocoa/15 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-muted">
+                  {role.employmentType}
+                </span>
+              ) : null}
               <span className="rounded-full border border-cocoa/15 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-muted">
                 {role.openings} {role.openings === 1 ? "opening" : "openings"}
               </span>
@@ -146,8 +149,8 @@ export default async function RolePage({
           <div className="relative mx-auto w-full max-w-[540px] lg:mr-0">
             <div className="relative aspect-[5/4] overflow-hidden rounded-[1.4rem] sm:rounded-[8rem_8rem_1.4rem_1.4rem]">
               <Image
-                src={roleImages[role.department]}
-                alt={roleImageAlts[role.department]}
+                src={roleImage(role.department)}
+                alt={roleImageAlt(role.department)}
                 fill
                 priority
                 sizes="(max-width: 1024px) 92vw, 42vw"
@@ -178,7 +181,7 @@ export default async function RolePage({
                   Location
                 </dt>
                 <dd className="mt-0.5 text-sm font-medium text-cocoa">
-                  Court Area Okposi, Ohaozara LGA
+                  {role.location || "Location confirmed during recruitment"}
                 </dd>
               </div>
             </div>
@@ -188,7 +191,9 @@ export default async function RolePage({
                 <dt className="text-[10px] font-bold uppercase tracking-wider text-muted">
                   Work pattern
                 </dt>
-                <dd className="mt-0.5 text-sm font-medium text-cocoa">{role.workPattern}</dd>
+                <dd className="mt-0.5 text-sm font-medium text-cocoa">
+                  {role.workPattern || "Confirmed during recruitment"}
+                </dd>
               </div>
             </div>
             <div className="flex gap-3 py-4 sm:pl-5 sm:py-5">
@@ -197,7 +202,9 @@ export default async function RolePage({
                 <dt className="text-[10px] font-bold uppercase tracking-wider text-muted">
                   Reporting to
                 </dt>
-                <dd className="mt-0.5 text-sm font-medium text-cocoa">{role.reportsTo}</dd>
+                <dd className="mt-0.5 text-sm font-medium text-cocoa">
+                  {role.reportsTo || "Confirmed during recruitment"}
+                </dd>
               </div>
             </div>
           </dl>
@@ -215,6 +222,7 @@ export default async function RolePage({
               <p className="mt-4 max-w-2xl text-base leading-8 text-muted">{role.aboutRole}</p>
             </div>
 
+            {role.responsibilities.length > 0 ? (
             <div className="mt-12">
               <h2 className="font-display text-2xl tracking-tight text-cocoa sm:text-3xl">
                 Key responsibilities
@@ -231,8 +239,11 @@ export default async function RolePage({
                 ))}
               </ul>
             </div>
+            ) : null}
 
+            {role.requirements.length > 0 || role.niceToHave.length > 0 ? (
             <div className="mt-12 grid gap-10 sm:grid-cols-2">
+              {role.requirements.length > 0 ? (
               <div>
                 <h2 className="font-display text-2xl tracking-tight text-cocoa">
                   What we&apos;re looking for
@@ -248,6 +259,8 @@ export default async function RolePage({
                   ))}
                 </ol>
               </div>
+              ) : null}
+              {role.niceToHave.length > 0 ? (
               <div>
                 <h2 className="font-display text-2xl tracking-tight text-cocoa">
                   Helpful to have
@@ -264,17 +277,17 @@ export default async function RolePage({
                   ))}
                 </ul>
               </div>
+              ) : null}
             </div>
+            ) : null}
 
             <div className="mt-12 rounded-2xl border border-line bg-cream p-5 sm:p-6">
               <p className="text-xs font-bold uppercase tracking-[0.14em] text-ember">
                 A fair note
               </p>
               <p className="mt-2 text-sm leading-6 text-muted">
-                These role specifications are demonstration content prepared for the
-                website preview. Requirements, employment terms and final role scope
-                require approval by D Sams before live recruitment. If you do not meet
-                every &ldquo;helpful to have&rdquo; point, you are still welcome to apply.
+                If you do not meet every &ldquo;helpful to have&rdquo; point, you are still
+                welcome to apply. D Sams will confirm employment terms during recruitment.
               </p>
             </div>
           </div>
@@ -341,7 +354,7 @@ export default async function RolePage({
                   <ArrowRight aria-hidden className="h-4 w-4" />
                 </Link>
                 <p className="mt-3 text-center text-[11px] text-muted">
-                  Demonstration form · no data is transmitted
+                  Your application is received by D Sams for recruitment review.
                 </p>
               </div>
             </div>

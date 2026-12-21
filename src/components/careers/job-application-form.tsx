@@ -11,8 +11,8 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { clientServices } from "@/services/client";
-import { DemoStorageControls } from "@/components/ui/demo-storage-controls";
-import type { JobApplication, JobPosition } from "@/types/careers";
+import { CAREERS_PRIVACY_NOTICE_VERSION } from "@/lib/careers-privacy";
+import type { JobPosition } from "@/types/careers";
 import { cn } from "@/lib/utils";
 
 type FormFields = {
@@ -26,10 +26,10 @@ type FormFields = {
   currentRole: string;
   portfolioUrl: string;
   message: string;
-  declaration: boolean;
+  consent: boolean;
 };
 
-type FieldName = keyof FormFields;
+type FieldName = keyof FormFields | "cv";
 type FieldErrors = Partial<Record<FieldName, string>>;
 
 const inputClass =
@@ -63,7 +63,8 @@ const fieldIds: Record<FieldName, string> = {
   currentRole: "application-current-role",
   portfolioUrl: "application-portfolio",
   message: "application-message",
-  declaration: "application-declaration",
+  consent: "application-consent",
+  cv: "application-cv",
 };
 
 const fieldLabels: Record<FieldName, string> = {
@@ -77,8 +78,15 @@ const fieldLabels: Record<FieldName, string> = {
   currentRole: "Current or most recent role",
   portfolioUrl: "CV or portfolio link",
   message: "Why would you like to join?",
-  declaration: "Declaration",
+  consent: "Applicant consent",
+  cv: "CV upload",
 };
+
+const CV_TYPES = [
+  "application/pdf",
+  "application/msword",
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+];
 
 function readInitialRole(roles: JobPosition[], initialRole?: string) {
   return roles.some((role) => role.slug === initialRole)
@@ -90,10 +98,12 @@ export function JobApplicationForm({
   roles,
   initialRole,
   compact = false,
+  unavailable = false,
 }: {
   roles: JobPosition[];
   initialRole?: string;
   compact?: boolean;
+  unavailable?: boolean;
 }) {
   const [fields, setFields] = useState<FormFields>({
     roleSlug: readInitialRole(roles, initialRole),
@@ -106,33 +116,21 @@ export function JobApplicationForm({
     currentRole: "",
     portfolioUrl: "",
     message: "",
-    declaration: false,
+    consent: false,
   });
+  const [cv, setCv] = useState<File | undefined>();
   const [errors, setErrors] = useState<FieldErrors>({});
   const [submitting, setSubmitting] = useState(false);
-  const [success, setSuccess] = useState<{ reference: string; roleTitle: string } | null>(
-    null,
-  );
+  const [success, setSuccess] = useState<{
+    reference: string;
+    roleTitle: string;
+    cvStored: boolean;
+  } | null>(null);
   const [submitError, setSubmitError] = useState("");
-  const [savedCount, setSavedCount] = useState(0);
-  const [expiryNotice, setExpiryNotice] = useState<string | null>(null);
   const submittingRef = useRef(false);
+  const idempotencyKeyRef = useRef<string>(crypto.randomUUID());
   const successRef = useRef<HTMLDivElement>(null);
   const submitErrorRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    let active = true;
-    async function syncSaved() {
-      const count = (await clientServices.careers.countDemonstrationApplications?.()) ?? 0;
-      const notice = clientServices.careers.getExpiryNotice?.() ?? null;
-      if (active) {
-        setSavedCount(count);
-        setExpiryNotice(notice);
-      }
-    }
-    void syncSaved();
-    return () => { active = false; };
-  }, []);
 
   useEffect(() => {
     if (success) successRef.current?.focus();
@@ -144,7 +142,7 @@ export function JobApplicationForm({
 
   const selectedRole = roles.find((role) => role.slug === fields.roleSlug);
 
-  function updateField<K extends FieldName>(name: K, value: FormFields[K]) {
+  function updateField<K extends keyof FormFields>(name: K, value: FormFields[K]) {
     setFields((current) => ({ ...current, [name]: value }));
     setErrors((current) => ({ ...current, [name]: undefined }));
     setSubmitError("");
@@ -175,10 +173,15 @@ export function JobApplicationForm({
         next.portfolioUrl = "Enter a full link beginning with https://";
       }
     }
+    if (cv) {
+      if (!CV_TYPES.includes(cv.type) || cv.size > 5 * 1024 * 1024) {
+        next.cv = "Upload a PDF, DOC or DOCX CV of 5 MB or smaller.";
+      }
+    }
     if (fields.message.trim().length < 30 || fields.message.trim().length > 3000)
       next.message = "Write 30–3,000 characters about why you would like to join.";
-    if (!fields.declaration)
-      next.declaration = "Please confirm that you understand this is a demonstration.";
+    if (!fields.consent)
+      next.consent = "Please confirm that you have read the applicant privacy notice and consent to this application being processed.";
     return next;
   }
 
@@ -200,35 +203,54 @@ export function JobApplicationForm({
     submittingRef.current = true;
     setSubmitting(true);
     try {
-      const input: Omit<JobApplication, "id" | "reference" | "createdAt" | "status"> = {
-        roleSlug: fields.roleSlug,
+      const result = await clientServices.careers.submitApplication(
+        {
+          roleSlug: fields.roleSlug,
+          roleTitle: selectedRole?.title ?? fields.roleSlug,
+          fullName: fields.fullName.trim(),
+          email: fields.email.trim(),
+          phone: fields.phone.trim(),
+          location: fields.location.trim(),
+          experience: fields.experience,
+          availability: fields.availability,
+          currentRole: fields.currentRole.trim() || undefined,
+          portfolioUrl: fields.portfolioUrl.trim() || undefined,
+          message: fields.message.trim(),
+          consent: fields.consent,
+          privacyNoticeVersion: CAREERS_PRIVACY_NOTICE_VERSION,
+          cv,
+        },
+        { idempotencyKey: idempotencyKeyRef.current },
+      );
+      setSuccess({
+        reference: result.reference,
         roleTitle: selectedRole?.title ?? fields.roleSlug,
-        fullName: fields.fullName.trim(),
-        email: fields.email.trim(),
-        phone: fields.phone.trim(),
-        location: fields.location.trim(),
-        experience: fields.experience,
-        availability: fields.availability,
-        currentRole: fields.currentRole.trim() || undefined,
-        portfolioUrl: fields.portfolioUrl.trim() || undefined,
-        message: fields.message.trim(),
-        declaration: fields.declaration,
-      };
-      const result = await clientServices.careers.submitApplication(input);
-      setSuccess({ reference: result.reference, roleTitle: input.roleTitle });
-      setFields((current) => ({ ...current, declaration: false }));
-      setExpiryNotice(null);
-      setSavedCount((await clientServices.careers.countDemonstrationApplications?.()) ?? savedCount + 1);
+        cvStored: result.cvStored,
+      });
+      setFields((current) => ({ ...current, consent: false }));
     } catch (error) {
       setSubmitError(
         error instanceof Error
           ? error.message
-          : "We could not save the demonstration application. Please try again.",
+          : "The application could not be submitted. Your details are still on this form so you can try again.",
       );
     } finally {
       submittingRef.current = false;
       setSubmitting(false);
     }
+  }
+
+  if (roles.length === 0) {
+    return (
+      <div className="rounded-[1.75rem] border border-line bg-paper p-6 sm:p-9">
+        <h2 className="font-display text-3xl tracking-tight text-cocoa">Applications</h2>
+        <p className="mt-3 text-sm leading-6 text-muted">
+          {unavailable
+            ? "Published vacancies could not be loaded, so applications cannot be submitted."
+            : "There are currently no published vacancies, so applications cannot be submitted."}
+        </p>
+      </div>
+    );
   }
 
   if (success) {
@@ -242,19 +264,19 @@ export function JobApplicationForm({
       >
         <div className="bg-sage px-6 py-8 text-white sm:px-10 sm:py-10">
           <CheckCircle2 aria-hidden className="h-10 w-10 text-white/80" />
-          <p className="eyebrow mt-5 text-white/65">Demonstration application saved</p>
+          <p className="eyebrow mt-5 text-white/65">Application received</p>
           <h2 className="display-title mt-2 text-3xl sm:text-4xl">
             Thank you, {fields.fullName.split(" ")[0] || "there"}.
           </h2>
           <p className="mt-3 max-w-xl text-sm leading-7 text-white/75">
             Your application for <strong className="text-white">{success.roleTitle}</strong>{" "}
-            has been recorded in this browser for the preview.
+            has been received by D Sams Oven &amp; Table.
           </p>
         </div>
         <div className="p-6 sm:p-10">
           <div className="rounded-2xl border border-line bg-cream px-5 py-4">
             <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-muted">
-              Demonstration reference
+              Application reference
             </p>
             <p className="mt-1 font-display text-2xl tracking-tight text-cocoa">
               {success.reference}
@@ -263,16 +285,22 @@ export function JobApplicationForm({
           <div className="mt-6 flex gap-3 rounded-xl bg-honey-light/30 p-4 text-sm leading-6 text-cocoa/75">
             <ShieldCheck aria-hidden className="mt-0.5 h-5 w-5 shrink-0 text-ember" />
             <p>
-              <strong className="text-cocoa">This is a frontend demonstration.</strong>{" "}
-              No application has been sent to D Sams and no personal information has
-              left this device. Recruitment transmission will be enabled when the
-              hiring backend is connected and approved.
+              Keep this reference for your records. D Sams will use the contact details you
+              provided if the application is taken forward.
+              {cv && !success.cvStored
+                ? " The CV was not stored with this acknowledgement."
+                : cv && success.cvStored
+                  ? " Your CV was stored privately with the application."
+                  : ""}
             </p>
           </div>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
             <button
               type="button"
-              onClick={() => setSuccess(null)}
+              onClick={() => {
+                idempotencyKeyRef.current = crypto.randomUUID();
+                setSuccess(null);
+              }}
               className="inline-flex min-h-12 items-center justify-center rounded-full bg-cocoa px-6 text-sm font-semibold text-white transition-colors hover:bg-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember"
             >
               Start another application
@@ -285,17 +313,6 @@ export function JobApplicationForm({
               <ArrowRight aria-hidden className="h-4 w-4" />
             </Link>
           </div>
-          <DemoStorageControls
-            itemLabel="application"
-            pluralLabel="applications"
-            savedCount={savedCount}
-            expiryNotice={expiryNotice}
-            onClear={async () => {
-              await clientServices.careers.clearDemonstrationApplications?.();
-              setSavedCount(0);
-              setExpiryNotice(null);
-            }}
-          />
         </div>
       </div>
     );
@@ -319,8 +336,7 @@ export function JobApplicationForm({
               Introduce yourself.
             </h2>
             <p className="mt-2 max-w-xl text-sm leading-6 text-muted">
-              No CV upload is needed for this preview. Share your experience and a
-              portfolio link if you have one.
+              Share your experience, availability and, if you have one, a CV or portfolio link.
             </p>
           </div>
           <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-cocoa/15 bg-white px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-muted">
@@ -565,11 +581,37 @@ export function JobApplicationForm({
                 className={inputClass}
               />
               <p id="portfolio-help" className="mt-1.5 text-xs text-muted">
-                File uploads will be enabled with the hiring backend.
+                Optional. You can also attach a CV below.
               </p>
               {errors.portfolioUrl && (
                 <p id="portfolio-error" className={errorClass}>
                   {errors.portfolioUrl}
+                </p>
+              )}
+            </div>
+            <div className="sm:col-span-2">
+              <label htmlFor="application-cv" className={labelClass}>
+                CV upload
+              </label>
+              <input
+                id="application-cv"
+                type="file"
+                accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                onChange={(event) => {
+                  setCv(event.target.files?.[0]);
+                  setErrors((current) => ({ ...current, cv: undefined }));
+                  setSubmitError("");
+                }}
+                aria-invalid={Boolean(errors.cv)}
+                aria-describedby={errors.cv ? "cv-error" : "cv-help"}
+                className="mt-2 block w-full text-sm text-cocoa file:mr-4 file:rounded-full file:border-0 file:bg-shell file:px-4 file:py-2 file:text-sm file:font-semibold file:text-cocoa"
+              />
+              <p id="cv-help" className="mt-1.5 text-xs text-muted">
+                Optional. PDF, DOC or DOCX, up to 5 MB. Files are stored privately with the application.
+              </p>
+              {errors.cv && (
+                <p id="cv-error" className={errorClass}>
+                  {errors.cv}
                 </p>
               )}
             </div>
@@ -615,34 +657,38 @@ export function JobApplicationForm({
           <div className="flex gap-3">
             <FileText aria-hidden className="mt-0.5 h-5 w-5 shrink-0 text-ember" />
             <div>
-              <p className="text-sm font-semibold text-cocoa">A transparent preview</p>
+              <p className="text-sm font-semibold text-cocoa">Applicant privacy notice</p>
               <p className="mt-1 text-xs leading-5 text-muted">
-                D Sams&apos; hiring backend is not connected in this demonstration.
-                Your application is saved only in this browser and is not sent to the
-                business. Do not enter sensitive personal information.
+                D Sams Oven &amp; Table receives this application and records it in BOMI for
+                authorised recruitment review. CVs are stored privately. The full notice is
+                awaiting owner and legal approval.{" "}
+                <Link href="/careers/privacy" className="font-semibold text-ember underline-offset-4 hover:underline">
+                  Read the applicant privacy notice
+                </Link>
+                .
               </p>
             </div>
           </div>
           <label className="mt-4 flex cursor-pointer items-start gap-3 text-sm leading-6 text-cocoa">
             <input
-              id="application-declaration"
+              id="application-consent"
               type="checkbox"
-              checked={fields.declaration}
-              onChange={(event) => updateField("declaration", event.target.checked)}
-              aria-invalid={Boolean(errors.declaration)}
+              checked={fields.consent}
+              onChange={(event) => updateField("consent", event.target.checked)}
+              aria-invalid={Boolean(errors.consent)}
               aria-describedby={
-                errors.declaration ? "declaration-error" : "declaration-help"
+                errors.consent ? "consent-error" : "consent-help"
               }
               className="mt-1 h-4 w-4 shrink-0 accent-ember"
             />
-            <span id="declaration-help">
-              I understand this is a frontend demonstration and my application will
-              not be received by D Sams.
+            <span id="consent-help">
+              I have read the applicant privacy notice and consent to D Sams Oven &amp; Table
+              processing this application for recruitment.
             </span>
           </label>
-          {errors.declaration && (
-            <p id="declaration-error" className={errorClass}>
-              {errors.declaration}
+          {errors.consent && (
+            <p id="consent-error" className={errorClass}>
+              {errors.consent}
             </p>
           )}
         </div>
@@ -661,29 +707,17 @@ export function JobApplicationForm({
         <div className="flex flex-col gap-4 border-t border-line pt-7 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs leading-5 text-muted">
             Required fields are marked <span className="text-ember">*</span>.
-            <br className="hidden sm:block" /> Demonstration only — no fee, account or
-            payment.
+            <br className="hidden sm:block" /> No application fee or account is required.
           </p>
           <button
             type="submit"
             disabled={submitting}
             className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-ember px-7 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(150,60,36,0.18)] transition-all hover:bg-ember-dark disabled:cursor-wait disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember active:scale-[0.98]"
           >
-            {submitting ? "Saving locally…" : "Submit demonstration application"}
+            {submitting ? "Submitting application…" : "Submit application"}
             {!submitting && <Send aria-hidden className="h-4 w-4" />}
           </button>
         </div>
-        <DemoStorageControls
-          itemLabel="application"
-          pluralLabel="applications"
-          savedCount={savedCount}
-          expiryNotice={expiryNotice}
-          onClear={async () => {
-            await clientServices.careers.clearDemonstrationApplications?.();
-            setSavedCount(0);
-            setExpiryNotice(null);
-          }}
-        />
       </div>
     </form>
   );

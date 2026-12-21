@@ -30,6 +30,8 @@ const policyLinks = [
 export async function SiteFooter() {
   const business = await serverServices.businessInfo.getBusinessInfo();
   const connected = bomiStorefrontConfigured();
+  const publishedRoles = await serverServices.careers.listOpenRoles().catch(() => []);
+  const hiringOpen = publishedRoles.length > 0;
 
   return (
     <footer className="bg-cocoa text-white">
@@ -74,7 +76,7 @@ export async function SiteFooter() {
                       className="inline-flex items-center gap-2 text-sm text-white/70 transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-honey"
                     >
                       {item.label}
-                      {item.href === "/careers" && (
+                      {item.href === "/careers" && hiringOpen && (
                         <span className="rounded-full bg-honey/15 px-2 py-0.5 text-[9px] font-bold uppercase tracking-[0.1em] text-honey">
                           Hiring
                         </span>

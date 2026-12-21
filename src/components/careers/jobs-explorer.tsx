@@ -9,14 +9,24 @@ import { cn } from "@/lib/utils";
 const departments = ["All roles", "Bakery", "Kitchen", "Front of House", "Operations"] as const;
 type DepartmentFilter = (typeof departments)[number];
 
-const departmentStyles: Record<JobDepartment, string> = {
+const departmentStyles: Record<string, string> = {
   Bakery: "bg-[#f4e5cb] text-[#664716]",
   Kitchen: "bg-[#f3ddd4] text-[#7d321f]",
   "Front of House": "bg-[#e2e8dc] text-[#3f5038]",
   Operations: "bg-[#e6e2db] text-[#4d473f]",
 };
 
-export function JobsExplorer({ roles }: { roles: JobPosition[] }) {
+function departmentStyle(department: JobDepartment): string {
+  return departmentStyles[department] ?? departmentStyles.Operations;
+}
+
+export function JobsExplorer({
+  roles,
+  unavailable = false,
+}: {
+  roles: JobPosition[];
+  unavailable?: boolean;
+}) {
   const [department, setDepartment] = useState<DepartmentFilter>("All roles");
   const [query, setQuery] = useState("");
 
@@ -95,7 +105,18 @@ export function JobsExplorer({ roles }: { roles: JobPosition[] }) {
         {filtered.length} {filtered.length === 1 ? "role" : "roles"} shown
       </p>
 
-      {filtered.length === 0 ? (
+      {roles.length === 0 ? (
+        <div className="mt-5 rounded-[1.5rem] border border-dashed border-cocoa/20 bg-paper px-6 py-14 text-center">
+          <p className="font-display text-2xl text-cocoa">
+            {unavailable ? "Vacancies could not be loaded." : "No published vacancies."}
+          </p>
+          <p className="mt-2 text-sm text-muted">
+            {unavailable
+              ? "Published openings are temporarily unavailable. Please try again later."
+              : "There are currently no approved openings listed for applications."}
+          </p>
+        </div>
+      ) : filtered.length === 0 ? (
         <div className="mt-5 rounded-[1.5rem] border border-dashed border-cocoa/20 bg-paper px-6 py-14 text-center">
           <p className="font-display text-2xl text-cocoa">No matching roles found.</p>
           <p className="mt-2 text-sm text-muted">
@@ -127,7 +148,7 @@ export function JobsExplorer({ roles }: { roles: JobPosition[] }) {
                   <span
                     className={cn(
                       "rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em]",
-                      departmentStyles[role.department],
+                      departmentStyle(role.department),
                     )}
                   >
                     {role.department}

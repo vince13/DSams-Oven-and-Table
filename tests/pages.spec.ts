@@ -35,7 +35,7 @@ test("confirmed business phone is displayed with tap-to-call links", async ({ pa
   await expect(page.locator("main")).not.toContainText("Awaiting confirmation");
 });
 
-const routes = ["/", "/restaurant", "/bread", "/bakery", "/cakes", "/products", "/about", "/contact", "/enquiries", "/careers", "/careers/baker", "/cart", "/checkout", "/order-confirmation", "/order-confirmation/DS-DEMO-MISSING"];
+const routes = ["/", "/restaurant", "/bread", "/bakery", "/cakes", "/products", "/about", "/contact", "/enquiries", "/careers", "/careers/privacy", "/cart", "/checkout", "/order-confirmation", "/order-confirmation/DS-DEMO-MISSING"];
 for (const route of routes) {
   test(`page health and visual evidence: ${route}`, async ({ page }, info) => {
     const response = await page.goto(route);

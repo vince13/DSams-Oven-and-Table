@@ -37,8 +37,8 @@ export default async function PrivacyPage() {
       title: "Personal data collected when live",
       summary:
         bomiStorefrontConfigured()
-          ? "Guest checkout can transmit order details to the business after publication. The exact fields and consent wording still require owner approval."
-          : "Today, checkout, enquiry, and career inputs stay only in browser localStorage for up to 7 days. Once connected to BOMI, submitted details will be transmitted to the business.",
+          ? "Guest checkout can transmit order details to the business after publication. Careers applications are received by D Sams and recorded in BOMI for authorised recruitment review. Applicant wording is on the careers privacy notice and still requires owner and legal approval."
+          : "Checkout and enquiry inputs may still use browser storage. Careers applications are received through the website and recorded for D Sams recruitment review. Applicant wording is on the careers privacy notice and still requires owner approval.",
       ownerDecisions: [
         "Approve exact fields collected at checkout, enquiries, and job applications.",
         "Confirm lawful basis, consent wording, and whether optional customer accounts or analytics will be enabled.",
@@ -47,8 +47,9 @@ export default async function PrivacyPage() {
     {
       id: "sharing-and-retention",
       title: "Processors, retention & deletion",
-      summary:
-        "No third-party payment processor, CRM, or analytics script is connected in this preview.",
+      summary: bomiStorefrontConfigured()
+        ? "No third-party payment processor or analytics script is connected. Recruitment records are processed in BOMI for authorised D Sams administrators. Approved processor and retention wording still requires owner review."
+        : "No third-party payment processor, CRM, or analytics script is connected in this preview.",
       ownerDecisions: [
         "List approved processors (e.g., BOMI platform, hosting, chosen payment provider, email/SMS provider).",
         "Define retention windows for orders, enquiries, and unsuccessful job applications, plus how customers request deletion.",
@@ -60,7 +61,7 @@ export default async function PrivacyPage() {
       summary:
         bomiStorefrontConfigured()
           ? "This website can keep a cart in the browser. Approved cookie and retention wording still requires business confirmation."
-          : "The demonstration uses localStorage keys only (dsams-demo-cart-*, dsams-demo-orders, dsams-demo-enquiries, dsams-demo-job-applications) with a 7-day automatic expiry.",
+          : "Browser storage may still be used for cart, checkout and enquiry drafts. Careers applications are not stored in the browser as the recruitment record.",
       ownerDecisions: [
         "Approve final essential cookie/session notice when BOMI cart or checkout sessions are introduced.",
         "Approve cookie consent banner wording if analytics or marketing tags are added.",
@@ -72,7 +73,7 @@ export default async function PrivacyPage() {
     <PolicyDraftPage
       eyebrow="Draft policy structure"
       title="Privacy notice"
-      intro="A structural placeholder showing what will be disclosed to guests and job applicants once live data transmission and BOMI integration are approved."
+      intro="A draft notice showing what will be disclosed to guests and job applicants. The careers applicant privacy notice is prepared separately and still requires owner and legal approval."
       verifiedScope="No legal policy has been approved or published here. This page is excluded from search indexing (noindex) and makes no legal claims."
       sections={sections}
     >

@@ -2,23 +2,15 @@ import type { ClientServiceContainer } from "@/services/contracts";
 import { websiteCartService } from "@/services/cart";
 import { websiteOrderService } from "@/services/bomi/orders";
 import { demoEnquiryService } from "@/services/demo/enquiries";
-import { demoCareersService } from "@/services/demo/careers";
+import { websiteCareersService } from "@/services/careers-client";
 
 /**
- * Browser-facing composition root for interactive flows and local demo
- * persistence. In future BOMI integration, these bindings call Next.js Route
- * Handlers / Server Actions instead of bundling backend logic or datasets.
+ * Browser-facing composition root. Careers applications go through the
+ * website BFF and never keep BOMI signing credentials in the browser.
  */
 export const clientServices: ClientServiceContainer = {
   cart: websiteCartService,
   orders: websiteOrderService,
   enquiries: demoEnquiryService,
-  careers: {
-    submitApplication: demoCareersService.submitApplication,
-    countDemonstrationApplications:
-      demoCareersService.countDemonstrationApplications,
-    getExpiryNotice: demoCareersService.getExpiryNotice,
-    clearDemonstrationApplications:
-      demoCareersService.clearDemonstrationApplications,
-  },
+  careers: websiteCareersService,
 };

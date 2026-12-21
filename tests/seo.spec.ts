@@ -21,10 +21,11 @@ test("robots.txt, sitemap.xml and web manifest expose the production domain", as
     "https://dsamsovenandtable.com/contact",
     "https://dsamsovenandtable.com/careers",
     "https://dsamsovenandtable.com/products/party-jollof-rice",
-    "https://dsamsovenandtable.com/careers/baker",
   ]) {
     expect(sitemapXml).toContain(`<loc>${route}</loc>`);
   }
+  expect(sitemapXml).not.toContain("<loc>https://dsamsovenandtable.com/careers/baker</loc>");
+  expect(sitemapXml).not.toContain("<loc>https://dsamsovenandtable.com/careers/not-open</loc>");
   expect(sitemapXml).not.toContain("/cart</loc>");
   expect(sitemapXml).not.toContain("/checkout</loc>");
   expect(sitemapXml).not.toContain("/order-confirmation</loc>");

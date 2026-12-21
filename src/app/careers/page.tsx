@@ -15,10 +15,12 @@ import { JobsExplorer } from "@/components/careers/jobs-explorer";
 import { JobApplicationForm } from "@/components/careers/job-application-form";
 import { pageMetadata } from "@/lib/seo";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = pageMetadata({
   title: "Careers — Join the Launch Team",
   description:
-    "Explore eight open roles across bakery, kitchen, front of house and operations at D Sams Oven & Table. View requirements and complete a demonstration application.",
+    "View published vacancies at D Sams Oven & Table and apply for an approved role across bakery, kitchen, front of house and operations.",
   path: "/careers",
   image: "/images/team-brand-concept.jpeg",
   imageAlt:
@@ -69,8 +71,11 @@ const processSteps = [
 ];
 
 export default async function CareersPage() {
-  const roles = await serverServices.careers.listOpenRoles();
+  const catalogue = await serverServices.careers.getCatalogue();
+  const roles = catalogue.roles;
   const departments = new Set(roles.map((role) => role.department));
+  const hiringOpen = catalogue.status === "ready" && roles.length > 0;
+  const vacanciesUnavailable = catalogue.status !== "ready";
 
   return (
     <>
@@ -90,7 +95,13 @@ export default async function CareersPage() {
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-honey opacity-60" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-honey" />
               </span>
-              <p className="eyebrow text-honey">Now hiring · Launch team</p>
+              <p className="eyebrow text-honey">
+                {hiringOpen
+                  ? "Now hiring · Launch team"
+                  : vacanciesUnavailable
+                    ? "Careers · Vacancies unavailable"
+                    : "Careers · D Sams Oven & Table"}
+              </p>
             </div>
 
             <h1 className="display-title mt-6 max-w-[12ch] text-balance text-[3.4rem] leading-[0.98] sm:text-6xl lg:text-[4.8rem]">
@@ -101,8 +112,12 @@ export default async function CareersPage() {
             </h1>
 
             <p className="mt-6 max-w-xl text-base leading-7 text-white/65 sm:text-lg sm:leading-8">
-              We are building the team that will open D Sams Oven &amp; Table.{" "}
-              {roles.length} roles across our bakery, kitchen, dining room and operations.
+              We are building the team that will open D Sams Oven &amp; Table.
+              {hiringOpen
+                ? ` ${roles.length} published ${roles.length === 1 ? "vacancy is" : "vacancies are"} open across our bakery, kitchen, dining room and operations.`
+                : vacanciesUnavailable
+                  ? " Published vacancies could not be loaded. Please try again later."
+                  : " There are currently no published vacancies."}{" "}
               Bring your craft. We&apos;ll bring the table.
             </p>
 
@@ -111,7 +126,7 @@ export default async function CareersPage() {
                 href="#open-roles"
                 className="inline-flex min-h-13 items-center justify-center gap-2 rounded-full bg-honey px-7 text-sm font-bold text-cocoa transition-colors hover:bg-[#e2b665] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-honey active:scale-[0.98]"
               >
-                Explore {roles.length} open roles
+                Explore {hiringOpen ? `${roles.length} open ${roles.length === 1 ? "role" : "roles"}` : "vacancies"}
                 <ArrowDownIcon />
               </Link>
               <Link
@@ -170,8 +185,7 @@ export default async function CareersPage() {
               </div>
             </div>
             <p className="mt-3 px-3 text-[10px] leading-4 text-white/60">
-              Brand presentation concept supplied for this preview. Final recruitment
-              photography and uniforms may differ.
+              Team photography is illustrative. Final recruitment photography and uniforms may differ.
             </p>
             <div className="absolute -left-4 top-12 hidden rounded-2xl border border-white/10 bg-white px-4 py-3 text-cocoa shadow-soft sm:block">
               <p className="flex items-center gap-2 text-xs font-bold">
@@ -187,8 +201,8 @@ export default async function CareersPage() {
       <div className="border-b border-line bg-shell">
         <div className="container-page grid divide-y divide-line sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4">
           {[
-            { icon: Users, label: `${roles.length} open roles`, detail: "Across four teams" },
-            { icon: Clock3, label: "Launch-ready", detail: "Applications open now" },
+            { icon: Users, label: hiringOpen ? `${roles.length} published ${roles.length === 1 ? "vacancy" : "vacancies"}` : vacanciesUnavailable ? "Vacancies unavailable" : "No published vacancies", detail: vacanciesUnavailable ? "Please try again later" : "Approved openings only" },
+            { icon: Clock3, label: hiringOpen ? "Applications open" : "Applications closed", detail: hiringOpen ? "For published roles" : vacanciesUnavailable ? "Until vacancies can be loaded" : "Until a vacancy is published" },
             { icon: MapPin, label: "One location", detail: "Court Area Okposi, Ebonyi State" },
             { icon: CheckCircle2, label: "No application fee", detail: "Ever" },
           ].map((item, index) => (
@@ -225,7 +239,7 @@ export default async function CareersPage() {
                 not only the ones they can see.&rdquo;
               </p>
               <p className="mt-3 text-xs font-semibold uppercase tracking-wider text-muted">
-                A note from the hiring preview
+                A note from the hiring team
               </p>
             </div>
           </div>
@@ -263,13 +277,13 @@ export default async function CareersPage() {
               </p>
             </div>
             <p className="max-w-xs text-xs leading-5 text-muted sm:pb-2 sm:text-right">
-              All positions are currently listed as vacant ahead of launch.
-              Final employment terms are to be confirmed.
+              {catalogue.message ??
+                "Only approved, published vacancies are listed. Employment terms are confirmed during recruitment."}
             </p>
           </div>
 
           <div className="mt-9">
-            <JobsExplorer roles={roles} />
+            <JobsExplorer roles={roles} unavailable={vacanciesUnavailable} />
           </div>
         </div>
       </section>
@@ -282,8 +296,7 @@ export default async function CareersPage() {
               Clear from first hello.
             </h2>
             <p className="mt-5 max-w-sm text-base leading-7 text-muted">
-              No black boxes. Here is the process we would like every candidate to
-              experience when live recruitment opens.
+              Here is the process every candidate can expect when a published vacancy is open.
             </p>
             <div className="mt-7 flex flex-wrap gap-2">
               {[...departments].map((department) => (
@@ -296,8 +309,7 @@ export default async function CareersPage() {
               ))}
             </div>
             <p className="mt-8 border-l-2 border-ember/30 pl-4 text-xs leading-5 text-muted">
-              This page is a recruitment preview. The steps describe the intended
-              experience; no interview is scheduled by this demonstration.
+              Submitting an application does not schedule an interview. D Sams will contact shortlisted applicants.
             </p>
           </div>
 
@@ -328,11 +340,11 @@ export default async function CareersPage() {
               One form. A proper introduction.
             </h2>
             <p className="mt-5 max-w-sm text-base leading-7 text-muted">
-              Tell us which role fits and what you would bring. You can apply for
-              any listed position from this form.
+              Tell us which published role fits and what you would bring. You can apply for
+              any listed vacancy from this form.
             </p>
             <div className="mt-7 space-y-3 text-sm text-cocoa/70">
-              {["No account needed", "No application fee", "Saved locally for this demo"].map(
+              {["No account needed", "No application fee", "Recorded for D Sams review"].map(
                 (item) => (
                   <p key={item} className="flex items-center gap-2.5">
                     <CheckCircle2 aria-hidden className="h-4 w-4 text-sage" />
@@ -342,11 +354,15 @@ export default async function CareersPage() {
               )}
             </div>
             <p className="mt-7 rounded-xl border border-line bg-paper/70 p-4 text-xs leading-5 text-muted">
-              This build has no recruitment backend. Submissions are stored in your
-              browser only and are not received by D Sams.
+              Applications are received by D Sams and recorded for authorised recruitment review.
+              Read the{" "}
+              <a href="/careers/privacy" className="font-semibold text-ember underline-offset-4 hover:underline">
+                applicant privacy notice
+              </a>
+              .
             </p>
           </div>
-          <JobApplicationForm roles={roles} />
+          <JobApplicationForm roles={roles} unavailable={vacanciesUnavailable} />
         </div>
       </section>
 

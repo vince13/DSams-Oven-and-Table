@@ -1,3 +1,3 @@
 "use client";
 
-export { RouteError as default } from "@/components/layout/route-feedback";
+export { default } from "../error";

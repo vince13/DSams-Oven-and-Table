@@ -27,12 +27,18 @@ export async function requestBomiStorefront<T>(
     throw new BomiStorefrontError(503, "storefront_not_configured", "This website is not connected to BOMI yet.");
   }
   const method = options.method ?? "GET";
+  const signedBody =
+    options.body && typeof options.body === "object" && !Array.isArray(options.body)
+      ? Object.fromEntries(
+          Object.entries(options.body as Record<string, unknown>).filter(([, value]) => value !== undefined),
+        )
+      : options.body;
   const signed = signStorefrontRequest({
     keyPrefix: config.keyPrefix,
     signingSecret: config.signingSecret,
     method,
     path,
-    body: options.body,
+    body: signedBody,
   });
   const headers: Record<string, string> = {
     accept: "application/json",
@@ -43,7 +49,7 @@ export async function requestBomiStorefront<T>(
   let body: string | undefined;
   if (method === "POST") {
     headers["content-type"] = "application/json";
-    body = JSON.stringify(options.body ?? {});
+    body = JSON.stringify(signedBody ?? {});
   }
   const response = await fetch(`${config.apiUrl}${path}`, {
     method,

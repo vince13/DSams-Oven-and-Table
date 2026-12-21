@@ -32,8 +32,8 @@ export function RouteError({ reset }: { reset: () => void }) {
           We couldn&apos;t load this page.
         </h1>
         <p className="mt-5 leading-7 text-muted">
-          Something interrupted the demonstration content. Try again, or return to
-          the homepage. No real order, payment or application has been sent.
+          Something interrupted this page. Try again, or return to the homepage.
+          If you were sending an order, payment or application, it has not been confirmed.
         </p>
         <div className="mt-6 flex flex-wrap gap-4">
           <button

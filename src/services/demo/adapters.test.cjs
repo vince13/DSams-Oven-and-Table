@@ -364,50 +364,17 @@ const jobApplicationInput = (overrides = {}) => ({
   ...overrides,
 });
 
-test("careers service lists cloned roles, submits validated applications and caps history at 20", async () => {
+test("careers service no longer lists demonstration roles or stores applications locally", async () => {
   const roles = await demoCareersService.listOpenRoles();
-  assert.equal(roles.length, 8);
-  const firstTitle = roles[0].title;
-  roles[0].title = "Mutated";
-  assert.equal((await demoCareersService.getRole(roles[0].slug)).title, firstTitle);
-
-  const references = new Set();
-  for (let index = 0; index < 22; index++) {
-    const { reference } = await demoCareersService.submitApplication(jobApplicationInput());
-    assert.match(reference, /^DS-JOB-[A-F0-9]{6}$/);
-    references.add(reference);
-  }
-  assert.equal(references.size, 22);
-  const saved = JSON.parse(values.get("dsams-demo-job-applications"));
-  assert.equal(saved.length, 20);
-  assert.equal(saved[0].fullName, "Demo Applicant");
-  assert.equal(saved[0].status, "demonstration");
-});
-
-test("careers service rejects invalid applications and tolerates corrupt storage", async () => {
-  for (const overrides of [
-    { roleSlug: "nonexistent-role" },
-    { fullName: "A" },
-    { email: "not-an-email" },
-    { phone: "123" },
-    { portfolioUrl: "javascript:alert(1)" },
-    { message: "Too short" },
-    { declaration: false },
-  ]) {
-    await assert.rejects(demoCareersService.submitApplication(jobApplicationInput(overrides)));
-  }
-  assert.equal(values.has("dsams-demo-job-applications"), false);
-
-  values.set("dsams-demo-job-applications", "{bad-json");
-  const { reference } = await demoCareersService.submitApplication(jobApplicationInput());
-  assert.match(reference, /^DS-JOB-[A-F0-9]{6}$/);
-  assert.equal(JSON.parse(values.get("dsams-demo-job-applications")).length, 1);
-
-  blockedWrites = true;
+  assert.equal(roles.length, 0);
+  assert.equal(await demoCareersService.getRole("baker"), undefined);
   await assert.rejects(
     demoCareersService.submitApplication(jobApplicationInput()),
-    /No real order or enquiry was sent/,
+    /recruitment channel/,
   );
+  assert.equal(values.has("dsams-demo-job-applications"), false);
+  assert.equal(typeof clientServices.careers.submitApplication, "function");
+  assert.equal(clientServices.careers.countDemonstrationApplications, undefined);
 });
 
 test("site configuration, business info and structured data integrate the production domain and email", async () => {
@@ -536,14 +503,9 @@ test("local demonstration storage expires stale records with explicit notices an
   await demoEnquiryService.clearDemonstrationEnquiries();
   assert.equal(await demoEnquiryService.countDemonstrationEnquiries(), 0);
 
-  // Expired application purged with notice, active retained
-  const { reference: jobRef } = await demoCareersService.submitApplication(jobApplicationInput());
-  const savedJobs = JSON.parse(values.get("dsams-demo-job-applications"));
-  savedJobs.push({ ...savedJobs[0], reference: "DS-JOB-OLD001", expiresAt: pastIso });
-  values.set("dsams-demo-job-applications", JSON.stringify(savedJobs));
-  assert.equal(await demoCareersService.countDemonstrationApplications(), 1);
-  assert.match(demoCareersService.getExpiryNotice() ?? "", /expired/i);
-  assert.equal(JSON.parse(values.get("dsams-demo-job-applications"))[0].reference, jobRef);
-  await demoCareersService.clearDemonstrationApplications();
-  assert.equal(await demoCareersService.countDemonstrationApplications(), 0);
+  await assert.rejects(
+    demoCareersService.submitApplication(jobApplicationInput()),
+    /recruitment channel/,
+  );
+  assert.equal(values.has("dsams-demo-job-applications"), false);
 });

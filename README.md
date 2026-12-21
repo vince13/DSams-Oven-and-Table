@@ -57,8 +57,9 @@ The site also generates `/robots.txt`, `/sitemap.xml` and `/manifest.webmanifest
 | `/enquiries` | Custom cakes, bulk bread, catering, restaurant, events and general enquiries |
 | `/about` | Clearly labelled proposed story, ready for owner approval |
 | `/contact` | Confirmed phone, email and location, sample hours and a working local enquiry form |
-| `/careers` | Eight launch roles, department search/filter, hiring process and a local-only application form |
-| `/careers/[slug]` | Full role description, responsibilities, requirements, openings and preselected application form |
+| `/careers` | Published BOMI vacancies only, department search/filter, hiring process and application form. The eight existing role write-ups remain an internal draft pack until owner approval |
+| `/careers/[slug]` | A published opening only. Unpublished, draft, closed and unknown slugs return “This vacancy is not open.” |
+| `/careers/privacy` | Applicant privacy notice prepared for owner and legal review. Not an approved policy |
 
 ### Suggested five-minute walkthrough
 
@@ -71,7 +72,7 @@ The site also generates `/robots.txt`, `/sitemap.xml` and `/manifest.webmanifest
 7. Choose timing, acknowledge the demonstration, review all details and place the **demo** order.
 8. Inspect/reload confirmation. No payment, email, SMS, kitchen instruction or delivery request was made. Delete saved demo orders afterwards.
 9. Try a custom cake enquiry, with size/flavour/event information, and the contact form. Success is explicitly local-only.
-10. Open **Careers** from the footer only. Filter the eight launch roles, read a role, then submit a demonstration application. The reference and record stay in this browser; nothing is sent to D Sams.
+10. Open **Careers** from the footer. The public page lists only BOMI-published openings. The eight existing role write-ups remain an internal draft pack until the owner approves them. Applications are submitted through the website and recorded in BOMI when recruitment intake is enabled.
 11. Repeat on a phone or browser device mode. Mobile navigation supports keyboard opening, Escape, focus containment and closing.
 
 ## Data and architecture
@@ -84,7 +85,7 @@ src/types/careers.ts         Recruitment types and department definitions
 src/data/products.ts         Illustrative catalogue, kobo prices, options, images
 src/data/categories.ts       Shared taxonomy
 src/data/business.ts         Business-supplied contact details, sample hours, fulfilment fees/timing
-src/data/careers.ts          Eight demonstration role specifications
+src/data/careers.ts          Internal draft pack of eight unapproved role write-ups
 src/services/contracts.ts    Catalogue/menu/cart/order/enquiry/business/careers interfaces
 src/services/index.ts        Adapter composition root
 src/services/demo/           Local demonstration implementation and storage handling
@@ -103,7 +104,7 @@ When the four server-only BOMI variables in `.env.example` are set, the website 
 
 ## Privacy and reset
 
-**Use fictitious information only.** Orders, enquiries and job applications remain in localStorage for this browser and origin; nothing is sent to D Sams. Storage is unencrypted, has no automatic expiry, and should be cleared on shared demonstration devices. At most 20 demo orders, 30 enquiries and 20 job applications are retained. Cart storage failure leaves an in-memory basket with a warning; order, enquiry or application save failure does not claim durable success.
+**Use fictitious information only** for unfinished local checkout and enquiry flows. Those records can remain in localStorage for this browser and origin. Careers applications are not stored in the browser; they are submitted to the recruitment channel and must not be entered with real candidate details during local testing. Cart storage failure leaves an in-memory basket with a warning.
 
 Confirmation includes a button to delete saved demo orders without changing the basket. To delete **all** local D Sams demonstration data, use browser site-data settings, or run this in the browser developer console on the demo's origin:
 
@@ -114,7 +115,6 @@ Confirmation includes a button to delete saved demo orders without changing the 
   "dsams-demo-cart-updated-at",
   "dsams-demo-orders",
   "dsams-demo-enquiries",
-  "dsams-demo-job-applications",
 ].forEach((key) => localStorage.removeItem(key));
 location.reload();
 ```

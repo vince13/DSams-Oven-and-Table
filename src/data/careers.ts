@@ -1,8 +1,9 @@
 import type { JobPosition } from "@/types/careers";
 
 /**
- * Demonstration recruitment content. All role specifications should be
- * reviewed and approved by the business before a live hiring campaign.
+ * Internal draft review pack for the eight existing D Sams role write-ups.
+ * These listings are not published vacancies. Public careers pages must not
+ * display this pack until the owner approves each opening and BOMI publishes it.
  */
 export const jobPositions: JobPosition[] = [
   {
