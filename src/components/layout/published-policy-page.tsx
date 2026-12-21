@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import type { PublishedWebsitePolicy } from "@/services/bomi/site-content";
+import { PolicyBody } from "@/components/layout/policy-review-page";
 
 export function PublishedPolicyPage({
   policy,
@@ -9,11 +10,6 @@ export function PublishedPolicyPage({
   policy: PublishedWebsitePolicy;
   pathLabel: string;
 }) {
-  const paragraphs = policy.body
-    .split(/\n{2,}/)
-    .map((paragraph) => paragraph.trim())
-    .filter(Boolean);
-
   return (
     <>
       <header className="border-b border-line bg-shell/60 py-12 sm:py-16">
@@ -35,13 +31,7 @@ export function PublishedPolicyPage({
           </p>
         </div>
       </header>
-      <article className="container-page grid max-w-3xl gap-5 py-12 sm:py-16">
-        {paragraphs.map((paragraph) => (
-          <p key={paragraph.slice(0, 48)} className="whitespace-pre-wrap text-base leading-8 text-cocoa">
-            {paragraph}
-          </p>
-        ))}
-      </article>
+      <PolicyBody body={policy.body} />
     </>
   );
 }

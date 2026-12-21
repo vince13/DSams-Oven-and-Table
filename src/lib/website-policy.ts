@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
+import { WEBSITE_POLICY_DRAFTS } from "@/lib/website-policy-drafts";
 import {
   loadStorefrontSiteContent,
   type PublishedWebsitePolicy,
+  type ReviewWebsitePolicy,
   type WebsitePolicyKey,
 } from "@/services/bomi/site-content";
 
@@ -13,25 +15,25 @@ const DRAFT_META: Record<
   privacy: {
     title: "Privacy notice (Draft)",
     description:
-      "Unapproved privacy-notice structure for D Sams Oven & Table awaiting business-owner review.",
+      "Draft privacy notice for D Sams Oven & Table, prepared for owner review and not yet approved.",
     path: "/privacy",
   },
   terms: {
     title: "Terms of use (Draft)",
     description:
-      "Unapproved terms-of-use structure for D Sams Oven & Table awaiting business-owner review.",
+      "Draft terms of use for D Sams Oven & Table, prepared for owner review and not yet approved.",
     path: "/terms",
   },
   returns: {
-    title: "Refunds & cancellations (Draft)",
+    title: "Refunds and cancellations (Draft)",
     description:
-      "Unapproved refunds and cancellations policy structure for D Sams Oven & Table awaiting owner approval.",
+      "Draft refunds and cancellations policy for D Sams Oven & Table, prepared for owner review.",
     path: "/refunds",
   },
   allergens: {
-    title: "Allergens & dietary guidance (Draft)",
+    title: "Allergens and dietary guidance (Draft)",
     description:
-      "Unapproved allergen and dietary disclosure structure for D Sams Oven & Table. No ingredient or allergen-free claims are made in this demo.",
+      "Draft allergen and dietary guidance for D Sams Oven & Table. No product is described as allergen-free.",
     path: "/allergens",
   },
 };
@@ -41,6 +43,34 @@ export async function loadPublishedWebsitePolicy(
 ): Promise<PublishedWebsitePolicy | null> {
   const content = await loadStorefrontSiteContent();
   return content.websitePolicies[key] ?? null;
+}
+
+export async function loadReviewWebsitePolicy(key: WebsitePolicyKey): Promise<{
+  title: string;
+  body: string;
+  version: string;
+  updatedAt: string;
+  intro: string;
+}> {
+  const content = await loadStorefrontSiteContent();
+  const saved = content.websitePolicyReviews[key];
+  const fallback = WEBSITE_POLICY_DRAFTS[key];
+  if (saved) {
+    return {
+      title: saved.title,
+      body: saved.body,
+      version: saved.version,
+      updatedAt: saved.updatedAt || fallback.updatedAt,
+      intro: fallback.intro,
+    };
+  }
+  return {
+    title: fallback.title,
+    body: fallback.body,
+    version: fallback.version,
+    updatedAt: fallback.updatedAt,
+    intro: fallback.intro,
+  };
 }
 
 export async function websitePolicyMetadata(key: WebsitePolicyKey): Promise<Metadata> {
@@ -61,3 +91,5 @@ export async function websitePolicyMetadata(key: WebsitePolicyKey): Promise<Meta
     noIndex: false,
   });
 }
+
+export type { ReviewWebsitePolicy };

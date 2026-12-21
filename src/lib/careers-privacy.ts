@@ -13,7 +13,7 @@ export const CAREERS_PRIVACY_NOTICE = {
   sections: [
     {
       title: "Who is recruiting and why this notice exists",
-      body: "D Sams Oven & Table uses this careers website to receive applications for published vacancies. The purpose of collection is recruitment: to consider an applicant for a listed role, contact the applicant about that application, and keep a reviewable recruitment record. This notice explains what is collected, how it is handled, and how an applicant can ask about it. It is currently a draft for owner review.",
+      body: "D Sams Oven & Table uses this careers website to receive applications for published vacancies. The purpose of collection is recruitment: to consider an applicant for a listed role, contact the applicant about that application, and keep a reviewable recruitment record. This notice explains what is collected, how it is handled, and how an applicant can ask about it. It is currently a draft for owner review. Customer orders, website enquiries and the general website privacy notice are separate. The general notice is at https://dsamsovenandtable.com/privacy and does not replace this applicant notice.",
     },
     {
       title: "Information collected and why it is required",
