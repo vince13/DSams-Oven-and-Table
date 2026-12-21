@@ -27,6 +27,7 @@ type PublishedOpening = {
 
 type RecruitmentStatus = {
   intakeEnabled?: boolean;
+  testIntakeEnabled?: boolean;
   publishedCount?: number;
 };
 
@@ -70,6 +71,7 @@ export async function getPublishedCareersCatalogue(): Promise<CareersCatalogue> 
       roles: [],
       message: "Recruitment applications are not open on this website yet.",
       intakeEnabled: false,
+      testIntakeEnabled: false,
     };
   }
   try {
@@ -79,16 +81,23 @@ export async function getPublishedCareersCatalogue(): Promise<CareersCatalogue> 
       }),
       requestBomiStorefront<RecruitmentStatus>("/api/v1/storefront/recruitment/status", {
         timeoutMs: 12_000,
-      }).catch(() => ({ intakeEnabled: false })),
+      }).catch(() => ({ intakeEnabled: false, testIntakeEnabled: false })),
     ]);
     return {
       status: "ready",
       roles: openings.map(mapOpening),
       message: openings.length === 0 ? "There are currently no published vacancies." : null,
       intakeEnabled: status.intakeEnabled === true,
+      testIntakeEnabled: status.testIntakeEnabled === true,
     };
   } catch {
-    return { status: "unavailable", roles: [], message: UNAVAILABLE, intakeEnabled: false };
+    return {
+      status: "unavailable",
+      roles: [],
+      message: UNAVAILABLE,
+      intakeEnabled: false,
+      testIntakeEnabled: false,
+    };
   }
 }
 

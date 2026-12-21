@@ -100,12 +100,14 @@ export function JobApplicationForm({
   compact = false,
   unavailable = false,
   intakeUnavailable = false,
+  testMode = false,
 }: {
   roles: JobPosition[];
   initialRole?: string;
   compact?: boolean;
   unavailable?: boolean;
   intakeUnavailable?: boolean;
+  testMode?: boolean;
 }) {
   const [fields, setFields] = useState<FormFields>({
     roleSlug: readInitialRole(roles, initialRole),
@@ -175,7 +177,9 @@ export function JobApplicationForm({
         next.portfolioUrl = "Enter a full link beginning with https://";
       }
     }
-    if (cv) {
+    if (testMode && !cv) {
+      next.cv = "Upload a harmless test CV as a PDF, DOC or DOCX file.";
+    } else if (cv) {
       if (!CV_TYPES.includes(cv.type) || cv.size > 5 * 1024 * 1024) {
         next.cv = "Upload a PDF, DOC or DOCX CV of 5 MB or smaller.";
       }
@@ -220,6 +224,7 @@ export function JobApplicationForm({
           message: fields.message.trim(),
           consent: fields.consent,
           privacyNoticeVersion: CAREERS_PRIVACY_NOTICE_VERSION,
+          testIntake: testMode,
           cv,
         },
         { idempotencyKey: idempotencyKeyRef.current },
@@ -250,7 +255,7 @@ export function JobApplicationForm({
           {unavailable
             ? "Published vacancies could not be loaded, so applications cannot be submitted."
             : intakeUnavailable
-              ? "Online applications are temporarily unavailable. Published vacancies remain listed for review, and no application will be recorded until intake is enabled."
+              ? "Online applications are temporarily unavailable. Published vacancies remain listed for review, and no genuine application will be recorded until intake is enabled."
               : "There are currently no published vacancies, so applications cannot be submitted."}
         </p>
       </div>
@@ -595,7 +600,7 @@ export function JobApplicationForm({
             </div>
             <div className="sm:col-span-2">
               <label htmlFor="application-cv" className={labelClass}>
-                CV upload
+                CV upload {testMode ? <span className="text-ember">*</span> : null}
               </label>
               <input
                 id="application-cv"
@@ -611,7 +616,9 @@ export function JobApplicationForm({
                 className="mt-2 block w-full text-sm text-cocoa file:mr-4 file:rounded-full file:border-0 file:bg-shell file:px-4 file:py-2 file:text-sm file:font-semibold file:text-cocoa"
               />
               <p id="cv-help" className="mt-1.5 text-xs text-muted">
-                Optional. PDF, DOC or DOCX, up to 5 MB. Files are stored privately with the application.
+                {testMode
+                  ? "Required for this test path. PDF, DOC or DOCX, up to 5 MB. Files are stored privately with the application."
+                  : "Optional. PDF, DOC or DOCX, up to 5 MB. Files are stored privately with the application."}
               </p>
               {errors.cv && (
                 <p id="cv-error" className={errorClass}>
@@ -656,6 +663,13 @@ export function JobApplicationForm({
             )}
           </div>
         </fieldset>
+
+        {testMode ? (
+          <div className="rounded-2xl border border-ember/30 bg-ember/5 p-4 text-sm leading-6 text-cocoa">
+            This is a controlled owner-test application path. Use synthetic details and a harmless
+            test document only. Genuine public applications remain closed.
+          </div>
+        ) : null}
 
         <div className="rounded-2xl border border-honey/40 bg-honey-light/20 p-4 sm:p-5">
           <div className="flex gap-3">

@@ -38,6 +38,7 @@ export interface JobApplication {
   message: string;
   consent: boolean;
   privacyNoticeVersion: string;
+  testIntake?: boolean;
   cv?: File;
 }
 
@@ -46,4 +47,5 @@ export interface CareersCatalogue {
   roles: JobPosition[];
   message: string | null;
   intakeEnabled: boolean;
+  testIntakeEnabled: boolean;
 }

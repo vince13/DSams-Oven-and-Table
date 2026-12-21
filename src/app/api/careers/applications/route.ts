@@ -1,4 +1,5 @@
 import { CAREERS_PRIVACY_NOTICE_VERSION } from "@/lib/careers-privacy";
+import { ownerTestCookiePresent } from "@/lib/careers-owner-test";
 import { bomiStorefrontConfigured } from "@/services/bomi/config";
 import { BomiStorefrontError, requestBomiStorefront } from "@/services/bomi/client";
 
@@ -83,6 +84,7 @@ export async function POST(request: Request) {
 
   const currentRole = text(form, "currentRole");
   const portfolioUrl = text(form, "portfolioUrl");
+  const testIntake = text(form, "testIntake") === "true";
   const payload = {
     openingSlug: text(form, "roleSlug"),
     fullName: text(form, "fullName"),
@@ -96,7 +98,18 @@ export async function POST(request: Request) {
     message: text(form, "message"),
     consent: text(form, "consent") === "true",
     privacyNoticeVersion: text(form, "privacyNoticeVersion") || CAREERS_PRIVACY_NOTICE_VERSION,
+    ...(testIntake ? { testIntake: true as const } : {}),
   };
+
+  if (testIntake && !(await ownerTestCookiePresent())) {
+    return Response.json(
+      {
+        code: "recruitment_unavailable",
+        message: "The application could not be submitted. Please try again. Your details have not been recorded.",
+      },
+      { status: 503 },
+    );
+  }
 
   if (!payload.consent) {
     return Response.json(
@@ -115,6 +128,12 @@ export async function POST(request: Request) {
   let cvUpload:
     | { fileName: string; contentType: string; contentBase64: string }
     | undefined;
+  if (testIntake && (!(cv instanceof File) || cv.size === 0)) {
+    return Response.json(
+      { code: "cv_invalid", message: "Upload a PDF, DOC or DOCX CV of 5 MB or smaller." },
+      { status: 400 },
+    );
+  }
   if (cv instanceof File && cv.size > 0) {
     if (!CV_TYPES.has(cv.type) || cv.size > CV_MAX_BYTES) {
       return Response.json(

@@ -22,6 +22,7 @@ export const websiteCareersService: CareersApplicationService = {
     body.set("message", input.message);
     body.set("consent", input.consent ? "true" : "false");
     body.set("privacyNoticeVersion", input.privacyNoticeVersion);
+    if (input.testIntake) body.set("testIntake", "true");
     if (input.cv) body.set("cv", input.cv);
 
     const response = await fetch("/api/careers/applications", {

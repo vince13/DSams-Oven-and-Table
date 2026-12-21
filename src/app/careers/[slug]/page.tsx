@@ -12,6 +12,7 @@ import {
   Sparkles,
   Users,
 } from "lucide-react";
+import { ownerTestCookiePresent } from "@/lib/careers-owner-test";
 import { loadPublishedCareersCatalogue } from "@/services/bomi/careers";
 import { serverServices } from "@/services/server";
 import { JobApplicationForm } from "@/components/careers/job-application-form";
@@ -87,6 +88,9 @@ export default async function RolePage({
   const role = catalogue.roles.find((item) => item.slug === slug);
   const roles = catalogue.roles;
   const intakeEnabled = catalogue.intakeEnabled === true;
+  const testMode =
+    !intakeEnabled && catalogue.testIntakeEnabled === true && (await ownerTestCookiePresent());
+  const formOpen = intakeEnabled || testMode;
   if (!role) notFound();
 
   const roleIndex = roles.findIndex((item) => item.slug === role.slug);
@@ -144,7 +148,11 @@ export default async function RolePage({
                 href="#role-application"
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-ember px-6 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(150,60,36,0.18)] transition-colors hover:bg-ember-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember active:scale-[0.98]"
               >
-                {intakeEnabled ? "Apply for this role" : "Applications temporarily unavailable"}
+                {formOpen
+                  ? testMode
+                    ? "Submit a test application"
+                    : "Apply for this role"
+                  : "Applications temporarily unavailable"}
                 <ArrowRight aria-hidden className="h-4 w-4" />
               </Link>
               <Link
@@ -412,12 +420,18 @@ export default async function RolePage({
                   href="#role-application"
                   className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-ember px-5 text-sm font-semibold text-white transition-colors hover:bg-ember-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember"
                 >
-                  {intakeEnabled ? "Apply for this role" : "Applications temporarily unavailable"}
+                  {formOpen
+                  ? testMode
+                    ? "Submit a test application"
+                    : "Apply for this role"
+                  : "Applications temporarily unavailable"}
                   <ArrowRight aria-hidden className="h-4 w-4" />
                 </Link>
                 <p className="mt-3 text-center text-[11px] text-muted">
-                  {intakeEnabled
-                    ? "Your application is received by D Sams for recruitment review."
+                  {formOpen
+                    ? testMode
+                      ? "This is a controlled owner-test path. Use synthetic details only."
+                      : "Your application is received by D Sams for recruitment review."
                     : "Online applications are temporarily unavailable. This listing is for review only."}
                 </p>
               </div>
@@ -450,7 +464,8 @@ export default async function RolePage({
             roles={roles}
             initialRole={role.slug}
             compact
-            intakeUnavailable={!intakeEnabled}
+            intakeUnavailable={!formOpen}
+            testMode={testMode}
           />
         </div>
       </section>
