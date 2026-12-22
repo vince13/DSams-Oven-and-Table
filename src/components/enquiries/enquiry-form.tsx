@@ -93,7 +93,7 @@ export function EnquiryForm({
           customer: {
             name: fields.name.trim(),
             phone: fields.phone.trim(),
-            email: fields.email.trim() || undefined,
+            email: fields.email.trim(),
           },
           productSlug: fields.product || undefined,
           optionsText: fields.options.trim() || undefined,
