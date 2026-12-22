@@ -1,4 +1,4 @@
-import { CAREERS_PRIVACY_NOTICE_VERSION } from "@/lib/careers-privacy";
+import { careersPrivacyNoticeVersion } from "@/lib/careers-privacy";
 import { ownerTestCookiePresent } from "@/lib/careers-owner-test";
 import { bomiStorefrontConfigured } from "@/services/bomi/config";
 import { BomiStorefrontError, requestBomiStorefront } from "@/services/bomi/client";
@@ -85,6 +85,7 @@ export async function POST(request: Request) {
   const currentRole = text(form, "currentRole");
   const portfolioUrl = text(form, "portfolioUrl");
   const testIntake = text(form, "testIntake") === "true";
+  const noticeVersion = (await careersPrivacyNoticeVersion()).trim();
   const payload = {
     openingSlug: text(form, "roleSlug"),
     fullName: text(form, "fullName"),
@@ -97,7 +98,7 @@ export async function POST(request: Request) {
     ...(portfolioUrl ? { portfolioUrl } : {}),
     message: text(form, "message"),
     consent: text(form, "consent") === "true",
-    privacyNoticeVersion: text(form, "privacyNoticeVersion") || CAREERS_PRIVACY_NOTICE_VERSION,
+    privacyNoticeVersion: text(form, "privacyNoticeVersion") || noticeVersion,
     ...(testIntake ? { testIntake: true as const } : {}),
   };
 
@@ -108,19 +109,6 @@ export async function POST(request: Request) {
         message: "The application could not be submitted. Please try again. Your details have not been recorded.",
       },
       { status: 503 },
-    );
-  }
-
-  if (!payload.consent) {
-    return Response.json(
-      { code: "consent_required", message: "Applicant consent is required before an application can be received." },
-      { status: 400 },
-    );
-  }
-  if (payload.privacyNoticeVersion !== CAREERS_PRIVACY_NOTICE_VERSION) {
-    return Response.json(
-      { code: "privacy_notice_mismatch", message: "Please review the current applicant privacy notice and try again." },
-      { status: 400 },
     );
   }
 

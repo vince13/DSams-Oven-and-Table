@@ -14,6 +14,7 @@ import { serverServices } from "@/services/server";
 import { JobsExplorer } from "@/components/careers/jobs-explorer";
 import { PublishedVacancyBadge } from "@/components/careers/published-vacancy-badge";
 import { JobApplicationForm } from "@/components/careers/job-application-form";
+import { careersPrivacyNoticeVersion } from "@/lib/careers-privacy";
 import { pageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
@@ -72,7 +73,10 @@ const processSteps = [
 ];
 
 export default async function CareersPage() {
-  const catalogue = await serverServices.careers.getCatalogue();
+  const [catalogue, privacyNoticeVersion] = await Promise.all([
+    serverServices.careers.getCatalogue(),
+    careersPrivacyNoticeVersion(),
+  ]);
   const roles = catalogue.roles;
   const departments = new Set(roles.map((role) => role.department));
   const hiringOpen = catalogue.status === "ready" && roles.length > 0;
@@ -378,6 +382,7 @@ export default async function CareersPage() {
             roles={roles}
             unavailable={vacanciesUnavailable}
             intakeUnavailable={!intakeEnabled}
+            privacyNoticeVersion={privacyNoticeVersion}
           />
         </div>
       </section>

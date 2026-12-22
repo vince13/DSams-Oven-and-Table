@@ -1,47 +1,80 @@
-/** Applicant-facing careers privacy wording prepared for owner and legal review. Not an approved policy. */
-export const CAREERS_PRIVACY_NOTICE_VERSION = "draft-owner-review-63843-2026-12-21";
+import { bomiStorefrontConfigured } from "@/services/bomi/config";
+import { requestBomiStorefront } from "@/services/bomi/client";
+
+/** Fallback when BOMI status is unavailable. Keep aligned with BOMI recruitment settings. */
+export const CAREERS_PRIVACY_NOTICE_VERSION_FALLBACK = "1.0";
+
+export async function careersPrivacyNoticeVersion(): Promise<string> {
+  if (!bomiStorefrontConfigured()) {
+    return (
+      process.env.BOMI_RECRUITMENT_PRIVACY_NOTICE_VERSION?.trim() ||
+      CAREERS_PRIVACY_NOTICE_VERSION_FALLBACK
+    );
+  }
+  try {
+    const status = await requestBomiStorefront<{ privacyNoticeVersion?: string }>(
+      "/api/v1/storefront/recruitment/status",
+      { timeoutMs: 10_000 },
+    );
+    const fromBomi = status.privacyNoticeVersion?.trim();
+    if (fromBomi) return fromBomi;
+  } catch {
+    // fall through
+  }
+  return (
+    process.env.BOMI_RECRUITMENT_PRIVACY_NOTICE_VERSION?.trim() ||
+    CAREERS_PRIVACY_NOTICE_VERSION_FALLBACK
+  );
+}
 
 export const CAREERS_PRIVACY_NOTICE = {
   title: "Applicant privacy notice",
   status:
-    "This wording is prepared for D Sams owner and legal review. It is not an approved privacy policy. Owner approval of the final notice, consent wording and retention arrangements is still required before unrestricted public applications open.",
+    "This notice explains how D Sams Oven & Table handles careers applications. The owner has approved this wording for the careers website. Update the notice text in the site repository (see below) and keep the notice version in BOMI in step when you publish changes.",
   assumptions: [
-    "The recruiting business is identified here as D Sams Oven & Table, the hospitality business named on this website. A separate registered legal-entity name has not been confirmed for this notice.",
-    "The published website contact details are proposed as the operational route for privacy requests until the owner confirms a dedicated recruitment or privacy contact.",
-    "No statutory compliance claim is made. Applicable law, lawful basis and final retention periods remain owner and legal decisions.",
+    "The recruiting business is D Sams Oven & Table as named on this website.",
+    "Privacy requests may be sent using the published D Sams contact details until a dedicated recruitment contact is introduced.",
   ],
   sections: [
     {
       title: "Who is recruiting and why this notice exists",
-      body: "D Sams Oven & Table uses this careers website to receive applications for published vacancies. The purpose of collection is recruitment: to consider an applicant for a listed role, contact the applicant about that application, and keep a reviewable recruitment record. This notice explains what is collected, how it is handled, and how an applicant can ask about it. It is currently a draft for owner review. Customer orders, website enquiries and the general website privacy notice are separate. The general notice is at https://dsamsovenandtable.com/privacy and does not replace this applicant notice.",
+      body: "D Sams Oven & Table uses this careers website to receive applications for published vacancies. The purpose of collection is recruitment: to consider an applicant for a listed role, contact the applicant about that application, and keep a reviewable recruitment record. Customer orders, website enquiries and the general website privacy notice are separate. The general notice is at https://dsamsovenandtable.com/privacy and does not replace this applicant notice.",
     },
     {
       title: "Information collected and why it is required",
-      body: "The application form asks for full name, email address, phone number, location, relevant experience, availability, the vacancy applied for, and a short statement of interest. Current or most recent role, a portfolio or CV link, and a CV file may also be provided. These details are required so D Sams can identify the applicant, assess suitability for the selected vacancy, contact the applicant, and keep an auditable record of the application. Consent to this notice is required before an application can be submitted.",
+      body: "The application form asks for full name, email address, phone number, location, relevant experience, availability, the vacancy applied for, and a short statement of interest. Current or most recent role, a portfolio or CV link, and a CV file may also be provided. These details are required so D Sams can identify the applicant, assess suitability for the selected vacancy, contact the applicant, and keep an auditable record of the application. You may optionally confirm that you have read this notice; applying does not require that checkbox.",
     },
     {
       title: "How CVs and supporting documents are handled",
-      body: "CVs and supporting documents are stored privately for the related application. They are not published on the website and are not given a permanent public web address. Authorised recruitment reviewers open them through BOMI using short-lived access. Documents are checked for file type and size before they are stored. They are kept separate from workforce evidence and employee records unless a later, explicitly authorised hire and onboarding action takes place.",
+      body: "CVs and supporting documents are stored privately for the related application. They are not published on the website and are not given a permanent public web address. Authorised recruitment reviewers open them through BOMI using short-lived access. Documents are checked for file type and size before they are stored.",
     },
     {
       title: "Who can access applications",
-      body: "Access is limited to authorised D Sams administrators who hold recruitment permissions for this business. Workforce permissions alone do not open candidate records. Other businesses using BOMI cannot read or change D Sams applications. The public website can confirm that a submission was received by showing an application reference. That reference is not a way to open another person’s application or CV.",
+      body: "Access is limited to authorised D Sams administrators who hold recruitment permissions for this business. The public website can confirm that a submission was received by showing an application reference. That reference is not a way to open another person’s application or CV.",
     },
     {
-      title: "Proposed retention and deletion arrangements",
-      body: "These periods are a conservative proposal for owner review and are not a final approved retention policy. While an application is active, the application record and any uploaded CV are kept so the vacancy can be reviewed. If an application is withdrawn or rejected, uploaded CVs and supporting documents are deleted from private storage. Remaining unsuccessful application details are proposed to be kept for six months after that decision, then deleted unless the owner approves a different period. Hired applications stay in recruitment until the owner decides whether to start a separate workforce onboarding action. Test applications created for owner checking are withdrawn and deleted after review.",
+      title: "Retention and deletion",
+      body: "While an application is active, the application record and any uploaded CV are kept so the vacancy can be reviewed. If an application is withdrawn or rejected, uploaded CVs and supporting documents are deleted from private storage. Remaining unsuccessful application details are kept for a limited period for recruitment audit, then deleted unless a longer period is required and documented. Hired applications stay in recruitment until separate workforce onboarding is authorised, if that takes place.",
     },
     {
-      title: "Applicant rights and how to make a privacy request",
-      body: "An applicant may ask D Sams to confirm whether an application is held, correct inaccurate details, or delete application information, subject to any record-keeping the owner later confirms is required. Until a dedicated privacy contact is approved, requests can be sent to the published D Sams contact route: hello@dsamsovenandtable.com or 070 483 11757. The owner still needs to confirm that this is the final contact route for recruitment privacy requests.",
+      title: "Applicant rights and privacy requests",
+      body: "An applicant may ask D Sams to confirm whether an application is held, correct inaccurate details, or delete application information, subject to any record-keeping required by law or by documented retention decisions. Requests can be sent to hello@dsamsovenandtable.com or 070 483 11757.",
     },
     {
       title: "Submitting an application is not being hired",
-      body: "Sending an application records a candidate submission for recruitment review. It does not create a staff account, employment record, invitation, team assignment or login. Marking an application as hired also does not by itself add the person to the workforce. Workforce onboarding remains a separate authorised action.",
+      body: "Sending an application records a candidate submission for recruitment review. It does not create a staff account, employment record, invitation, team assignment or login.",
     },
     {
       title: "Infrastructure used to receive and store applications",
-      body: "The careers website is hosted so applicants can submit a form. The website server sends the application to BOMI, the recruitment system used by authorised D Sams administrators. Application records are stored in BOMI’s hosted database. CVs are stored in private object storage and are retrieved only through authorised, short-lived access. Hosting, database and storage providers process this information only to operate those services. Signing credentials and private storage keys stay on the server and are not sent to the applicant’s browser.",
+      body: "The careers website sends applications to BOMI, the recruitment system used by authorised D Sams administrators. Application records are stored in BOMI’s hosted database. CVs are stored in private object storage and are retrieved only through authorised, short-lived access.",
     },
   ],
 } as const;
+
+/** Where owners and developers edit applicant notice wording (this website repo). */
+export const CAREERS_PRIVACY_NOTICE_SOURCE =
+  "DSams Oven & Table/src/lib/careers-privacy.ts (sections and status text) and src/app/careers/privacy/page.tsx (page layout).";
+
+/** Where the live notice version for applications is configured in BOMI (must match after you change wording). */
+export const CAREERS_PRIVACY_NOTICE_VERSION_BOMI =
+  "BOMI → Management → Recruitment → Vacancies → Careers website → Applicant privacy notice version. Same field on Storefront → Careers.";

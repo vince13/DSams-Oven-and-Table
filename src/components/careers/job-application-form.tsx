@@ -11,7 +11,6 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { clientServices } from "@/services/client";
-import { CAREERS_PRIVACY_NOTICE_VERSION } from "@/lib/careers-privacy";
 import type { JobPosition } from "@/types/careers";
 import { cn } from "@/lib/utils";
 
@@ -134,9 +133,6 @@ function getFieldErrors(
   }
   if (fields.message.trim().length < 30 || fields.message.trim().length > 3000)
     next.message = "Write 30–3,000 characters about why you would like to join.";
-  if (!fields.consent)
-    next.consent =
-      "Please confirm that you have read the applicant privacy notice and consent to this application being processed.";
   return next;
 }
 
@@ -147,6 +143,7 @@ export function JobApplicationForm({
   unavailable = false,
   intakeUnavailable = false,
   testMode = false,
+  privacyNoticeVersion,
 }: {
   roles: JobPosition[];
   initialRole?: string;
@@ -154,6 +151,7 @@ export function JobApplicationForm({
   unavailable?: boolean;
   intakeUnavailable?: boolean;
   testMode?: boolean;
+  privacyNoticeVersion: string;
 }) {
   const [fields, setFields] = useState<FormFields>({
     roleSlug: readInitialRole(roles, initialRole),
@@ -234,7 +232,7 @@ export function JobApplicationForm({
           portfolioUrl: fields.portfolioUrl.trim() || undefined,
           message: fields.message.trim(),
           consent: fields.consent,
-          privacyNoticeVersion: CAREERS_PRIVACY_NOTICE_VERSION,
+          privacyNoticeVersion,
           testIntake: testMode,
           cv,
         },
@@ -688,13 +686,12 @@ export function JobApplicationForm({
             <div>
               <p className="text-sm font-semibold text-cocoa">Applicant privacy notice</p>
               <p className="mt-1 text-xs leading-5 text-muted">
-                D Sams Oven &amp; Table receives this application and records it in BOMI for
-                authorised recruitment review. CVs are stored privately. The full notice is
-                awaiting owner and legal approval.{" "}
+                D Sams Oven &amp; Table receives this application for authorised recruitment review.
+                CVs are stored privately.{" "}
                 <Link href="/careers/privacy" className="font-semibold text-ember underline-offset-4 hover:underline">
                   Read the applicant privacy notice
-                </Link>
-                .
+                </Link>{" "}
+                (version {privacyNoticeVersion}).
               </p>
             </div>
           </div>
@@ -711,15 +708,10 @@ export function JobApplicationForm({
               className="mt-1 h-4 w-4 shrink-0 accent-ember"
             />
             <span id="consent-help">
-              I have read the applicant privacy notice and consent to D Sams Oven &amp; Table
-              processing this application for recruitment.
+              Optional. I have read the applicant privacy notice and consent to D Sams Oven &amp;
+              Table processing this application for recruitment.
             </span>
           </label>
-          {errors.consent && (
-            <p id="consent-error" className={errorClass}>
-              {errors.consent}
-            </p>
-          )}
         </div>
 
         {submitError && (

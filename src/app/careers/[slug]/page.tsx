@@ -12,6 +12,7 @@ import {
   Sparkles,
   Users,
 } from "lucide-react";
+import { careersPrivacyNoticeVersion } from "@/lib/careers-privacy";
 import { ownerTestCookiePresent } from "@/lib/careers-owner-test";
 import { loadPublishedCareersCatalogue } from "@/services/bomi/careers";
 import { serverServices } from "@/services/server";
@@ -82,7 +83,10 @@ export default async function RolePage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const catalogue = await loadPublishedCareersCatalogue();
+  const [catalogue, privacyNoticeVersion] = await Promise.all([
+    loadPublishedCareersCatalogue(),
+    careersPrivacyNoticeVersion(),
+  ]);
   if (catalogue.status !== "ready") {
     throw new Error(catalogue.message ?? "Published vacancies could not be loaded.");
   }
@@ -468,6 +472,7 @@ export default async function RolePage({
             compact
             intakeUnavailable={!formOpen}
             testMode={testMode}
+            privacyNoticeVersion={privacyNoticeVersion}
           />
         </div>
       </section>
