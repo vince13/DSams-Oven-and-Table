@@ -1,38 +1,13 @@
 import { careersPrivacyNoticeVersion } from "@/lib/careers-privacy";
 import { ownerTestCookiePresent } from "@/lib/careers-owner-test";
+import {
+  CV_MAX_BYTES,
+  CV_REQUIRED_MESSAGE,
+  cvFileNameAllowed,
+  detectCvContentType,
+} from "@/lib/careers-cv";
 import { bomiStorefrontConfigured } from "@/services/bomi/config";
 import { BomiStorefrontError, requestBomiStorefront } from "@/services/bomi/client";
-
-const CV_MAX_BYTES = 5 * 1024 * 1024;
-const CV_TYPES = new Set([
-  "application/pdf",
-  "application/msword",
-  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-]);
-
-function detectCvContentType(bytes: Uint8Array): string | null {
-  if (bytes.length >= 4 && String.fromCharCode(...bytes.subarray(0, 4)) === "%PDF") {
-    return "application/pdf";
-  }
-  if (
-    bytes.length >= 8 &&
-    bytes[0] === 0xd0 &&
-    bytes[1] === 0xcf &&
-    bytes[2] === 0x11 &&
-    bytes[3] === 0xe0
-  ) {
-    return "application/msword";
-  }
-  if (bytes.length >= 4 && bytes[0] === 0x50 && bytes[1] === 0x4b && bytes[2] === 0x03 && bytes[3] === 0x04) {
-    return "application/vnd.openxmlformats-officedocument.wordprocessingml.document";
-  }
-  return null;
-}
-
-function text(form: FormData, key: string): string {
-  const value = form.get(key);
-  return typeof value === "string" ? value.trim() : "";
-}
 
 function publicApplicationFailure(error: BomiStorefrontError): {
   status: number;
@@ -51,6 +26,11 @@ function publicApplicationFailure(error: BomiStorefrontError): {
     };
   }
   return { status: error.status, code: error.code, message: error.message };
+}
+
+function text(form: FormData, key: string): string {
+  const value = form.get(key);
+  return typeof value === "string" ? value.trim() : "";
 }
 
 export async function POST(request: Request) {
@@ -113,36 +93,27 @@ export async function POST(request: Request) {
   }
 
   const cv = form.get("cv");
-  let cvUpload:
-    | { fileName: string; contentType: string; contentBase64: string }
-    | undefined;
-  if (testIntake && (!(cv instanceof File) || cv.size === 0)) {
+  if (!(cv instanceof File) || cv.size === 0) {
+    return Response.json({ code: "cv_required", message: CV_REQUIRED_MESSAGE }, { status: 400 });
+  }
+  if (cv.size > CV_MAX_BYTES || !cvFileNameAllowed(cv.name)) {
+    return Response.json({ code: "cv_invalid", message: CV_REQUIRED_MESSAGE }, { status: 400 });
+  }
+
+  const bytes = new Uint8Array(await cv.arrayBuffer());
+  const detected = detectCvContentType(bytes, cv.name);
+  if (!detected) {
     return Response.json(
-      { code: "cv_invalid", message: "Upload a PDF, DOC or DOCX CV of 5 MB or smaller." },
+      { code: "cv_invalid", message: "The CV file content does not match a PDF, DOC, or DOCX file." },
       { status: 400 },
     );
   }
-  if (cv instanceof File && cv.size > 0) {
-    if (!CV_TYPES.has(cv.type) || cv.size > CV_MAX_BYTES) {
-      return Response.json(
-        { code: "cv_invalid", message: "Upload a PDF, DOC or DOCX CV of 5 MB or smaller." },
-        { status: 400 },
-      );
-    }
-    const bytes = new Uint8Array(await cv.arrayBuffer());
-    const detected = detectCvContentType(bytes);
-    if (!detected || detected !== cv.type) {
-      return Response.json(
-        { code: "cv_invalid", message: "The CV file content does not match the declared type." },
-        { status: 400 },
-      );
-    }
-    cvUpload = {
-      fileName: cv.name.slice(0, 180) || "cv",
-      contentType: cv.type,
-      contentBase64: Buffer.from(bytes).toString("base64"),
-    };
-  }
+
+  const cvUpload = {
+    fileName: cv.name.slice(0, 180) || "cv",
+    contentType: detected,
+    contentBase64: Buffer.from(bytes).toString("base64"),
+  };
 
   try {
     const recorded = await requestBomiStorefront<{
@@ -162,44 +133,42 @@ export async function POST(request: Request) {
     }
 
     let cvStored = false;
-    if (cvUpload) {
-      try {
-        const stored = await requestBomiStorefront<{ stored?: boolean }>(
-          `/api/v1/storefront/recruitment/applications/${recorded.reference}/documents`,
-          {
-            method: "POST",
-            body: cvUpload,
-            timeoutMs: 45_000,
-          },
-        );
-        cvStored = Boolean(stored.stored);
-        if (!cvStored) {
-          return Response.json(
-            {
-              code: "cv_store_failed",
-              message:
-                "The application was recorded, but the CV could not be stored. Retry with the same details so the CV can be attached. Do not submit a second application.",
-              reference: recorded.reference,
-            },
-            { status: 503 },
-          );
-        }
-      } catch (error) {
-        const mapped =
-          error instanceof BomiStorefrontError ? publicApplicationFailure(error) : null;
-        const message =
-          mapped && mapped.status < 500
-            ? mapped.message
-            : "The CV could not be stored privately.";
+    try {
+      const stored = await requestBomiStorefront<{ stored?: boolean }>(
+        `/api/v1/storefront/recruitment/applications/${recorded.reference}/documents`,
+        {
+          method: "POST",
+          body: cvUpload,
+          timeoutMs: 45_000,
+        },
+      );
+      cvStored = Boolean(stored.stored);
+      if (!cvStored) {
         return Response.json(
           {
             code: "cv_store_failed",
-            message: `The application was recorded as ${recorded.reference}, but the CV could not be stored. ${message} Retry the CV without creating a second application.`,
+            message:
+              "The application was recorded, but the CV could not be stored. Retry with the same details so the CV can be attached. Do not submit a second application.",
             reference: recorded.reference,
           },
           { status: 503 },
         );
       }
+    } catch (error) {
+      const mapped =
+        error instanceof BomiStorefrontError ? publicApplicationFailure(error) : null;
+      const message =
+        mapped && mapped.status < 500
+          ? mapped.message
+          : "The CV could not be stored privately.";
+      return Response.json(
+        {
+          code: "cv_store_failed",
+          message: `The application was recorded as ${recorded.reference}, but the CV could not be stored. ${message} Retry the CV without creating a second application.`,
+          reference: recorded.reference,
+        },
+        { status: 503 },
+      );
     }
 
     return Response.json(

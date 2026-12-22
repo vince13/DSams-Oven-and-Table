@@ -42,7 +42,7 @@ export const CAREERS_PRIVACY_NOTICE = {
     },
     {
       title: "Information collected and why it is required",
-      body: "The application form asks for full name, email address, phone number, location, relevant experience, availability, the vacancy applied for, and a short statement of interest. Current or most recent role, a portfolio or CV link, and a CV file may also be provided. These details are required so D Sams can identify the applicant, assess suitability for the selected vacancy, contact the applicant, and keep an auditable record of the application. You may optionally confirm that you have read this notice; applying does not require that checkbox.",
+      body: "The application form asks for full name, email address, phone number, location, relevant experience, availability, the vacancy applied for, a short statement of interest, and a CV file (PDF or Word). Current or most recent role and a portfolio or online CV link may also be provided. These details are required so D Sams can identify the applicant, assess suitability for the selected vacancy, contact the applicant, and keep an auditable record of the application. You may optionally confirm that you have read this notice; applying does not require that checkbox.",
     },
     {
       title: "How CVs and supporting documents are handled",

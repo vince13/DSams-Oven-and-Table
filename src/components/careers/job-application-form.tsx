@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { clientServices } from "@/services/client";
 import type { JobPosition } from "@/types/careers";
+import { CV_REQUIRED_MESSAGE, isClientCvFileAcceptable } from "@/lib/careers-cv";
 import { cn } from "@/lib/utils";
 
 type FormFields = {
@@ -81,12 +82,6 @@ const fieldLabels: Record<FieldName, string> = {
   cv: "CV upload",
 };
 
-const CV_TYPES = [
-  "application/pdf",
-  "application/msword",
-  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-];
-
 function readInitialRole(roles: JobPosition[], initialRole?: string) {
   return roles.some((role) => role.slug === initialRole)
     ? (initialRole as string)
@@ -124,12 +119,12 @@ function getFieldErrors(
       next.portfolioUrl = "Enter a full link beginning with https://";
     }
   }
-  if (testMode && !cv) {
-    next.cv = "Upload a harmless test CV as a PDF, DOC or DOCX file.";
-  } else if (cv) {
-    if (!CV_TYPES.includes(cv.type) || cv.size > 5 * 1024 * 1024) {
-      next.cv = "Upload a PDF, DOC or DOCX CV of 5 MB or smaller.";
-    }
+  if (!cv) {
+    next.cv = testMode
+      ? "Upload a harmless test CV as a PDF, DOC or DOCX file."
+      : CV_REQUIRED_MESSAGE;
+  } else if (!isClientCvFileAcceptable(cv)) {
+    next.cv = CV_REQUIRED_MESSAGE;
   }
   if (fields.message.trim().length < 30 || fields.message.trim().length > 3000)
     next.message = "Write 30–3,000 characters about why you would like to join.";
@@ -354,7 +349,7 @@ export function JobApplicationForm({
               Introduce yourself.
             </h2>
             <p className="mt-2 max-w-xl text-sm leading-6 text-muted">
-              Share your experience, availability and, if you have one, a CV or portfolio link.
+              Share your experience, availability, and upload a CV (PDF or Word) for the role you choose.
             </p>
           </div>
           <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-cocoa/15 bg-white px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.12em] text-muted">
@@ -599,7 +594,7 @@ export function JobApplicationForm({
                 className={inputClass}
               />
               <p id="portfolio-help" className="mt-1.5 text-xs text-muted">
-                Optional. You can also attach a CV below.
+                Optional link to a portfolio or online CV in addition to your file upload.
               </p>
               {errors.portfolioUrl && (
                 <p id="portfolio-error" className={errorClass}>
@@ -609,11 +604,12 @@ export function JobApplicationForm({
             </div>
             <div className="sm:col-span-2">
               <label htmlFor="application-cv" className={labelClass}>
-                CV upload {testMode ? <span className="text-ember">*</span> : null}
+                CV upload <span className="text-ember">*</span>
               </label>
               <input
                 id="application-cv"
                 type="file"
+                required
                 accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
                 onChange={(event) => {
                   setCv(event.target.files?.[0]);
@@ -625,9 +621,9 @@ export function JobApplicationForm({
                 className="mt-2 block w-full text-sm text-cocoa file:mr-4 file:rounded-full file:border-0 file:bg-shell file:px-4 file:py-2 file:text-sm file:font-semibold file:text-cocoa"
               />
               <p id="cv-help" className="mt-1.5 text-xs text-muted">
-                {testMode
-                  ? "Required for this test path. PDF, DOC or DOCX, up to 5 MB. Files are stored privately with the application."
-                  : "Optional. PDF, DOC or DOCX, up to 5 MB. Files are stored privately with the application."}
+                Required for every role. PDF, DOC or DOCX, up to 5 MB. Files are stored privately with
+                the application.
+                {testMode ? " Use a harmless test document only on this owner-test path." : null}
               </p>
               {errors.cv && (
                 <p id="cv-error" className={errorClass}>
