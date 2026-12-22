@@ -5,8 +5,7 @@ import { isAllowedMediaTarget, siteImagePath } from "./images";
 const IMAGE_TYPES = /^(image\/(jpeg|jpg|png|webp|gif|avif)|application\/octet-stream)$/i;
 
 export async function proxyAllowlistedMedia(src: string): Promise<Response> {
-  const config = readBomiStorefrontConfig();
-  if (!config?.mediaBaseUrl || !src) {
+  if (!src) {
     return new Response("Not found", { status: 404 });
   }
   let target: URL;
@@ -16,12 +15,15 @@ export async function proxyAllowlistedMedia(src: string): Promise<Response> {
     return new Response("Not found", { status: 404 });
   }
   const sameSiteImage = siteImagePath(target.toString());
+  const config = readBomiStorefrontConfig();
   const { siteUrl } = resolveSiteEnvironment();
-  if (
-    !sameSiteImage &&
-    !isAllowedMediaTarget(target, [config.mediaBaseUrl, siteUrl.origin])
-  ) {
-    return new Response("Not found", { status: 404 });
+  if (!sameSiteImage) {
+    if (!config?.mediaBaseUrl) {
+      return new Response("Not found", { status: 404 });
+    }
+    if (!isAllowedMediaTarget(target, [config.mediaBaseUrl, siteUrl.origin])) {
+      return new Response("Not found", { status: 404 });
+    }
   }
   const upstream = await fetch(target, {
     cache: "force-cache",
