@@ -145,7 +145,7 @@ export async function SiteFooter() {
             </nav>
             <p>
               {connected
-                ? "Payment is not taken on this website. Online ordering opens when the approved catalogue is published."
+                ? "Payment is not taken on this website. Guest orders and enquiries are received by our team."
                 : "No orders, payments or enquiries are transmitted from this preview."}
             </p>
           </div>

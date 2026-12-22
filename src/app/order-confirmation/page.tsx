@@ -4,8 +4,8 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = {
   ...pageMetadata({
-    title: "Find your local demo",
-    description: "Open a locally saved D Sams demonstration order.",
+    title: "Order confirmation",
+    description: "Open your D Sams guest order confirmation.",
     path: "/order-confirmation",
     noIndex: true,
   }),

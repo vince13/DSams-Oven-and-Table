@@ -194,6 +194,8 @@ export interface CustomOrderEnquiry {
   reference?: string;
   type: EnquiryType;
   customer: Customer;
+  productSlug?: string;
+  optionsText?: string;
   eventDate?: string;
   occasion?: string;
   servings?: string;

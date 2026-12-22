@@ -73,7 +73,9 @@ If someone applies for a published vacancy, the careers website can collect full
 
 Browser storage, cookies and sessions
 
-The website can keep a cart in the browser so items remain after a reload. Demonstration orders and enquiries, where still used, are also kept in the browser and expire after 7 days. After a guest order is placed, the confirmation page can keep the latest order in the browser session, and the website can set a necessary order cookie so the same visitor can reopen that confirmation. The cookie is not used for advertising.
+The website can keep a cart in the browser so items remain after a reload. After a guest order is placed, the confirmation page can keep the latest order in the browser session, and the website can set a necessary order cookie so the same visitor can reopen that confirmation. The cookie is not used for advertising.
+
+Website enquiries (custom cakes, catering and general messages) are submitted through this website and stored securely for D Sams staff to respond. They are not kept only in the browser.
 
 A restricted careers owner-test cookie is used only for the controlled recruitment check. It is not a customer marketing cookie.
 
@@ -95,7 +97,7 @@ Access to BOMI is limited to authorised users. Storefront requests from this web
 
 How long information is kept
 
-A final retention period has not been approved. Until the owner confirms periods, order and customer records will be kept only for as long as needed to fulfil the order, handle a complaint, and keep any records the business later confirms it must keep. Browser cart, enquiry and demonstration records expire after 7 days or when the visitor clears them. Recruitment retention is proposed separately in the careers notice and still needs owner approval.
+A final retention period has not been approved. Until the owner confirms periods, order, enquiry and customer records will be kept only for as long as needed to respond, fulfil the order, handle a complaint, and keep any records the business later confirms it must keep. Browser cart records expire after 7 days or when the visitor clears them. Recruitment retention is proposed separately in the careers notice and still needs owner approval.
 
 Your requests
 
@@ -171,7 +173,7 @@ Custom cakes, celebrations and catering
 
 Custom cakes, celebration cakes made to a brief, bulk bread, events and catering are bespoke work. An enquiry is a request for discussion. It is not a booking.
 
-A bespoke order is confirmed only when D Sams confirms the date, specification, price and any deposit or payment arrangement in writing, including by email or another written message. Website enquiry forms currently save in the visitor’s browser and do not send the request to D Sams. Until that form is connected, customers should call or email using the published contact details.
+A bespoke order is confirmed only when D Sams confirms the date, specification, price and any deposit or payment arrangement in writing, including by email or another written message. Website enquiry forms send your message to D Sams for review; you also receive a reference number on screen. You can still call or email using the published contact details.
 
 Deposits, production scheduling and design approval for bespoke work are commercial rules that still need owner confirmation. They are proposed in the refunds draft and in the owner decision register. They are not in force until approved.
 

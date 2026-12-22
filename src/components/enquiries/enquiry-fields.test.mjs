@@ -1,12 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  emptyEnquiryFields, enquiryMessage, enquiryTypes, getEnquiryPrefill,
+  emptyEnquiryFields, enquiryTypes, getEnquiryPrefill,
   localDateToday, optionPrefill, validateEnquiry,
 } from "./enquiry-fields.ts";
 
 const products = [{ id: "cake-1", slug: "sample-cake", name: "Sample Cake" }];
-const valid = () => ({ ...emptyEnquiryFields(), name: "Sample Guest", phone: "+1 202 555 0100", email: "guest@example.com", message: "A fictional celebration for twenty guests.", demoConsent: true });
+const valid = () => ({ ...emptyEnquiryFields(), name: "Sample Guest", phone: "+1 202 555 0100", email: "guest@example.com", message: "A fictional celebration for twenty guests.", privacyConsent: true });
 const today = "2026-12-01";
 
 test("all six enquiry types validate with fictional details", () => {
@@ -14,7 +14,7 @@ test("all six enquiry types validate with fictional details", () => {
   for (const { value } of enquiryTypes) assert.deepEqual(validateEnquiry({ ...valid(), type: value }, today), {});
 });
 test("blank form provides required-field errors, not optional-field errors", () => {
-  assert.deepEqual(Object.keys(validateEnquiry(emptyEnquiryFields(), today)).sort(), ["demoConsent", "message", "name", "phone"]);
+  assert.deepEqual(Object.keys(validateEnquiry(emptyEnquiryFields(), today)).sort(), ["message", "name", "phone", "privacyConsent"]);
 });
 test("optional email is allowed but malformed email and phone are rejected", () => {
   assert.deepEqual(validateEnquiry({ ...valid(), email: "" }, today), {});
@@ -30,9 +30,9 @@ test("servings must be positive whole numbers with bounded input", () => {
   for (const servings of ["0", "-1", "1.5", "1e3", "100001"]) assert.ok(validateEnquiry({ ...valid(), servings }, today).servings);
   for (const servings of ["", "1", "100000"]) assert.equal(validateEnquiry({ ...valid(), servings }, today).servings, undefined);
 });
-test("length boundaries are enforced and demo consent is mandatory", () => {
-  const errors = validateEnquiry({ ...valid(), name: "a".repeat(101), options: "a".repeat(501), occasion: "a".repeat(101), budget: "a".repeat(101), message: "a".repeat(3001), demoConsent: false }, today);
-  for (const key of ["name", "options", "occasion", "budget", "message", "demoConsent"]) assert.ok(errors[key]);
+test("length boundaries are enforced and privacy consent is mandatory", () => {
+  const errors = validateEnquiry({ ...valid(), name: "a".repeat(101), options: "a".repeat(501), occasion: "a".repeat(101), budget: "a".repeat(101), message: "a".repeat(3001), privacyConsent: false }, today);
+  for (const key of ["name", "options", "occasion", "budget", "message", "privacyConsent"]) assert.ok(errors[key]);
 });
 test("type, product slug/id, repeated query values and structured options prefill", () => {
   for (const product of ["sample-cake", "cake-1"]) {
@@ -41,7 +41,7 @@ test("type, product slug/id, repeated query values and structured options prefil
     assert.equal(initialValues.product, "sample-cake");
     assert.equal(initialValues.options, "Flavour: Vanilla");
     assert.equal(initialValues.name, "");
-    assert.equal(initialValues.demoConsent, false);
+    assert.equal(initialValues.privacyConsent, false);
   }
   assert.equal(optionPrefill(["Vanilla", "Two tiers"]), "Vanilla; Two tiers");
   assert.equal(optionPrefill('{"Size":"Large"}'), "Size: Large");
@@ -54,9 +54,12 @@ test("unknown links get a safe fallback and a clear notice, never customer prefi
   assert.equal(result.initialValues.name, "");
   assert.equal(result.notices.length, 2);
 });
-test("product and options are included in the existing message contract", () => {
-  const message = enquiryMessage({ ...valid(), product: "sample-cake", options: "Vanilla" }, products);
-  assert.match(message, /Product: Sample Cake \(sample-cake\)/);
-  assert.match(message, /Preferred options \(unconfirmed\): Vanilla/);
-  assert.match(message, /A fictional celebration/);
+test("product and options stay as separate fields for submission", () => {
+  const { initialValues } = getEnquiryPrefill(
+    { type: "custom-cake", product: "sample-cake", options: "Vanilla" },
+    products,
+  );
+  assert.equal(initialValues.product, "sample-cake");
+  assert.equal(initialValues.options, "Vanilla");
+  assert.equal(initialValues.message, "");
 });

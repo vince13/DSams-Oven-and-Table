@@ -99,7 +99,7 @@ export default async function HomePage() {
   return (
     <>
     {!snapshot.available ? (
-      <p className="container-page pt-6 text-sm leading-7 text-muted">Online ordering is not open yet. The approved catalogue is unavailable, so sample products are not shown in its place.</p>
+      <p className="container-page pt-6 text-sm leading-7 text-muted">Online ordering is not open yet. The catalogue is temporarily unavailable — please try again later or contact us to enquire.</p>
     ) : null}
       <section className="relative overflow-hidden bg-cream">
         <div
@@ -791,11 +791,16 @@ export default async function HomePage() {
               <span className="flex h-11 w-11 items-center justify-center rounded-full bg-ember text-white">
                 <MapPin aria-hidden className="h-5 w-5" />
               </span>
-              <p className="mt-3 font-display text-xl text-cocoa">Map preview</p>
-              <p className="mt-1 max-w-xs text-xs leading-5 text-muted">
-                {business.locationDisplay}. An exact map pin is still to be
-                confirmed. A live map is not connected yet.
-              </p>
+              <p className="mt-3 font-display text-xl text-cocoa">{connected ? "Our location" : "Find us"}</p>
+              <p className="mt-1 max-w-xs text-xs leading-5 text-muted">{business.locationDisplay}</p>
+              <a
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(business.locationDisplay)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-flex min-h-10 items-center justify-center rounded-full bg-ember px-5 text-xs font-semibold text-white hover:bg-ember-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember"
+              >
+                Open in Google Maps
+              </a>
             </div>
           </div>
         </div>

@@ -45,5 +45,5 @@ export function Totals({ subtotal, charge, label = "Collection / delivery", tota
 }
 
 export function CustomerSummary({ customer, address }: { customer: Customer; address?: Address }) {
-  return <div className="space-y-4 break-words text-sm leading-7"><div><h3 className="mb-1 font-semibold">Guest details</h3><p>{customer.name}</p><p>{customer.phone}</p><p>{customer.email}</p></div>{address && <div><h3 className="mb-1 font-semibold">Demo delivery address</h3><p>{address.line1}</p>{address.line2 && <p>{address.line2}</p>}<p>{[address.area, address.city, address.state].filter(Boolean).join(", ")}</p>{address.landmark && <p>Landmark: {address.landmark}</p>}</div>}</div>;
+  return <div className="space-y-4 break-words text-sm leading-7"><div><h3 className="mb-1 font-semibold">Guest details</h3><p>{customer.name}</p><p>{customer.phone}</p><p>{customer.email}</p></div>{address && <div><h3 className="mb-1 font-semibold">Delivery address</h3><p>{address.line1}</p>{address.line2 && <p>{address.line2}</p>}<p>{[address.area, address.city, address.state].filter(Boolean).join(", ")}</p>{address.landmark && <p>Landmark: {address.landmark}</p>}</div>}</div>;
 }

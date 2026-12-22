@@ -38,7 +38,7 @@ export default async function FullMenuPage() {
       }
     >
       {!snapshot.available ? (
-        <p className="container-page py-16 text-sm leading-7 text-muted">Online ordering is not open yet. The approved catalogue is unavailable, so sample products are not shown in its place.</p>
+        <p className="container-page py-16 text-sm leading-7 text-muted">Online ordering is not open yet. The catalogue is temporarily unavailable — please try again later or contact us to enquire.</p>
       ) : (
         <MenuPage products={products} categories={categories} business={business} />
       )}

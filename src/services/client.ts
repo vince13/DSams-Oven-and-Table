@@ -1,7 +1,7 @@
 import type { ClientServiceContainer } from "@/services/contracts";
 import { websiteCartService } from "@/services/cart";
 import { websiteOrderService } from "@/services/bomi/orders";
-import { demoEnquiryService } from "@/services/demo/enquiries";
+import { websiteEnquiryService } from "@/services/enquiries-client";
 import { websiteCareersService } from "@/services/careers-client";
 
 /**
@@ -11,6 +11,6 @@ import { websiteCareersService } from "@/services/careers-client";
 export const clientServices: ClientServiceContainer = {
   cart: websiteCartService,
   orders: websiteOrderService,
-  enquiries: demoEnquiryService,
+  enquiries: websiteEnquiryService,
   careers: websiteCareersService,
 };

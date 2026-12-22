@@ -88,7 +88,7 @@ export default async function ProductPage({
         <p className="eyebrow text-ember">Catalogue unavailable</p>
         <h1 className="display-title mt-4 text-4xl sm:text-5xl">This product cannot be shown just now.</h1>
         <p className="mx-auto mt-6 max-w-lg text-base leading-8 text-muted">
-          Online ordering is not open yet. The approved catalogue is unavailable, so sample products are not shown and this address has not been replaced with another item.
+          Online ordering is not open yet. The catalogue is temporarily unavailable and this product cannot be shown right now.
         </p>
       </section>
     );

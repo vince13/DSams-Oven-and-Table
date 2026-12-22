@@ -12,8 +12,10 @@ import {
 
 export function EnquiryPrefillClient({
   products,
+  privacyNoticeVersion,
 }: {
   products: EnquiryProduct[];
+  privacyNoticeVersion: string;
 }) {
   const searchParams = useSearchParams();
   const options = searchParams.getAll("options");
@@ -30,6 +32,7 @@ export function EnquiryPrefillClient({
       initialValues={initialValues}
       products={products}
       notices={notices}
+      privacyNoticeVersion={privacyNoticeVersion}
     />
   );
 }

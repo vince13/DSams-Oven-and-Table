@@ -141,7 +141,7 @@ export async function CataloguePage({ collection }: { collection: Collection }) 
       )}
 
       {!snapshot.available ? (
-        <p className="container-page py-8 text-sm leading-7 text-muted">Online ordering is not open yet. The approved catalogue is unavailable, so sample products are not shown in its place.</p>
+        <p className="container-page py-8 text-sm leading-7 text-muted">Online ordering is not open yet. The catalogue is temporarily unavailable — please try again later or contact us to enquire.</p>
       ) : (
         <CatalogueBrowser products={products} categories={categories} showMealPeriods={collection === "restaurant" || collection === "all"} title={content.catalogueTitle} />
       )}

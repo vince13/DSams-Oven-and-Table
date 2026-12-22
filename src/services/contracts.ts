@@ -63,6 +63,7 @@ export interface OrderService {
 export interface CustomerEnquiryService {
   submitEnquiry(
     input: Omit<CustomOrderEnquiry, "id" | "reference" | "createdAt" | "expiresAt">,
+    options?: { idempotencyKey?: string; privacyNoticeVersion?: string },
   ): Promise<Pick<CustomOrderEnquiry, "reference">>;
   countDemonstrationEnquiries?(): Promise<number>;
   getExpiryNotice?(): string | null;

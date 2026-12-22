@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Clock3, Mail, MapPin, Phone } from "lucide-react";
 import { serverServices } from "@/services/server";
+import { ContactLocationAside } from "@/components/enquiries/contact-location-aside";
 import { EnquirySection } from "@/components/enquiries/enquiry-section";
 import { pageMetadata } from "@/lib/seo";
 import { hoursAreConfirmed, loadStorefrontSiteContent } from "@/services/bomi/site-content";
@@ -138,16 +139,19 @@ export default async function ContactPage() {
       </section>
       <section aria-labelledby="contact-enquiry-heading" className="border-t border-line bg-shell/40 py-12 lg:py-16">
         <div className="container-page grid items-start gap-9 lg:grid-cols-[0.72fr_1.5fr] lg:gap-14">
-          <div>
-            <p className="eyebrow text-ember">Send an enquiry</p>
-            <h2 id="contact-enquiry-heading" className="mt-4 font-display text-4xl leading-tight">
-              A question, a cake,
-              <br />a gathering?
-            </h2>
-            <p className="mt-5 text-sm leading-7 text-muted">
-              Use the form for custom cakes, bulk bread, catering, dining questions, events or a general enquiry. You can
-              also call or email us directly using the details above.
-            </p>
+          <div className="space-y-8">
+            <div>
+              <p className="eyebrow text-ember">Send an enquiry</p>
+              <h2 id="contact-enquiry-heading" className="mt-4 font-display text-4xl leading-tight">
+                A question, a cake,
+                <br />a gathering?
+              </h2>
+              <p className="mt-5 text-sm leading-7 text-muted">
+                Use the form for custom cakes, bulk bread, catering, dining questions, events or a general enquiry. You
+                can also call or email us using the contact details here.
+              </p>
+            </div>
+            <ContactLocationAside />
           </div>
           <EnquirySection />
         </div>
