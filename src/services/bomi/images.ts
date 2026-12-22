@@ -1,4 +1,5 @@
 import type { ProductImage } from "../../types";
+import { resolveSiteEnvironment } from "../../lib/site";
 import { websiteIdentityBySlug } from "./website-identity";
 
 export const GENERIC_PRODUCT_IMAGE: ProductImage = {
@@ -6,8 +7,11 @@ export const GENERIC_PRODUCT_IMAGE: ProductImage = {
   alt: "Food from D Sams Oven & Table",
 };
 
-export function siteImagePath(url: string, siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim()): string | null {
-  if (!url || !siteUrl) return null;
+export function siteImagePath(
+  url: string,
+  siteUrl = resolveSiteEnvironment().siteUrl.origin,
+): string | null {
+  if (!url) return null;
   try {
     const target = new URL(url.startsWith("/") ? `${siteUrl.replace(/\/+$/, "")}${url}` : url);
     const site = new URL(siteUrl);

@@ -1,3 +1,4 @@
+import { resolveSiteEnvironment } from "@/lib/site";
 import { readBomiStorefrontConfig } from "./config";
 import { isAllowedMediaTarget, siteImagePath } from "./images";
 
@@ -15,9 +16,10 @@ export async function proxyAllowlistedMedia(src: string): Promise<Response> {
     return new Response("Not found", { status: 404 });
   }
   const sameSiteImage = siteImagePath(target.toString());
+  const { siteUrl } = resolveSiteEnvironment();
   if (
     !sameSiteImage &&
-    !isAllowedMediaTarget(target, [config.mediaBaseUrl, process.env.NEXT_PUBLIC_SITE_URL])
+    !isAllowedMediaTarget(target, [config.mediaBaseUrl, siteUrl.origin])
   ) {
     return new Response("Not found", { status: 404 });
   }
