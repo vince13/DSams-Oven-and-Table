@@ -16,6 +16,7 @@ import { ownerTestCookiePresent } from "@/lib/careers-owner-test";
 import { loadPublishedCareersCatalogue } from "@/services/bomi/careers";
 import { serverServices } from "@/services/server";
 import { JobApplicationForm } from "@/components/careers/job-application-form";
+import { PublishedVacancyBadge } from "@/components/careers/published-vacancy-badge";
 import { JsonLd } from "@/components/seo/json-ld";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema } from "@/lib/structured-data";
@@ -127,8 +128,9 @@ export default async function RolePage({
         <div className="container-page grid gap-10 pb-12 pt-8 sm:pt-10 lg:grid-cols-[1.08fr_0.92fr] lg:items-center lg:gap-16 lg:pb-16">
           <div>
             <div className="flex flex-wrap items-center gap-2">
+              <PublishedVacancyBadge applicationsOpen={formOpen && !testMode} testMode={testMode} />
               <span className="rounded-full bg-ember px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-white">
-                Open role · {role.department}
+                {role.department}
               </span>
               {role.employmentType ? (
                 <span className="rounded-full border border-cocoa/15 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-muted">
@@ -432,7 +434,7 @@ export default async function RolePage({
                     ? testMode
                       ? "This is a controlled owner-test path. Use synthetic details only."
                       : "Your application is received by D Sams for recruitment review."
-                    : "Online applications are temporarily unavailable. This listing is for review only."}
+                    : "This is a published vacancy on the careers site. Online applications are temporarily unavailable — contact D Sams if you need to enquire."}
                 </p>
               </div>
             </div>

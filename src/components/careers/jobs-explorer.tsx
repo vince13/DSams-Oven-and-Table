@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowUpRight, Search } from "lucide-react";
 import type { JobDepartment, JobPosition } from "@/types/careers";
 import { cn } from "@/lib/utils";
+import { PublishedVacancyBadge } from "@/components/careers/published-vacancy-badge";
 
 const departments = ["All roles", "Bakery", "Kitchen", "Front of House", "Operations"] as const;
 type DepartmentFilter = (typeof departments)[number];
@@ -23,9 +24,13 @@ function departmentStyle(department: JobDepartment): string {
 export function JobsExplorer({
   roles,
   unavailable = false,
+  applicationsOpen = false,
+  testMode = false,
 }: {
   roles: JobPosition[];
   unavailable?: boolean;
+  applicationsOpen?: boolean;
+  testMode?: boolean;
 }) {
   const [department, setDepartment] = useState<DepartmentFilter>("All roles");
   const [query, setQuery] = useState("");
@@ -145,6 +150,11 @@ export function JobsExplorer({
               </span>
               <div>
                 <div className="flex flex-wrap items-center gap-2">
+                  <PublishedVacancyBadge
+                    applicationsOpen={applicationsOpen}
+                    testMode={testMode}
+                    className="!px-2.5 !py-1 !text-[9px]"
+                  />
                   <span
                     className={cn(
                       "rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em]",

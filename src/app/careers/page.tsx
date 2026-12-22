@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { serverServices } from "@/services/server";
 import { JobsExplorer } from "@/components/careers/jobs-explorer";
+import { PublishedVacancyBadge } from "@/components/careers/published-vacancy-badge";
 import { JobApplicationForm } from "@/components/careers/job-application-form";
 import { pageMetadata } from "@/lib/seo";
 
@@ -273,10 +274,15 @@ export default async function CareersPage() {
               <h2 className="display-title mt-3 text-4xl text-cocoa sm:text-5xl">
                 Find your place at the table.
               </h2>
-              <p className="mt-4 text-base leading-7 text-muted">
-                Every role includes a full description, responsibilities and
-                requirements. Choose one to read the full listing.
+              <div className="mt-4 flex flex-wrap items-center gap-3">
+              {hiringOpen ? (
+                <PublishedVacancyBadge applicationsOpen={applicationsOpen} />
+              ) : null}
+              <p className="max-w-xl text-base leading-7 text-muted">
+                Every role includes a full description, responsibilities and requirements. Choose one
+                to read the full listing.
               </p>
+            </div>
             </div>
             <p className="max-w-xs text-xs leading-5 text-muted sm:pb-2 sm:text-right">
               {catalogue.message ??
@@ -285,7 +291,11 @@ export default async function CareersPage() {
           </div>
 
           <div className="mt-9">
-            <JobsExplorer roles={roles} unavailable={vacanciesUnavailable} />
+            <JobsExplorer
+              roles={roles}
+              unavailable={vacanciesUnavailable}
+              applicationsOpen={applicationsOpen}
+            />
           </div>
         </div>
       </section>
