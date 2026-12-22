@@ -6,8 +6,24 @@ export const GENERIC_PRODUCT_IMAGE: ProductImage = {
   alt: "Food from D Sams Oven & Table",
 };
 
+export function siteImagePath(url: string, siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim()): string | null {
+  if (!url || !siteUrl) return null;
+  try {
+    const target = new URL(url.startsWith("/") ? `${siteUrl.replace(/\/+$/, "")}${url}` : url);
+    const site = new URL(siteUrl);
+    if (target.origin === site.origin && target.pathname.startsWith("/images/")) {
+      return target.pathname;
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
 export function proxiedMediaUrl(url: string): string {
   if (url.startsWith("/images/") || url.startsWith("/api/storefront/media/")) return url;
+  const localPath = siteImagePath(url);
+  if (localPath) return localPath;
   return `/api/storefront/media/${Buffer.from(url, "utf8").toString("base64url")}`;
 }
 

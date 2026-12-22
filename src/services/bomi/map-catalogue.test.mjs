@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { mapBomiCatalogue, mapBomiProduct } from "./map-catalogue.ts";
+import { proxiedMediaUrl } from "./images.ts";
 import { signStorefrontRequest } from "./sign.ts";
 import { bomiStorefrontConfigured } from "./config.ts";
 
@@ -70,6 +71,47 @@ test("maps multiple variants to a required website option", () => {
   assert.equal(mapped.products[0]?.variations?.[0]?.options[1]?.priceDelta, 50000);
   assert.equal(mapped.categories[0]?.id, "rice");
   assert.equal(mapped.products[0]?.image.src, "/images/jollof-rice.jpg");
+});
+
+test("serves existing website photographs from /images without the media proxy", () => {
+  const previous = process.env.NEXT_PUBLIC_SITE_URL;
+  process.env.NEXT_PUBLIC_SITE_URL = "https://dsamsovenandtable.com";
+  try {
+    assert.equal(
+      proxiedMediaUrl("https://dsamsovenandtable.com/images/milk-bread.jpg"),
+      "/images/milk-bread.jpg",
+    );
+    const product = mapBomiProduct({
+      id: "11111111-1111-4111-8111-111111111111",
+      slug: "weekend-bread-box",
+      name: "Weekend Bread Box",
+      description: "Bread",
+      productType: "goods",
+      attributes: { kind: "bread" },
+      categorySlug: "bread",
+      categoryName: "Bread",
+      variants: [
+        {
+          id: "22222222-2222-4222-8222-222222222222",
+          sku: "BRD-1",
+          name: "Standard",
+          optionValues: {},
+          amountMinor: 150000,
+          availabilityStatus: "in_stock",
+        },
+      ],
+      media: [
+        {
+          url: "https://dsamsovenandtable.com/images/milk-bread.jpg",
+          altText: "Bread box",
+        },
+      ],
+    });
+    assert.equal(product?.image.src, "/images/milk-bread.jpg");
+  } finally {
+    if (previous === undefined) delete process.env.NEXT_PUBLIC_SITE_URL;
+    else process.env.NEXT_PUBLIC_SITE_URL = previous;
+  }
 });
 
 test("signs storefront requests without exposing the secret in headers", () => {

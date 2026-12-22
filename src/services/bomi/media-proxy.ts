@@ -1,5 +1,5 @@
 import { readBomiStorefrontConfig } from "./config";
-import { isAllowedMediaTarget } from "./images";
+import { isAllowedMediaTarget, siteImagePath } from "./images";
 
 const IMAGE_TYPES = /^(image\/(jpeg|jpg|png|webp|gif|avif)|application\/octet-stream)$/i;
 
@@ -14,7 +14,11 @@ export async function proxyAllowlistedMedia(src: string): Promise<Response> {
   } catch {
     return new Response("Not found", { status: 404 });
   }
-  if (!isAllowedMediaTarget(target, [config.mediaBaseUrl])) {
+  const sameSiteImage = siteImagePath(target.toString());
+  if (
+    !sameSiteImage &&
+    !isAllowedMediaTarget(target, [config.mediaBaseUrl, process.env.NEXT_PUBLIC_SITE_URL])
+  ) {
     return new Response("Not found", { status: 404 });
   }
   const upstream = await fetch(target, {
