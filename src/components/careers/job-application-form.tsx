@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -94,6 +94,52 @@ function readInitialRole(roles: JobPosition[], initialRole?: string) {
     : "";
 }
 
+function getFieldErrors(
+  fields: FormFields,
+  roles: JobPosition[],
+  cv: File | undefined,
+  testMode: boolean,
+): FieldErrors {
+  const next: FieldErrors = {};
+  const selectedRole = roles.find((role) => role.slug === fields.roleSlug);
+  if (!fields.roleSlug || !selectedRole) next.roleSlug = "Choose the role you are applying for.";
+  if (fields.fullName.trim().length < 2 || fields.fullName.trim().length > 100)
+    next.fullName = "Enter your full name.";
+  if (
+    fields.email.trim().length > 254 ||
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email.trim())
+  )
+    next.email = "Enter a valid email address.";
+  const phoneDigits = fields.phone.replace(/\D/g, "");
+  if (!/^[+\d\s().-]+$/.test(fields.phone.trim()) || phoneDigits.length < 7 || phoneDigits.length > 15)
+    next.phone = "Enter a phone number with 7–15 digits.";
+  if (fields.location.trim().length < 2 || fields.location.trim().length > 120)
+    next.location = "Tell us where you are based.";
+  if (!fields.experience) next.experience = "Select your relevant experience.";
+  if (!fields.availability) next.availability = "Select your availability.";
+  if (fields.portfolioUrl.trim()) {
+    try {
+      const url = new URL(fields.portfolioUrl.trim());
+      if (!["http:", "https:"].includes(url.protocol)) throw new Error("Invalid protocol");
+    } catch {
+      next.portfolioUrl = "Enter a full link beginning with https://";
+    }
+  }
+  if (testMode && !cv) {
+    next.cv = "Upload a harmless test CV as a PDF, DOC or DOCX file.";
+  } else if (cv) {
+    if (!CV_TYPES.includes(cv.type) || cv.size > 5 * 1024 * 1024) {
+      next.cv = "Upload a PDF, DOC or DOCX CV of 5 MB or smaller.";
+    }
+  }
+  if (fields.message.trim().length < 30 || fields.message.trim().length > 3000)
+    next.message = "Write 30–3,000 characters about why you would like to join.";
+  if (!fields.consent)
+    next.consent =
+      "Please confirm that you have read the applicant privacy notice and consent to this application being processed.";
+  return next;
+}
+
 export function JobApplicationForm({
   roles,
   initialRole,
@@ -145,6 +191,10 @@ export function JobApplicationForm({
   }, [submitError]);
 
   const selectedRole = roles.find((role) => role.slug === fields.roleSlug);
+  const canSubmit = useMemo(
+    () => Object.keys(getFieldErrors(fields, roles, cv, testMode)).length === 0,
+    [fields, roles, cv, testMode],
+  );
 
   function updateField<K extends keyof FormFields>(name: K, value: FormFields[K]) {
     setFields((current) => ({ ...current, [name]: value }));
@@ -152,50 +202,11 @@ export function JobApplicationForm({
     setSubmitError("");
   }
 
-  function validate(): FieldErrors {
-    const next: FieldErrors = {};
-    if (!fields.roleSlug || !selectedRole) next.roleSlug = "Choose the role you are applying for.";
-    if (fields.fullName.trim().length < 2 || fields.fullName.trim().length > 100)
-      next.fullName = "Enter your full name.";
-    if (
-      fields.email.trim().length > 254 ||
-      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email.trim())
-    )
-      next.email = "Enter a valid email address.";
-    const phoneDigits = fields.phone.replace(/\D/g, "");
-    if (!/^[+\d\s().-]+$/.test(fields.phone.trim()) || phoneDigits.length < 7 || phoneDigits.length > 15)
-      next.phone = "Enter a phone number with 7–15 digits.";
-    if (fields.location.trim().length < 2 || fields.location.trim().length > 120)
-      next.location = "Tell us where you are based.";
-    if (!fields.experience) next.experience = "Select your relevant experience.";
-    if (!fields.availability) next.availability = "Select your availability.";
-    if (fields.portfolioUrl.trim()) {
-      try {
-        const url = new URL(fields.portfolioUrl.trim());
-        if (!["http:", "https:"].includes(url.protocol)) throw new Error("Invalid protocol");
-      } catch {
-        next.portfolioUrl = "Enter a full link beginning with https://";
-      }
-    }
-    if (testMode && !cv) {
-      next.cv = "Upload a harmless test CV as a PDF, DOC or DOCX file.";
-    } else if (cv) {
-      if (!CV_TYPES.includes(cv.type) || cv.size > 5 * 1024 * 1024) {
-        next.cv = "Upload a PDF, DOC or DOCX CV of 5 MB or smaller.";
-      }
-    }
-    if (fields.message.trim().length < 30 || fields.message.trim().length > 3000)
-      next.message = "Write 30–3,000 characters about why you would like to join.";
-    if (!fields.consent)
-      next.consent = "Please confirm that you have read the applicant privacy notice and consent to this application being processed.";
-    return next;
-  }
-
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (submittingRef.current) return;
+    if (submittingRef.current || !canSubmit) return;
     setSubmitError("");
-    const validation = validate();
+    const validation = getFieldErrors(fields, roles, cv, testMode);
     setErrors(validation);
 
     if (Object.keys(validation).length > 0) {
@@ -729,8 +740,16 @@ export function JobApplicationForm({
           </p>
           <button
             type="submit"
-            disabled={submitting}
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-ember px-7 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(150,60,36,0.18)] transition-all hover:bg-ember-dark disabled:cursor-wait disabled:opacity-70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember active:scale-[0.98]"
+            disabled={submitting || !canSubmit}
+            aria-disabled={submitting || !canSubmit}
+            className={cn(
+              "inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-7 text-sm font-semibold text-white transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember active:scale-[0.98]",
+              submitting
+                ? "cursor-wait bg-ember/70 shadow-none"
+                : canSubmit
+                  ? "bg-ember shadow-[0_8px_24px_rgba(150,60,36,0.18)] hover:bg-ember-dark"
+                  : "cursor-not-allowed bg-cocoa/20 text-white/75 shadow-none hover:bg-cocoa/20",
+            )}
           >
             {submitting ? "Submitting application…" : "Submit application"}
             {!submitting && <Send aria-hidden className="h-4 w-4" />}
