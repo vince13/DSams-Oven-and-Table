@@ -154,7 +154,7 @@ export default async function RolePage({
                   ? testMode
                     ? "Submit a test application"
                     : "Apply for this role"
-                  : "Applications temporarily unavailable"}
+                  : "View application details"}
                 <ArrowRight aria-hidden className="h-4 w-4" />
               </Link>
               <Link
@@ -426,7 +426,7 @@ export default async function RolePage({
                   ? testMode
                     ? "Submit a test application"
                     : "Apply for this role"
-                  : "Applications temporarily unavailable"}
+                  : "View application details"}
                   <ArrowRight aria-hidden className="h-4 w-4" />
                 </Link>
                 <p className="mt-3 text-center text-[11px] text-muted">
