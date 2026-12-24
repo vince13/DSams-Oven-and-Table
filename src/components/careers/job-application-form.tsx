@@ -259,7 +259,7 @@ export function JobApplicationForm({
           {unavailable
             ? "Published vacancies could not be loaded, so applications cannot be submitted."
             : intakeUnavailable
-              ? "These are published vacancies on the careers site. Online applications are temporarily unavailable — no application will be recorded until intake is enabled."
+              ? "These are published vacancies on the careers site. Online applications are temporarily unavailable – no application will be recorded until intake is enabled."
               : "There are currently no published vacancies, so applications cannot be submitted."}
         </p>
       </div>
