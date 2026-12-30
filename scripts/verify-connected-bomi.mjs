@@ -41,6 +41,7 @@ const { diagnoseStorefrontConnection, resetStorefrontStatusCache } = await impor
 );
 const { normalizeBomiMediaUrl } = await import("../src/services/bomi/images.ts");
 const { bomiStorefrontConfigured } = await import("../src/services/bomi/config.ts");
+const { productsForCollection } = await import("../src/lib/catalogue-collections.ts");
 
 assert.equal(bomiStorefrontConfigured(), true);
 
@@ -102,8 +103,24 @@ if (relative.startsWith("http")) {
   assert.match(relative, /^https?:\/\//);
 }
 
+const collectionCounts = {
+  restaurant: productsForCollection("restaurant", live.mapped.products).length,
+  bakery: productsForCollection("bakery", live.mapped.products).length,
+  bread: productsForCollection("bread", live.mapped.products).length,
+  cakes: productsForCollection("cakes", live.mapped.products).length,
+};
+for (const [key, count] of Object.entries(collectionCounts)) {
+  assert.ok(count > 0, `expected at least one product on ${key}`);
+}
+if (collectionCounts.bakery <= 1) {
+  throw new Error(
+    `bakery collection has only ${collectionCounts.bakery} products; mapping regression suspected`,
+  );
+}
+
 console.log("Connected BOMI verification passed.", {
   products: live.mapped.products.length,
+  collectionCounts,
   catalogueHealth: status.catalogueHealth,
   browseMode: browse.mode,
   latencyMs: live.latencyMs,

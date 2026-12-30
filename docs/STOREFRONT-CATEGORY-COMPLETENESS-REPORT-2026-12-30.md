@@ -53,7 +53,8 @@ Default API `limit` is `50` when omitted; D Sams client requests `limit=100` and
 
 | File | Change |
 |------|--------|
-| `src/services/bomi/map-catalogue.ts` | `kindFromCatalogueProduct()` uses `getCategory(categorySlug)` for `menu_item` rows |
+| `src/services/bomi/map-catalogue.ts` | `kindFromCatalogueProduct()` uses `productKindForCategorySlug()` for `menu_item` rows |
+| `src/services/bomi/category-slug-kind.ts` | Commerce slug → website kind map (aligned with BOMI category slugs) |
 | `src/lib/catalogue-collections.ts` | Shared collection filter |
 | `src/components/catalogue/catalogue-page.tsx` | Use shared filter; remove duplicate menu merge |
 | Tests | `map-catalogue.test.mjs`, `catalogue-collections.test.mjs` |
@@ -66,15 +67,16 @@ Changes are **local in `DSams Oven & Table/`** only. **No commit, push, or deplo
 
 ## 9. Automated tests
 
-- `npm test` — unit tests including new mapping/collection cases (run locally before release).
+- `npm test` — **86/86 passing** (30 Dec 2026), including `map-catalogue`, `category-slug-kind`, `catalogue-collections`, resilience and transition.
+- `RUN_CONNECTED_BOMI=1 npm run test:connected-bomi` — **passed**; **35** mapped products; collection counts **restaurant 18, bakery 17, bread 7, cakes 10**; asserts bakery > 1 (regression guard).
 
 ## 10. Connected BOMI verification
 
-Live fetch 30 Dec 2026: **35** products; post-fix simulated collection counts above.
+Live fetch 30 Dec 2026: **35** published products on storefront API; mapper + `productsForCollection` yields counts above. No BOMI catalogue data changes required.
 
 ## 11. Playwright
 
-Not re-run against production in this pass. Use existing `tests/pages.spec.ts` + `RUN_CONNECTED_BOMI=1 npm run test:connected-bomi` after deploy.
+Default `npm run test:e2e` uses **demo catalogue** (`STOREFRONT_QA_DEMO=1`, BOMI env stripped) to preserve deterministic CI. **Production-connected** browser proof is **`RUN_CONNECTED_BOMI=1 npm run test:connected-bomi`** plus post-deploy smoke on the four public URLs. Re-run `npm run test:e2e` before D Sams release for layout regressions (demo data).
 
 ## 12. Before / after counts (rendered)
 
@@ -89,11 +91,14 @@ Not re-run against production in this pass. Use existing `tests/pages.spec.ts` +
 
 Products **unpublished** or **without variants** remain off the site (mapper returns null). None in current catalogue.
 
-## 14. Remaining issues
+## 14. Remaining issues / release blockers
 
-- Deploy D Sams frontend with mapping fix to production for customer-visible correction.
-- Playwright evidence on live host after deploy.
-- `attributes.kind` in BOMI optional for operator clarity.
+| Item | Status |
+|------|--------|
+| Deploy D Sams frontend (mapping + collections) to production | **Release blocker** — owner approval required; not committed |
+| Playwright on production host with live catalogue | Post-deploy verification |
+| `attributes.kind` in BOMI | Optional operator clarity |
+| BOMI platform change | **None required** for this defect |
 
 ## 15. Deployment
 
