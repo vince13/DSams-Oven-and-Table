@@ -63,7 +63,7 @@ Default API `limit` is `50` when omitted; D Sams client requests `limit=100` and
 
 ## 8. Repository / commit status
 
-Changes are **local in `DSams Oven & Table/`** only. **No commit, push, or deploy** per change control.
+Shipped in commit **`c7b5256`** on `DSams-Oven-and-Table` `main` (30 Dec 2026). Parent **`BOMI/`** unchanged except untracked `DSams Oven & Table/`.
 
 ## 9. Automated tests
 
