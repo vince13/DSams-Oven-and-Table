@@ -16,8 +16,9 @@ Technical acceptance is not permission to deploy.
 | `cfaf98d` / `bb7eec5` | Credential guidance and acceptance report |
 | `1277696` | Full demo E2E close-out |
 | `07f5c35` | Close-out commit SHA in acceptance documentation |
+| `2012574` | Connected BOMI acceptance evidence and honest connected-mode catalogue copy |
 
-Working tree after this verification also contains uncommitted connected-mode copy corrections and updated evidence docs. `.env.local` is gitignored and must stay uncommitted.
+`.env.local` is gitignored and must stay uncommitted.
 
 See `docs/ACCEPTANCE-REPORT.md` for the full evidence trail.
 
@@ -80,7 +81,7 @@ Do not execute this list until the owner explicitly authorizes push and deploy.
 ## Rollback
 
 1. Redeploy the previous Vercel production release. Keep host env vars unchanged unless the rollback is credential-related.
-2. Or redeploy the prior D Sams Git commit from `DSams-Oven-and-Table`. The pre-release baseline on this branch is `07f5c35`.
+2. Or redeploy the prior D Sams Git commit from `DSams-Oven-and-Table`. The pre-release baseline on this branch is `07f5c35`. The connected-acceptance implementation commit is `2012574`.
 3. If BOMI is down after a bad catalogue deploy: connected mode shows **unavailable** browse, with no demo substitution, until BOMI recovers, or **degraded** browse if a same-process snapshot exists.
 4. Do not rotate or reprint the signing secret as part of rollback unless the owner separately authorizes a credential change.
 

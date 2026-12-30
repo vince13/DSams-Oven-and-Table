@@ -20,8 +20,9 @@ This report records evidence. Technical acceptance is not permission to deploy. 
 | `bb7eec5` | Acceptance report commit list |
 | `1277696` | Full E2E evidence, remaining test corrections, documentation |
 | `07f5c35` | Close-out commit SHA in acceptance documentation |
+| `2012574` | Connected BOMI acceptance evidence and honest connected-mode catalogue copy |
 
-Uncommitted working-tree corrections from this verification (not yet committed): connected-mode catalogue and product-purchase copy, plus this evidence update. `.env.local` remains gitignored.
+`.env.local` remains gitignored and is not part of this commit.
 
 ## WP01 — Existing connection
 
