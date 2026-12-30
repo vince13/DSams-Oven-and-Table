@@ -10,19 +10,22 @@
 | Classification mapping commit | `c7b5256` — Resolve owner-approved copy and catalogue collection mapping |
 | Release verification commit | `68b07b9` — Add connected BOMI collection count checks for category release |
 | Documentation commit | `ca87bcb` — Note category report shipped in c7b5256 |
-| **Remote HEAD** | `ca87bcb6cb9aefa575eb36f90d1520a28b72edd4` |
+| Release report commit | `ae8ffd3` — Document authorised production release for category visibility fix |
+| **Remote HEAD** | `ae8ffd3f8b7ca8bddbc0449559cf38f47b4a59e4` |
 | Remote | `https://github.com/vince13/DSams-Oven-and-Table.git` (`main`) |
-| Push | Confirmed (`main` up to date with `origin/main`) |
+| Push | Confirmed (`ca87bcb..ae8ffd3` on `origin/main`) |
 
 ## 2. Vercel production
 
 | Item | Value |
 |------|--------|
-| Deployment ID | `dpl_A4Kuzf1Kj1oAw29eYjBMRTmFQKHW` |
+| Deployment ID (authorised CLI) | `dpl_A4Kuzf1Kj1oAw29eYjBMRTmFQKHW` |
+| Deployment ID (current prod alias) | `dpl_GLzSmxA4EdnZUxneCCRiCyRBiDdp` (Git `main` after `ae8ffd3` push) |
 | Status | **Ready** (production) |
 | Alias | https://dsamsovenandtable.com |
-| Inspector | https://vercel.com/vincents-projects-634c172c/d-sams-oven-and-table/A4Kuzf1Kj1oAw29eYjBMRTmFQKHW |
-| Method | `npx vercel deploy --prod` (CLI upload of reviewed working tree) |
+| Inspector | https://vercel.com/vincents-projects-634c172c/d-sams-oven-and-table/GLzSmxA4EdnZUxneCCRiCyRBiDdp |
+| Method | `npx vercel deploy --prod`, then Vercel Git auto-deploy on `main` |
+| Deployed application commits | Category fix in `c7b5256`; prod build tracks `main` at `ae8ffd3` (docs-only delta after fix) |
 
 ## 3. Preflight (pre-commit)
 
