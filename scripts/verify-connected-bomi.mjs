@@ -6,7 +6,9 @@
  */
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
-import { loadEnvConfig } from "@next/env";
+import nextEnv from "@next/env";
+
+const { loadEnvConfig } = nextEnv;
 
 const projectDir = fileURLToPath(new URL("..", import.meta.url));
 loadEnvConfig(projectDir);
