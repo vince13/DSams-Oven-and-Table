@@ -1,0 +1,592 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: navigation-header.spec.ts >> primary shopping destinations are discoverable in mobile navigation
+- Location: tests/navigation-header.spec.ts:3:1
+
+# Error details
+
+```
+Test timeout of 120000ms exceeded.
+```
+
+```
+Error: locator.click: Test timeout of 120000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: 'Open navigation menu' })
+
+```
+
+# Page snapshot
+
+```yaml
+- generic [active] [ref=e1]:
+  - link "Skip to main content" [ref=e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - generic [ref=e3]:
+    - banner [ref=e4]:
+      - generic [ref=e6]:
+        - paragraph [ref=e7]: Frontend demonstration · Sample menu, pricing and ordering
+        - generic [ref=e8]: Demo experience
+      - generic [ref=e10]:
+        - link "D Sams Oven and Table home" [ref=e11] [cursor=pointer]:
+          - /url: /
+          - img "D Sams Oven & Table" [ref=e12]
+        - navigation "Main navigation" [ref=e13]:
+          - link "Restaurant" [ref=e14] [cursor=pointer]:
+            - /url: /restaurant
+          - link "Bakery" [ref=e15] [cursor=pointer]:
+            - /url: /bakery
+          - link "Bread shop" [ref=e16] [cursor=pointer]:
+            - /url: /bread
+          - link "Cakes & pastries" [ref=e17] [cursor=pointer]:
+            - /url: /cakes
+          - link "Shop all" [ref=e18] [cursor=pointer]:
+            - /url: /products
+          - link "Our story" [ref=e19] [cursor=pointer]:
+            - /url: /about
+          - link "Contact" [ref=e20] [cursor=pointer]:
+            - /url: /contact
+          - button "More" [ref=e22]
+        - link "Shopping cart with 0 items" [ref=e26] [cursor=pointer]:
+          - /url: /cart
+    - main [ref=e30]:
+      - generic [ref=e33]:
+        - generic [ref=e34]:
+          - paragraph [ref=e35]: Bakery · Restaurant · Celebrations
+          - heading [level=1] [ref=e37]:
+            - text: The oven is on.The table is
+            - emphasis [ref=e38]: ready.
+          - paragraph [ref=e39]: Fresh bread, beautiful cakes and generous food—made under one roof, with the warmth that belongs at a shared table.
+          - generic [ref=e40]:
+            - link "Explore the menu" [ref=e41] [cursor=pointer]:
+              - /url: /restaurant
+            - link "Shop fresh bread" [ref=e44] [cursor=pointer]:
+              - /url: /bread
+          - generic [ref=e45]:
+            - generic [ref=e46]: Baked fresh
+            - generic [ref=e49]: Made to order
+            - generic [ref=e52]: Collection & delivery
+        - generic [ref=e55]:
+          - img "Three rustic seeded loaves of bread resting on a dark bakery table" [ref=e57]
+          - generic [ref=e59]:
+            - img "Fresh cinnamon rolls" [ref=e61]
+            - generic [ref=e62]:
+              - paragraph [ref=e63]: Fresh from the oven
+              - paragraph [ref=e64]: Something warm is waiting
+            - link "Browse fresh bakery items" [ref=e65] [cursor=pointer]:
+              - /url: /bread
+          - generic [ref=e69]: Good foodwarm moments
+      - generic [ref=e82]:
+        - paragraph [ref=e83]: One kitchen. Three ways to gather.
+        - generic [ref=e84]:
+          - link "Restaurant" [ref=e85] [cursor=pointer]:
+            - /url: /restaurant
+          - link "Bakery" [ref=e93] [cursor=pointer]:
+            - /url: /bread
+          - link "Cakes" [ref=e105] [cursor=pointer]:
+            - /url: /cakes
+          - link "Custom orders" [ref=e111] [cursor=pointer]:
+            - /url: /enquiries?type=custom-cake
+      - generic [ref=e117]:
+        - generic [ref=e118]:
+          - generic [ref=e119]:
+            - paragraph [ref=e120]: Explore D Sams
+            - heading [level=2] [ref=e121]:
+              - text: One address. Every kind of
+              - emphasis [ref=e122]: good.
+            - paragraph [ref=e123]: Start with the table, the bread or the cake. Every path leads to something made with care.
+          - link "Meet D Sams" [ref=e125] [cursor=pointer]:
+            - /url: /about
+        - generic [ref=e129]:
+          - link [ref=e130] [cursor=pointer]:
+            - /url: /restaurant
+            - img "A colourful plate of jollof rice" [ref=e132]
+            - generic [ref=e134]:
+              - generic [ref=e135]: Dine · collect · delivery
+              - heading "The Restaurant" [level=3] [ref=e141]
+              - paragraph [ref=e142]: Comforting plates, generous portions and familiar flavours.
+              - generic [ref=e143]: Step inside
+          - link [ref=e147] [cursor=pointer]:
+            - /url: /bread
+            - img "Rustic seeded bread loaves with wheat stalks" [ref=e149]
+            - generic [ref=e151]:
+              - generic [ref=e152]: Fresh from the oven
+              - heading "The Bread Shop" [level=3] [ref=e162]
+              - paragraph [ref=e163]: Everyday loaves, slow-proved specialities and morning bakes.
+              - generic [ref=e164]: Step inside
+          - link [ref=e168] [cursor=pointer]:
+            - /url: /cakes
+            - img "A light strawberry cake with cream and fresh fruit" [ref=e170]
+            - generic [ref=e172]:
+              - generic [ref=e173]: Made for your moment
+              - heading "Cakes & Pastries" [level=3] [ref=e177]
+              - paragraph [ref=e178]: Something beautiful for a birthday, a thank-you or Tuesday.
+              - generic [ref=e179]: Step inside
+      - generic [ref=e184]:
+        - generic [ref=e185]:
+          - generic [ref=e186]:
+            - paragraph [ref=e187]: Everyone's favourites
+            - heading "The ones people come back for." [level=2] [ref=e188]
+            - paragraph [ref=e189]: A small taste of the most-loved sample dishes and bakes across the business.
+          - link "Browse the menu" [ref=e191] [cursor=pointer]:
+            - /url: /restaurant
+        - generic [ref=e194]:
+          - article [ref=e195]:
+            - generic [ref=e196]:
+              - link [aria-hidden] [ref=e197] [cursor=pointer]:
+                - /url: /products/party-jollof-rice
+              - generic [ref=e199]:
+                - generic [ref=e200]: Bestseller
+                - generic [ref=e201]: Available
+            - generic [ref=e202]:
+              - generic [ref=e203]:
+                - generic [ref=e204]: Restaurant
+                - generic [ref=e206]: Rice dishes
+              - heading [level=3] [ref=e207]:
+                - link "Party Jollof Rice" [ref=e208] [cursor=pointer]:
+                  - /url: /products/party-jollof-rice
+              - paragraph [ref=e209]: Smoky tomato rice with your choice of protein.
+              - generic [ref=e210]:
+                - generic [ref=e211]:
+                  - generic [ref=e212]:
+                    - paragraph [ref=e213]: From
+                    - paragraph [ref=e214]: ₦8,000
+                  - link "Choose options for Party Jollof Rice" [ref=e215] [cursor=pointer]:
+                    - /url: /products/party-jollof-rice
+                    - text: Choose
+                - paragraph [ref=e218]: Made to order
+          - article [ref=e222]:
+            - generic [ref=e223]:
+              - link [aria-hidden] [ref=e224] [cursor=pointer]:
+                - /url: /products/efo-riro-and-pounded-yam
+              - generic [ref=e226]:
+                - generic [ref=e227]: Bestseller
+                - generic [ref=e228]: Available
+            - generic [ref=e229]:
+              - generic [ref=e230]:
+                - generic [ref=e231]: Restaurant
+                - generic [ref=e233]: Soups & local dishes
+              - heading [level=3] [ref=e234]:
+                - link "Roasted Tomato Soup" [ref=e235] [cursor=pointer]:
+                  - /url: /products/efo-riro-and-pounded-yam
+              - paragraph [ref=e236]: A bright tomato soup bowl with a green garnish.
+              - generic [ref=e237]:
+                - generic [ref=e238]:
+                  - generic [ref=e239]:
+                    - paragraph [ref=e240]: Price
+                    - paragraph [ref=e241]: ₦7,500
+                  - button "Add Roasted Tomato Soup to order" [ref=e242]: Add
+                - paragraph [ref=e244]: Freshly prepared
+          - article [ref=e248]:
+            - generic [ref=e249]:
+              - link [aria-hidden] [ref=e250] [cursor=pointer]:
+                - /url: /products/classic-sandwich-loaf
+              - generic [ref=e252]:
+                - generic [ref=e253]: Bestseller
+                - generic [ref=e254]: Available
+            - generic [ref=e255]:
+              - generic [ref=e256]:
+                - generic [ref=e257]: Bakery
+                - generic [ref=e259]: Everyday loaves
+              - heading [level=3] [ref=e260]:
+                - link "Classic Sandwich Loaf" [ref=e261] [cursor=pointer]:
+                  - /url: /products/classic-sandwich-loaf
+              - paragraph [ref=e262]: A sliced white loaf for sandwiches and toast.
+              - generic [ref=e263]:
+                - generic [ref=e264]:
+                  - generic [ref=e265]:
+                    - paragraph [ref=e266]: From
+                    - paragraph [ref=e267]: ₦2,500
+                  - link "Choose options for Classic Sandwich Loaf" [ref=e268] [cursor=pointer]:
+                    - /url: /products/classic-sandwich-loaf
+                    - text: Choose
+                - paragraph [ref=e271]: Baked fresh daily
+          - article [ref=e275]:
+            - generic [ref=e276]:
+              - link [aria-hidden] [ref=e277] [cursor=pointer]:
+                - /url: /products/weekend-bread-box
+              - generic [ref=e279]:
+                - generic [ref=e280]: Bestseller
+                - generic [ref=e281]: Limited
+            - generic [ref=e282]:
+              - generic [ref=e283]:
+                - generic [ref=e284]: Bundle
+                - generic [ref=e286]: Bread bundles
+              - heading [level=3] [ref=e287]:
+                - link "Weekend Bread Box" [ref=e288] [cursor=pointer]:
+                  - /url: /products/weekend-bread-box
+              - paragraph [ref=e289]: A demo sharing selection of assorted bakery breads.
+              - generic [ref=e290]:
+                - generic [ref=e291]:
+                  - generic [ref=e292]:
+                    - paragraph [ref=e293]: Price
+                    - paragraph [ref=e294]: ₦11,000
+                  - button "Add Weekend Bread Box to order" [ref=e295]: Add
+                - paragraph [ref=e297]: Order 24 hours ahead
+      - generic [ref=e302]:
+        - generic [ref=e303]:
+          - img "Fresh breads arranged across a bakery table" [ref=e305]
+          - generic [ref=e306]:
+            - paragraph [ref=e307]: Daily
+            - paragraph [ref=e308]: Fresh bread and pastries
+        - generic [ref=e309]:
+          - paragraph [ref=e310]: From the bread shop
+          - heading "A simple loaf. Done properly." [level=2] [ref=e311]
+          - paragraph [ref=e312]: Bread sits at the heart of D Sams. From a soft everyday loaf to a seeded crust made for slow breakfasts, the bakery is designed to make the everyday feel considered.
+          - generic [ref=e313]:
+            - link [ref=e314] [cursor=pointer]:
+              - /url: /products/classic-sandwich-loaf
+              - img "A rectangular white sandwich loaf with slices on a wooden board (demonstration concept photo)" [ref=e316]
+              - generic [ref=e317]:
+                - paragraph [ref=e318]: Classic Sandwich Loaf
+                - paragraph [ref=e319]: A sliced white loaf for sandwiches and toast.
+              - paragraph [ref=e320]: ₦2,500
+            - link [ref=e323] [cursor=pointer]:
+              - /url: /products/golden-seeded-loaf
+              - img "Three rustic seeded loaves with wheat stalks (demonstration concept photo)" [ref=e325]
+              - generic [ref=e326]:
+                - paragraph [ref=e327]: Golden Seeded Loaf
+                - paragraph [ref=e328]: Rustic round loaves with visible seed toppings.
+              - paragraph [ref=e329]: ₦3,500
+            - link [ref=e332] [cursor=pointer]:
+              - /url: /products/wholegrain-brown-loaf
+              - img "A round flour-dusted loaf with a scored golden crust (demonstration concept photo)" [ref=e334]
+              - generic [ref=e335]:
+                - paragraph [ref=e336]: Rustic Round Loaf
+                - paragraph [ref=e337]: A flour-dusted round loaf with a scored crust.
+              - paragraph [ref=e338]: ₦3,200
+          - link "Visit the bread shop" [ref=e341] [cursor=pointer]:
+            - /url: /bread
+      - generic [ref=e345]:
+        - generic [ref=e346]:
+          - generic [ref=e347]:
+            - paragraph [ref=e348]: At the restaurant
+            - heading [level=2] [ref=e349]:
+              - text: Plates made for
+              - emphasis [ref=e350]: gathering.
+            - paragraph [ref=e351]: Breakfast, lunch and dinner—built around familiar comfort and generous hospitality.
+          - link "View the full menu" [ref=e353] [cursor=pointer]:
+            - /url: /restaurant
+        - generic [ref=e357]:
+          - article [ref=e358]:
+            - generic [ref=e359]:
+              - link [aria-hidden] [ref=e360] [cursor=pointer]:
+                - /url: /products/party-jollof-rice
+              - generic [ref=e362]:
+                - generic [ref=e363]: Bestseller
+                - generic [ref=e364]: Available
+            - generic [ref=e365]:
+              - generic [ref=e366]:
+                - generic [ref=e367]: Restaurant
+                - generic [ref=e369]: Rice dishes
+              - heading [level=3] [ref=e370]:
+                - link "Party Jollof Rice" [ref=e371] [cursor=pointer]:
+                  - /url: /products/party-jollof-rice
+              - paragraph [ref=e372]: Smoky tomato rice with your choice of protein.
+              - generic [ref=e373]:
+                - generic [ref=e374]:
+                  - generic [ref=e375]:
+                    - paragraph [ref=e376]: From
+                    - paragraph [ref=e377]: ₦8,000
+                  - link "Choose options for Party Jollof Rice" [ref=e378] [cursor=pointer]:
+                    - /url: /products/party-jollof-rice
+                    - text: Choose
+                - paragraph [ref=e381]: Made to order
+          - article [ref=e385]:
+            - generic [ref=e386]:
+              - link [aria-hidden] [ref=e387] [cursor=pointer]:
+                - /url: /products/jollof-and-grilled-fish
+              - generic [ref=e389]: Limited
+            - generic [ref=e391]:
+              - generic [ref=e392]:
+                - generic [ref=e393]: Restaurant
+                - generic [ref=e395]: Rice dishes
+              - heading [level=3] [ref=e396]:
+                - link "Jollof & Grilled Fish" [ref=e397] [cursor=pointer]:
+                  - /url: /products/jollof-and-grilled-fish
+              - paragraph [ref=e398]: Smoky rice with charred fish, vegetables and pepper sauce.
+              - generic [ref=e399]:
+                - generic [ref=e400]:
+                  - generic [ref=e401]:
+                    - paragraph [ref=e402]: Price
+                    - paragraph [ref=e403]: ₦9,500
+                  - button "Add Jollof & Grilled Fish to order" [ref=e404]: Add
+                - paragraph [ref=e406]: Limited daily preparation
+          - article [ref=e410]:
+            - generic [ref=e411]:
+              - link [aria-hidden] [ref=e412] [cursor=pointer]:
+                - /url: /products/grilled-chicken-and-couscous
+              - generic [ref=e414]: Available
+            - generic [ref=e416]:
+              - generic [ref=e417]:
+                - generic [ref=e418]: Restaurant
+                - generic [ref=e420]: Main dishes
+              - heading [level=3] [ref=e421]:
+                - link "Grilled Chicken & Couscous" [ref=e422] [cursor=pointer]:
+                  - /url: /products/grilled-chicken-and-couscous
+              - paragraph [ref=e423]: Chicken, couscous and colourful vegetables in a bowl.
+              - generic [ref=e424]:
+                - generic [ref=e425]:
+                  - generic [ref=e426]:
+                    - paragraph [ref=e427]: Price
+                    - paragraph [ref=e428]: ₦9,000
+                  - button "Add Grilled Chicken & Couscous to order" [ref=e429]: Add
+                - paragraph [ref=e431]: Made to order
+          - article [ref=e435]:
+            - generic [ref=e436]:
+              - link [aria-hidden] [ref=e437] [cursor=pointer]:
+                - /url: /products/peppered-grilled-chicken
+              - generic [ref=e439]: Available
+            - generic [ref=e441]:
+              - generic [ref=e442]:
+                - generic [ref=e443]: Restaurant
+                - generic [ref=e445]: Proteins
+              - heading [level=3] [ref=e446]:
+                - link "Grilled Chicken & Vegetables" [ref=e447] [cursor=pointer]:
+                  - /url: /products/peppered-grilled-chicken
+              - paragraph [ref=e448]: Grill-marked chicken with vegetables and lemon.
+              - generic [ref=e449]:
+                - generic [ref=e450]:
+                  - generic [ref=e451]:
+                    - paragraph [ref=e452]: Price
+                    - paragraph [ref=e453]: ₦8,000
+                  - button "Add Grilled Chicken & Vegetables to order" [ref=e454]: Add
+                - paragraph [ref=e456]: Made to order
+      - generic [ref=e461]:
+        - generic [ref=e462]:
+          - paragraph [ref=e463]: The cake counter
+          - heading [level=2] [ref=e464]:
+            - text: A reason to cut
+            - emphasis [ref=e465]: cake.
+          - paragraph [ref=e466]: Celebrations, birthdays, weddings, quiet wins. Choose a sample cake to start with, or tell us what you have in mind and we'll show you how a personal order comes together.
+          - generic [ref=e467]:
+            - link "Explore cakes" [ref=e468] [cursor=pointer]:
+              - /url: /cakes
+            - link "Start a custom enquiry" [ref=e471] [cursor=pointer]:
+              - /url: /enquiries?type=custom-cake
+          - generic [ref=e472]:
+            - link [ref=e473] [cursor=pointer]:
+              - /url: /products/vanilla-celebration-cake
+              - img "A sprinkle-covered cake with purple frosting and a slice showing colourful layers (demonstration concept photo)" [ref=e475]
+              - generic [ref=e476]:
+                - paragraph [ref=e477]: Sprinkle Celebration Cake
+                - paragraph [ref=e478]: From ₦45,000
+            - link [ref=e479] [cursor=pointer]:
+              - /url: /products/chocolate-fudge-cake
+              - img "A brown-frosted cake with piped swirls and dark drip decoration (demonstration concept photo)" [ref=e481]
+              - generic [ref=e482]:
+                - paragraph [ref=e483]: Chocolate Drip Cake
+                - paragraph [ref=e484]: From ₦55,000
+            - link [ref=e485] [cursor=pointer]:
+              - /url: /products/red-velvet-layer-cake
+              - img "A slice of red velvet cake with creamy white frosting (demonstration concept photo)" [ref=e487]
+              - generic [ref=e488]:
+                - paragraph [ref=e489]: Red Velvet Layer Cake
+                - paragraph [ref=e490]: From ₦50,000
+        - generic [ref=e491]:
+          - img "A finished celebration cake with decorative details" [ref=e493]
+          - img "Golden butter croissants" [ref=e496]
+          - paragraph [ref=e503]: Your moment,your cake
+      - generic [ref=e506]:
+        - generic [ref=e507]:
+          - img "A rice platter with fish, skewers, vegetables and lemon wedges (demonstration concept photo)" [ref=e508]
+          - generic [ref=e509]: Featured collection
+        - generic [ref=e510]:
+          - paragraph [ref=e511]: For a slower Sunday
+          - heading "The Sunday Table Bundle" [level=2] [ref=e512]
+          - paragraph [ref=e513]: A sample sharing collection inspired by rice, fish, skewers and colourful vegetables. The image illustrates a plating idea, not the full family portion.
+          - generic [ref=e514]:
+            - generic [ref=e515]: Sample serves 4–6
+            - generic [ref=e516]: Order 24 hours ahead
+          - generic [ref=e520]:
+            - paragraph [ref=e521]: ₦25,000
+            - link "See the bundle" [ref=e522] [cursor=pointer]:
+              - /url: /products/the-sunday-table-bundle
+      - generic [ref=e526]:
+        - generic [ref=e528]:
+          - paragraph [ref=e529]: Simple by design
+          - heading "From our oven to your table." [level=2] [ref=e530]
+          - paragraph [ref=e531]: Ordering should feel as easy as pulling up a chair. Here is how the customer journey works in this demonstration.
+        - generic [ref=e532]:
+          - generic [ref=e533]:
+            - generic [ref=e534]: "01"
+            - heading "Choose what you love" [level=3] [ref=e539]
+            - paragraph [ref=e540]: Browse the restaurant, bread shop or cake counter and build one shared order.
+          - generic [ref=e541]:
+            - generic [ref=e542]: "02"
+            - heading "Pick your moment" [level=3] [ref=e547]
+            - paragraph [ref=e548]: Choose collection or local delivery and a preferred demonstration time.
+          - generic [ref=e549]:
+            - generic [ref=e550]: "03"
+            - heading "We bring it together" [level=3] [ref=e557]
+            - paragraph [ref=e558]: Review your order and complete the demonstration checkout. No real payment is taken.
+        - paragraph [ref=e559]: All prices, availability and timings are illustrative sample data.
+      - generic [ref=e561]:
+        - generic [ref=e562]:
+          - img "A chef preparing food in a professional kitchen" [ref=e564]
+          - generic [ref=e565]:
+            - paragraph [ref=e566]: Care in the details.
+            - paragraph [ref=e567]: From the first mix to the final plate.
+        - generic [ref=e568]:
+          - paragraph [ref=e569]: The D Sams idea
+          - heading "More than a meal. A place to belong." [level=2] [ref=e570]
+          - paragraph [ref=e571]: "D Sams Oven & Table brings the bakery and restaurant together: the craft of the oven, the generosity of a shared table and the care that turns an ordinary visit into a good memory."
+          - generic [ref=e572]:
+            - paragraph [ref=e573]: Thoughtful food, prepared with consistency.
+            - paragraph [ref=e576]: Warm hospitality for every kind of guest.
+            - paragraph [ref=e579]: A bakery and kitchen that hold one standard.
+          - link "Read our story" [ref=e582] [cursor=pointer]:
+            - /url: /about
+      - generic [ref=e586]:
+        - generic [ref=e587]:
+          - paragraph [ref=e588]: Come to the table
+          - heading "Find us. We'll keep you a seat." [level=2] [ref=e589]
+          - paragraph [ref=e590]: Find us in Court Area Okposi, Ohaozara LGA, Ebonyi State. Call or email to speak with the team, or send an enquiry. Opening hours and the exact map pin are still being confirmed.
+          - generic [ref=e591]:
+            - generic [ref=e592]:
+              - paragraph [ref=e593]: Opening hours
+              - generic [ref=e594]:
+                - generic [ref=e595]:
+                  - term [ref=e596]: Monday – Friday
+                  - definition [ref=e597]: 8:00 AM – 8:00 PM
+                - generic [ref=e598]:
+                  - term [ref=e599]: Saturday
+                  - definition [ref=e600]: 9:00 AM – 9:00 PM
+                - generic [ref=e601]:
+                  - term [ref=e602]: Sunday
+                  - definition [ref=e603]: 10:00 AM – 7:00 PM
+              - paragraph [ref=e604]: Sample hours only
+            - generic [ref=e605]:
+              - paragraph [ref=e606]: Find us
+              - paragraph [ref=e607]: Court Area Okposi, Ohaozara LGA, Ebonyi State
+              - paragraph [ref=e611]:
+                - link "070 483 11757" [ref=e614] [cursor=pointer]:
+                  - /url: tel:+2347048311757
+              - paragraph [ref=e615]:
+                - link "hello@dsamsovenandtable.com" [ref=e619] [cursor=pointer]:
+                  - /url: mailto:hello@dsamsovenandtable.com
+          - generic [ref=e620]:
+            - link "Contact & location" [ref=e621] [cursor=pointer]:
+              - /url: /contact
+            - link "Send an enquiry" [ref=e624] [cursor=pointer]:
+              - /url: /enquiries
+        - generic [ref=e630]:
+          - paragraph [ref=e635]: Find us
+          - paragraph [ref=e636]: Court Area Okposi, Ohaozara LGA, Ebonyi State
+          - link "Open in Google Maps" [ref=e637] [cursor=pointer]:
+            - /url: https://www.google.com/maps/search/?api=1&query=Court%20Area%20Okposi%2C%20Ohaozara%20LGA%2C%20Ebonyi%20State
+    - contentinfo [ref=e638]:
+      - generic [ref=e639]:
+        - generic [ref=e640]:
+          - generic [ref=e641]:
+            - link "D Sams Oven and Table home" [ref=e642] [cursor=pointer]:
+              - /url: /
+              - img "D Sams Oven & Table" [ref=e643]
+            - paragraph [ref=e644]: Good food. Warm moments.
+            - paragraph [ref=e645]: A demonstration digital experience for a bakery, restaurant and celebration kitchen. Sample content will be replaced with approved business information.
+          - generic [ref=e646]:
+            - navigation "Shop links" [ref=e647]:
+              - heading "Shop" [level=2] [ref=e648]
+              - list [ref=e649]:
+                - listitem [ref=e650]:
+                  - link "Full Menu" [ref=e651] [cursor=pointer]:
+                    - /url: /menu
+                - listitem [ref=e652]:
+                  - link "Restaurant menu" [ref=e653] [cursor=pointer]:
+                    - /url: /restaurant
+                - listitem [ref=e654]:
+                  - link "The bakery" [ref=e655] [cursor=pointer]:
+                    - /url: /bakery
+                - listitem [ref=e656]:
+                  - link "Bread shop" [ref=e657] [cursor=pointer]:
+                    - /url: /bread
+                - listitem [ref=e658]:
+                  - link "Cakes & pastries" [ref=e659] [cursor=pointer]:
+                    - /url: /cakes
+                - listitem [ref=e660]:
+                  - link "Your cart" [ref=e661] [cursor=pointer]:
+                    - /url: /cart
+            - navigation "Company links" [ref=e662]:
+              - heading "D Sams" [level=2] [ref=e663]
+              - list [ref=e664]:
+                - listitem [ref=e665]:
+                  - link "Our story" [ref=e666] [cursor=pointer]:
+                    - /url: /about
+                - listitem [ref=e667]:
+                  - link "Contact & location" [ref=e668] [cursor=pointer]:
+                    - /url: /contact
+                - listitem [ref=e669]:
+                  - link "Custom orders & enquiries" [ref=e670] [cursor=pointer]:
+                    - /url: /enquiries
+                - listitem [ref=e671]:
+                  - link "Careers" [ref=e672] [cursor=pointer]:
+                    - /url: /careers
+            - generic [ref=e673]:
+              - heading "Visit & enquire" [level=2] [ref=e674]
+              - list [ref=e675]:
+                - listitem [ref=e676]: Court Area Okposi, Ohaozara LGA, Ebonyi State
+                - listitem [ref=e680]:
+                  - link "070 483 11757" [ref=e683] [cursor=pointer]:
+                    - /url: tel:+2347048311757
+                - listitem [ref=e684]:
+                  - link "hello@dsamsovenandtable.com" [ref=e688] [cursor=pointer]:
+                    - /url: mailto:hello@dsamsovenandtable.com
+                - listitem [ref=e689]:
+                  - generic [ref=e693]:
+                    - generic [ref=e694]: "Monday – Friday: 8:00 AM – 8:00 PM"
+                    - generic [ref=e695]: "Saturday: 9:00 AM – 9:00 PM"
+                    - generic [ref=e696]: "Sunday: 10:00 AM – 7:00 PM"
+                    - generic [ref=e697]: Sample hours · to be confirmed
+        - generic [ref=e699]:
+          - paragraph [ref=e700]: © 2026 D Sams Oven & Table. Frontend demonstration.
+          - navigation "Policies" [ref=e701]:
+            - link "Privacy (draft)" [ref=e702] [cursor=pointer]:
+              - /url: /privacy
+            - link "Terms (draft)" [ref=e703] [cursor=pointer]:
+              - /url: /terms
+            - link "Refunds (draft)" [ref=e704] [cursor=pointer]:
+              - /url: /refunds
+            - link "Allergens (draft)" [ref=e705] [cursor=pointer]:
+              - /url: /allergens
+          - paragraph [ref=e706]: No orders, payments or enquiries are transmitted from this preview.
+  - alert [ref=e707]
+```
+
+# Test source
+
+```ts
+  1  | import { test, expect, noOverflow } from "./helpers";
+  2  | 
+  3  | test("primary shopping destinations are discoverable in mobile navigation", async ({ page }) => {
+  4  |   await page.goto("/");
+> 5  |   await page.getByRole("button", { name: "Open navigation menu" }).click();
+     |                                                                    ^ Error: locator.click: Test timeout of 120000ms exceeded.
+  6  |   const mobile = page.getByRole("dialog", { name: "Navigation menu" });
+  7  |   await expect(mobile.getByRole("link", { name: "Restaurant" })).toBeVisible();
+  8  |   await expect(mobile.getByRole("link", { name: "Bakery" })).toBeVisible();
+  9  |   await expect(mobile.getByRole("link", { name: "Bread" })).toBeVisible();
+  10 |   await expect(mobile.getByRole("link", { name: "Cakes" })).toBeVisible();
+  11 |   await expect(mobile.getByRole("link", { name: "Shop all" })).toBeVisible();
+  12 |   await expect(mobile.getByRole("link", { name: "Full menu" })).toBeVisible();
+  13 |   await expect(mobile.getByRole("link", { name: "Custom order" })).toBeVisible();
+  14 |   await page.keyboard.press("Escape");
+  15 |   await expect(mobile).toBeHidden();
+  16 |   await noOverflow(page);
+  17 | });
+  18 | 
+  19 | test("desktop header exposes shop all and more menu destinations", async ({ page }, testInfo) => {
+  20 |   test.skip(testInfo.project.name !== "desktop-1440", "Desktop header layout");
+  21 |   await page.goto("/");
+  22 |   const nav = page.getByRole("navigation", { name: "Main navigation" });
+  23 |   await expect(nav.getByRole("link", { name: "Shop all" })).toBeVisible();
+  24 |   await page.getByRole("button", { name: "More" }).click();
+  25 |   await expect(page.getByRole("menu").getByRole("menuitem", { name: "Full menu" })).toBeVisible();
+  26 |   await noOverflow(page);
+  27 | });
+```

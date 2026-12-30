@@ -1,6 +1,7 @@
 import { test, expect, noOverflow } from "./helpers";
 
-test("primary shopping destinations are discoverable in mobile navigation", async ({ page }) => {
+test("primary shopping destinations are discoverable in mobile navigation", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name === "desktop-1440", "Desktop uses inline navigation");
   await page.goto("/");
   await page.getByRole("button", { name: "Open navigation menu" }).click();
   const mobile = page.getByRole("dialog", { name: "Navigation menu" });

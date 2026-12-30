@@ -1,6 +1,6 @@
 # Release readiness — D Sams Oven & Table
 
-**Status: NO-GO** until acceptance gates below are green and the owner authorizes push/deploy.
+**Status: NO-GO.** Technical acceptance is incomplete until connected BOMI verification passes. Push and deploy also require separate explicit owner authorization. Technical acceptance is not permission to deploy.
 
 ## Commits (implementation baseline)
 
@@ -9,11 +9,16 @@
 | `109bce8` | Catalogue resilience, navigation, About review, tests, docs |
 | `1287104` | Connected verify script ESM import fix |
 | `2c154a7` | Acceptance completion (QA repairs, diagnostics, enquiry demo routing) |
+| `f0b5cdd` | Release readiness SHA documentation |
+| `48481ad` | E2E assertion fixes and 50-minute harness |
+| `cfaf98d` / `bb7eec5` | Credential guidance and acceptance report |
+
+See `docs/ACCEPTANCE-REPORT.md` for the full evidence trail.
 
 ## Repository boundary
 
 - All changes live in **`DSams Oven & Table/`** only.
-- Parent **`BOMI/`** repository: do not stage or commit the nested folder.
+- Parent **`BOMI/`** repository must continue to show `?? DSams Oven & Table/` with no parent staging or commits.
 
 ## Production configuration checklist
 
@@ -22,55 +27,57 @@
 | `NEXT_PUBLIC_SITE_URL` | Production apex `https://dsamsovenandtable.com` (or explicit override) |
 | `BOMI_API_URL` | Published BOMI API origin (HTTPS) |
 | `BOMI_STOREFRONT_KEY_PREFIX` | `sf_` + 16 hex chars, matching issued credential |
-| `BOMI_STOREFRONT_SIGNING_SECRET` | Issued secret — **not** documentation placeholders |
+| `BOMI_STOREFRONT_SIGNING_SECRET` | Genuine issued secret — **not** documentation placeholders |
 | `BOMI_PUBLIC_MEDIA_BASE_URL` | Optional; required when BOMI returns relative `/media/...` paths |
 | Vercel / host env | Mirror server-only BOMI vars; never `NEXT_PUBLIC_*` for secrets |
 | `STOREFRONT_QA_DEMO` | **Unset** in production (QA harness only) |
-
-Run connected verification before release:
 
 ```sh
 RUN_CONNECTED_BOMI=1 npm run test:connected-bomi
 ```
 
-If env contains placeholders like `<issued-secret>`, the script exits **2** before contacting BOMI.
+Latest local result: **exit 2** — signing secret is still the placeholder `<issued-secret>`. Do not invent, log, or commit a secret. Do not weaken authentication to obtain a pass.
 
-## Catalogue cache (architectural note)
+## Catalogue cache
 
-- Cache is **in-memory per process**. Restart, deploy, or serverless cold start **drops** degraded snapshots.
-- Acceptable short-term resilience; not a cross-instance SLA.
-- Browse cache is **never** used for order authorisation (`fetchLiveMappedCatalogue()` only on checkout).
+- In-memory per process. Restart, deploy, or serverless cold start drops degraded snapshots.
+- Browse cache is never used for order authorisation (`fetchLiveMappedCatalogue()` only).
 
-## Automated acceptance gates
+## Automated acceptance gates (latest)
 
-| Gate | Command | Target |
+| Gate | Command | Result |
 | --- | --- | --- |
-| Unit | `npm test` | All pass |
-| Typecheck | `npm run typecheck` | Pass |
-| Build | `npm run build` | Pass |
-| Checkout | `npm run test:checkout` | All pass |
-| E2E demo | `npm run test:e2e` | All **201** pass (50‑min harness; `STOREFRONT_QA_DEMO`, `BOMI_*` cleared) |
-| Connected BOMI | `RUN_CONNECTED_BOMI=1 npm run test:connected-bomi` | Pass against live storefront (real signing secret required) |
+| Unit | `npm test` | **82/82 pass** |
+| Checkout | `npm run test:checkout` | **7/7 pass** |
+| Typecheck | `npm run typecheck` | **Pass** |
+| Build | `npm run build` | **Pass** |
+| E2E demo | `npm run test:e2e` | **198 passed, 9 skipped, 0 failed** (19.7 min, exit 0) |
+| Connected BOMI | `RUN_CONNECTED_BOMI=1 npm run test:connected-bomi` | **Blocked** (exit 2, placeholder secret) |
 
-Full evidence summary: `docs/ACCEPTANCE-REPORT.md`.
+Demo E2E is not production integration evidence.
+
+## Deployment (only after owner authorization)
+
+1. Confirm all gates above, including connected verification with the genuine secret.
+2. Set production env vars on the host (Vercel or equivalent). Never commit `.env.local`.
+3. Deploy the D Sams repository commit that passed those gates.
+4. Smoke-check `/`, `/products`, `/menu`, `/checkout`, `/api/storefront/status` without exposing secrets.
 
 ## Rollback
 
-1. Revert the deployment to the previous Vercel/host release (keep env vars unchanged).
-2. Or redeploy the prior Git tag/commit from `DSams-Oven-and-Table`.
-3. If a bad catalogue deploy: site falls back to **unavailable** browse (no demo substitution) until BOMI recovers.
+1. Redeploy the previous host release (keep env vars unchanged unless the rollback is credential-related).
+2. Or redeploy the prior Git commit from `DSams-Oven-and-Table`.
+3. If BOMI is down after a bad catalogue deploy: connected mode shows **unavailable** browse (no demo substitution) until BOMI recovers.
 
-## Owner decisions (WP03)
+## Owner decisions
 
 - [ ] About story: set `ownerApproved: true` in `src/data/about-content.ts` after sign-off.
-- [ ] Navigation, menu TV/print, imagery, and legal pages reviewed on real devices.
+- [ ] Final legal policy publication.
+- [ ] Genuine BOMI signing secret installed through the approved channel.
 - [ ] Explicit **GO** for `git push` and production deploy.
 
-## GO / NO-GO recommendation
+## GO / NO-GO
 
-**NO-GO** while:
+**NO-GO** while connected BOMI verification is blocked.
 
-1. `test:connected-bomi` fails (currently: env placeholders or BOMI 4xx until real credentials are set).
-2. Full E2E suite has not completed green in demo QA mode.
-
-**GO** when all gates pass and the owner signs WP03 + WP04.
+Even after both technical gates pass, push and deploy remain unauthorized until the owner explicitly approves them.

@@ -1,6 +1,6 @@
 # QA handover
 
-Last updated: implementation package for catalogue resilience, navigation, menu modes, and connected verification.
+Last updated: 2026-12-30 — full demo E2E 198 passed / 9 skipped / 0 failed; connected BOMI still blocked on genuine signing secret. Evidence: `docs/ACCEPTANCE-REPORT.md` and `docs/qa-evidence-e2e-2026-12-30/`.
 
 ## Automated checks
 
@@ -33,7 +33,7 @@ Playwright projects: `mobile-375`, `tablet-768`, `desktop-1440` at `http://127.0
 | BFF status/catalogue (demo QA) | `tests/storefront-status.spec.ts` |
 | Live BOMI smoke | `scripts/verify-connected-bomi.mjs` |
 
-E2E harness: **50 minutes**; sets `STOREFRONT_QA_DEMO=1` and clears `BOMI_*` so demo catalogue tests do not call live BOMI.
+E2E harness: **50 minutes**; sets `STOREFRONT_QA_DEMO=1` and clears `BOMI_*` so demo catalogue tests do not call live BOMI. Latest full run: 198 passed, 9 skipped (viewport-specific), 0 failed.
 
 ## Manual checks still required
 

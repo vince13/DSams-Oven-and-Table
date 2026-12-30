@@ -70,6 +70,19 @@ export async function capture(page: Page, info: TestInfo, name: string) {
   }
 }
 
+export async function waitForCartQuantity(page: Page, quantity: number) {
+  await expect
+    .poll(() =>
+      page.evaluate(() =>
+        JSON.parse(localStorage.getItem("dsams-demo-cart-items") ?? "[]").reduce(
+          (sum: number, item: { quantity?: number }) => sum + (item.quantity ?? 0),
+          0,
+        ),
+      ),
+    )
+    .toBe(quantity);
+}
+
 export async function addJollof(page: Page, quantity = 2) {
   await page.goto("/products/party-jollof-rice");
   await page.getByRole("radio", { name: /Grilled fish/ }).check();

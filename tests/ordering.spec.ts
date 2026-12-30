@@ -1,13 +1,15 @@
-import { test, expect, addJollof, money, capture, trackSubmissions, demoProducts } from "./helpers";
+import { test, expect, addJollof, waitForCartQuantity, money, capture, trackSubmissions, demoProducts } from "./helpers";
 
 for (const fulfilment of ["delivery", "collection"] as const) {
   test(`real cross-category cart through ${fulfilment} confirmation and reload`, async ({ page }, info) => {
     await addJollof(page);
     await page.goto("/cakes");
     await page.getByRole("button", { name: "Add Cinnamon Rolls to order", exact: true }).click();
+    await waitForCartQuantity(page, 3);
     await page.goto("/bread");
     // A no-variation bread bundle verifies quick-add from a second catalogue.
     await page.getByRole("button", { name: "Add Weekend Bread Box to order", exact: true }).click();
+    await waitForCartQuantity(page, 4);
     await page.goto("/cart");
     await expect(page.getByRole("article")).toHaveCount(3);
     const rice = page.getByRole("article", { name: "Party Jollof Rice", exact: true });
@@ -78,8 +80,11 @@ for (const fulfilment of ["delivery", "collection"] as const) {
 test("same product and options merge; different options remain separate; remove all", async ({ page }) => {
   await addJollof(page, 1);
   await page.getByRole("button", { name: /^Add to order ·/ }).click();
+  await waitForCartQuantity(page, 2);
   await page.getByRole("radio", { name: /Regular/ }).check();
+  await expect(page.getByRole("radio", { name: /Regular/ })).toBeChecked();
   await page.getByRole("button", { name: /^Add to order ·/ }).click();
+  await waitForCartQuantity(page, 3);
   await page.goto("/cart");
   const rows = page.getByRole("article", { name: "Party Jollof Rice", exact: true });
   await expect(rows).toHaveCount(2);
