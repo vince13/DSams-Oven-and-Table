@@ -18,7 +18,7 @@ This report records evidence. Technical acceptance is not permission to deploy.
 | `48481ad` | E2E fixes, storefront status API tests, 50‑min QA harness |
 | `cfaf98d` | BOMI credential guidance |
 | `bb7eec5` | Acceptance report commit list |
-| *(this close-out)* | Full E2E evidence, remaining test corrections, documentation |
+| `1277696` | Full E2E evidence, remaining test corrections, documentation |
 
 ## WP01 — Connected BOMI verification
 

@@ -12,6 +12,7 @@
 | `f0b5cdd` | Release readiness SHA documentation |
 | `48481ad` | E2E assertion fixes and 50-minute harness |
 | `cfaf98d` / `bb7eec5` | Credential guidance and acceptance report |
+| `1277696` | Full demo E2E close-out and remaining connected-BOMI block |
 
 See `docs/ACCEPTANCE-REPORT.md` for the full evidence trail.
 
