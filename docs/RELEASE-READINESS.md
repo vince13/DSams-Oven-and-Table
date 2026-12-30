@@ -8,7 +8,7 @@
 | --- | --- |
 | `109bce8` | Catalogue resilience, navigation, About review, tests, docs |
 | `1287104` | Connected verify script ESM import fix |
-| *(pending)* | Acceptance completion (QA repairs, diagnostics, enquiry demo routing) |
+| `2c154a7` | Acceptance completion (QA repairs, diagnostics, enquiry demo routing) |
 
 ## Repository boundary
 
