@@ -40,6 +40,8 @@ function validateEnquiry(input: unknown, checkFutureDate = true): Omit<CustomOrd
   return {
     type: value.type as EnquiryType,
     customer,
+    productSlug: optionalText(value.productSlug, "Product", 120),
+    optionsText: optionalText(value.optionsText, "Options", 4000),
     message,
     eventDate,
     servings,

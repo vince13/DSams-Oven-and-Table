@@ -13,8 +13,19 @@
 
 - Cache is **in-memory per server process**, keyed by `BOMI_STOREFRONT_KEY_PREFIX`.
 - Changing storefront credentials or redeploying clears the cache.
+- **Deploy/restart/serverless instance replacement** removes the cache — degraded browse is best-effort per instance, not durable.
 - Cache is **not** shared across tenants or storefronts.
 - Demo mode does not use this cache.
+
+### Integrity guarantees
+
+| Rule | Behaviour |
+| --- | --- |
+| Storefront isolation | Cache entries include `storefrontKey`; another prefix never reads them |
+| Failed refresh | Live fetch errors **do not** overwrite an existing valid snapshot |
+| Successful refresh | Replaces the snapshot atomically on successful `mapBomiCatalogue` |
+| Healthy labelling | UI shows **degraded** + refresh time when serving cache after live failure |
+| Orders | `fetchLiveMappedCatalogue()` only — browse cache never authorises checkout |
 
 ## Implementation map
 

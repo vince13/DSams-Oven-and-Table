@@ -19,10 +19,9 @@ export interface StorefrontStatusPayload {
   state?: StorefrontConnectionState | string;
 }
 
-/** Configured means BOMI credentials are present. Demo catalogue is used only when this is false. */
+/** Configured means BOMI credentials are present and the site should use connected BFF routes. */
 export function storefrontIsConfigured(payload: StorefrontStatusPayload | null | undefined): boolean {
   if (!payload) return false;
-  if (payload.configured === true) return true;
-  if (typeof payload.state === "string" && payload.state !== "not_configured") return true;
-  return payload.connected === true;
+  if (payload.state === "not_configured" || payload.configured === false) return false;
+  return payload.configured === true || payload.connected === true;
 }

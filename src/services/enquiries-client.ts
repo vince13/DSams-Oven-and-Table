@@ -1,6 +1,20 @@
 import type { CustomOrderEnquiry } from "@/types";
 import type { CustomerEnquiryService } from "@/services/contracts";
 import { ServiceError } from "@/services/contracts";
+import { demoEnquiryService } from "@/services/demo/enquiries";
+import { storefrontIsConfigured, type StorefrontStatusPayload } from "@/lib/storefront-status";
+
+async function readStatus(): Promise<StorefrontStatusPayload> {
+  const response = await fetch("/api/storefront/status", { cache: "no-store" });
+  if (!response.ok) throw new ServiceError("SERVICE_UNAVAILABLE", "The storefront status could not be loaded.");
+  return (await response.json()) as StorefrontStatusPayload;
+}
+
+async function enquiryMode(): Promise<"demo" | "connected"> {
+  const status = await readStatus();
+  return storefrontIsConfigured(status) ? "connected" : "demo";
+}
+
 async function readError(response: Response): Promise<string> {
   const payload = (await response.json().catch(() => ({}))) as { message?: string };
   return payload.message ?? "Your enquiry could not be sent.";
@@ -8,6 +22,10 @@ async function readError(response: Response): Promise<string> {
 
 export const websiteEnquiryService: CustomerEnquiryService = {
   async submitEnquiry(input, options) {
+    const mode = await enquiryMode();
+    if (mode === "demo") {
+      return demoEnquiryService.submitEnquiry(input, options);
+    }
     const privacyNoticeVersion = options?.privacyNoticeVersion?.trim() || "website-privacy-published";
     const body = {
       type: input.type,

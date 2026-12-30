@@ -47,5 +47,5 @@ test("input: trims guest fields, omits collection address, and snapshots cart it
 test("input: delivery includes optional address fields and local-time preference", () => {
   const input = createOrderInput({ ...fields, line2: " Suite Example ", state: " Example State ", landmark: " Example Park ", timing: "scheduled", scheduledTime: "2099-01-01T12:00" }, "delivery", [item]);
   expect(input.address).toMatchObject({ line1: "12 Example Lane", line2: "Suite Example", state: "Example State", landmark: "Example Park" });
-  expect(input.preferredTime).toContain("browser local time; preference only");
+  expect(input.preferredTime).toContain("(preference only)");
 });

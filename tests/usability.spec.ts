@@ -112,14 +112,16 @@ test("privacy reset moves focus through confirmation, cancellation and deletion"
 
 test("enquiry success and restart retain an accessible focus target", async ({ page }) => {
   await page.goto("/enquiries");
-  await page.getByLabel("Customer name *", { exact: true }).fill("Fictitious Guest");
+  await page.getByLabel("Your name *", { exact: true }).fill("Fictitious Guest");
   await page.getByLabel("Phone number *", { exact: true }).fill("00000000000");
   await page.getByLabel("Your message *", { exact: true }).fill("A fictional request for a sample gathering only.");
-  await page.getByLabel(/I am using fictitious information/).check();
-  await page.getByRole("button", { name: "Save demo enquiry" }).click();
-  const success = page.getByRole("status").filter({ has: page.getByRole("heading", { name: "A little preview of what’s next." }) });
+  await page.getByLabel(/privacy notice/).check();
+  await page.getByRole("button", { name: "Send enquiry" }).click();
+  const success = page.getByRole("status").filter({
+    has: page.getByRole("heading", { name: "Thank you — we have your message." }),
+  });
   await expect(success).toBeFocused();
-  await page.getByRole("button", { name: "Start another demo enquiry" }).click();
+  await page.getByRole("button", { name: "Send another enquiry" }).click();
   await expect(page.getByRole("heading", { name: "Tell us what you have in mind." })).toBeFocused();
-  await expect(page.getByLabel("Customer name *", { exact: true })).toHaveValue("");
+  await expect(page.getByLabel("Your name *", { exact: true })).toHaveValue("");
 });

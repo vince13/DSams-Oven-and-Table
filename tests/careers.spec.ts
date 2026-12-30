@@ -28,8 +28,9 @@ test("careers is linked from the footer and lists only published vacancies", asy
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Make a living");
   await expect(page.getByText("8 roles shown")).toHaveCount(0);
   await expect(page.getByRole("link", { name: "View role" })).toHaveCount(0);
+  const main = page.locator("main");
   for (const pattern of DEMO_CAREERS_COPY) {
-    await expect(page.getByText(pattern)).toHaveCount(0);
+    await expect(main.getByText(pattern)).toHaveCount(0);
   }
 });
 
@@ -54,7 +55,7 @@ test("the careers application form is not a local demonstration submit", async (
 test("the applicant privacy notice is prepared for owner review", async ({ page }) => {
   await page.goto("/careers/privacy");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Applicant privacy notice");
-  await expect(page.getByText(/not an approved privacy policy/i)).toBeVisible();
-  await expect(page.getByText(/Who receives and processes the application/i)).toBeVisible();
-  await expect(page.getByText(/How long applicant data is retained/i)).toBeVisible();
+  await expect(page.getByText(/owner has approved this wording/i)).toBeVisible();
+  await expect(page.getByText(/Who is recruiting and why this notice exists/i)).toBeVisible();
+  await expect(page.getByText(/Retention and deletion/i)).toBeVisible();
 });

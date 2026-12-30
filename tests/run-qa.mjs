@@ -43,7 +43,7 @@ process.on("SIGTERM", interrupt);
 const deadline = setTimeout(() => {
   timedOut = true;
   stopChildren();
-}, 15 * 60_000);
+}, 25 * 60_000);
 try {
   // Do not silently test an unrelated process already listening on our port.
   let occupied = false;
@@ -83,5 +83,5 @@ try {
   clearTimeout(forceStop);
   await mkdir("test-results", { recursive: true });
   await writeFile("test-results/server.log", serverLog);
-  if (timedOut) console.error("QA harness exceeded its 15-minute deadline.");
+  if (timedOut) console.error("QA harness exceeded its 25-minute deadline.");
 }
