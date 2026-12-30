@@ -4,6 +4,8 @@ import { ArrowDown, ArrowUpRight, Check, ShoppingBag } from "lucide-react";
 import { serverServices } from "@/services/server";
 import { loadCatalogueSnapshot } from "@/services/bomi/safe-catalogue";
 import { CatalogueBrowser } from "@/components/catalogue/catalogue-browser";
+import { CatalogueAvailabilityNotice } from "@/components/catalogue/catalogue-availability";
+import { catalogueIsBrowseable } from "@/lib/catalogue-availability";
 import { bomiStorefrontConfigured } from "@/services/bomi/config";
 
 export type Collection = "restaurant" | "bakery" | "bread" | "cakes" | "all";
@@ -92,7 +94,9 @@ export async function CataloguePage({ collection }: { collection: Collection }) 
   const snapshot = await loadCatalogueSnapshot();
   const allProducts = snapshot.products;
   const allCategories = snapshot.categories;
-  const menuProducts = collection === "restaurant" && snapshot.available ? await serverServices.menu.listMenuItems() : [];
+  const browseable = catalogueIsBrowseable(snapshot.availability);
+  const menuProducts =
+    collection === "restaurant" && browseable ? await serverServices.menu.listMenuItems() : [];
   const products = collection === "restaurant"
     ? [...menuProducts, ...allProducts.filter((product) => product.kind === "bundle" && product.categoryId !== "bread-bundles")]
     : allProducts.filter((product) => {
@@ -140,11 +144,13 @@ export async function CataloguePage({ collection }: { collection: Collection }) 
         </nav>
       )}
 
-      {!snapshot.available ? (
-        <p className="container-page py-8 text-sm leading-7 text-muted">Online ordering is not open yet. The catalogue is temporarily unavailable — please try again later or contact us to enquire.</p>
-      ) : (
+      <CatalogueAvailabilityNotice
+        availability={snapshot.availability}
+        refreshedAt={snapshot.refreshedAt}
+      />
+      {browseable ? (
         <CatalogueBrowser products={products} categories={categories} showMealPeriods={collection === "restaurant" || collection === "all"} title={content.catalogueTitle} />
-      )}
+      ) : null}
 
       <section aria-labelledby="enquiry-heading" className="container-page pb-10 sm:pb-16">
         <div className="relative overflow-hidden rounded-[1.8rem] bg-cocoa px-6 py-10 text-cream sm:px-10 lg:flex lg:items-center lg:justify-between lg:gap-12 lg:px-12 lg:py-14">

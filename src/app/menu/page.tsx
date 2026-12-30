@@ -3,6 +3,8 @@ import { Suspense } from "react";
 import { MenuPage } from "@/components/menu/menu-page";
 import { pageMetadata } from "@/lib/seo";
 import { serverServices } from "@/services/server";
+import { CatalogueAvailabilityNotice } from "@/components/catalogue/catalogue-availability";
+import { catalogueIsBrowseable } from "@/lib/catalogue-availability";
 import { loadCatalogueSnapshot } from "@/services/bomi/safe-catalogue";
 
 export const dynamic = "force-dynamic";
@@ -37,11 +39,13 @@ export default async function FullMenuPage() {
         </div>
       }
     >
-      {!snapshot.available ? (
-        <p className="container-page py-16 text-sm leading-7 text-muted">Online ordering is not open yet. The catalogue is temporarily unavailable — please try again later or contact us to enquire.</p>
-      ) : (
+      <CatalogueAvailabilityNotice
+        availability={snapshot.availability}
+        refreshedAt={snapshot.refreshedAt}
+      />
+      {catalogueIsBrowseable(snapshot.availability) ? (
         <MenuPage products={products} categories={categories} business={business} />
-      )}
+      ) : null}
     </Suspense>
   );
 }

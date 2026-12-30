@@ -1,18 +1,32 @@
-import { demoProductCatalogue } from "@/services/demo/catalogue";
 import { bomiStorefrontConfigured } from "@/services/bomi/config";
 import { BomiStorefrontError } from "@/services/bomi/client";
-import { CatalogueUnavailableError, bomiProductCatalogue } from "@/services/bomi/catalogue";
+import { CatalogueUnavailableError } from "@/services/bomi/catalogue";
+import { loadCatalogueSnapshot } from "@/services/bomi/safe-catalogue";
 
 export async function GET() {
   try {
-    const products = bomiStorefrontConfigured()
-      ? await bomiProductCatalogue.listProducts()
-      : await demoProductCatalogue.listProducts();
-    return Response.json({ products });
+    const snapshot = await loadCatalogueSnapshot();
+    if (snapshot.availability === "unavailable" && bomiStorefrontConfigured()) {
+      return Response.json(
+        {
+          code: "catalogue_unavailable",
+          message: "The shop catalogue is temporarily unavailable.",
+          availability: snapshot.availability,
+          refreshedAt: snapshot.refreshedAt,
+          products: [],
+        },
+        { status: 503 },
+      );
+    }
+    return Response.json({
+      availability: snapshot.availability,
+      refreshedAt: snapshot.refreshedAt,
+      products: snapshot.products,
+    });
   } catch (error) {
     if (error instanceof CatalogueUnavailableError) {
       return Response.json(
-        { code: "catalogue_unavailable", message: error.message },
+        { code: "catalogue_unavailable", message: error.message, availability: "unavailable", products: [] },
         { status: 503 },
       );
     }

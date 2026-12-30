@@ -6,6 +6,15 @@ import { setTimeout as delay } from "node:timers/promises";
 
 const origin = "http://127.0.0.1:3199";
 const children = [];
+
+/** Demo Playwright flows require the illustration catalogue, not live BOMI credentials from .env.local */
+function qaProcessEnv(extra = {}) {
+  const env = { ...process.env, STOREFRONT_QA_DEMO: "1", ...extra };
+  for (const key of Object.keys(env)) {
+    if (key.startsWith("BOMI_")) env[key] = "";
+  }
+  return env;
+}
 let serverLog = "";
 let timedOut = false;
 let interrupted = false;
@@ -41,7 +50,10 @@ try {
   try { await fetch(origin, { signal: AbortSignal.timeout(1000) }); occupied = true; } catch { /* Expected. */ }
   if (occupied) throw new Error(`${origin} is already occupied; stop that server first.`);
   const mode = process.env.QA_SERVER_MODE === "dev" ? ["dev", "--webpack"] : ["start"];
-  const server = child(["node_modules/next/dist/bin/next", ...mode, "--hostname", "127.0.0.1", "--port", "3199"], { stdio: ["ignore", "pipe", "pipe"] });
+  const server = child(["node_modules/next/dist/bin/next", ...mode, "--hostname", "127.0.0.1", "--port", "3199"], {
+    stdio: ["ignore", "pipe", "pipe"],
+    env: qaProcessEnv(),
+  });
   for (const stream of [server.stdout, server.stderr]) stream.on("data", (chunk) => { serverLog = (serverLog + chunk).slice(-200_000); });
   let ready = false;
   for (let attempt = 0; attempt < 90 && !timedOut && !interrupted; attempt++) {
@@ -54,7 +66,10 @@ try {
   }
   if (interrupted || timedOut) throw new Error("QA run cancelled before test startup.");
   if (!ready) throw new Error(`Server did not become ready.\n${serverLog}`);
-  const runner = child(["node_modules/@playwright/test/cli.js", "test", ...process.argv.slice(2)], { stdio: "inherit", env: { ...process.env, PLAYWRIGHT_BASE_URL: origin } });
+  const runner = child(["node_modules/@playwright/test/cli.js", "test", ...process.argv.slice(2)], {
+    stdio: "inherit",
+    env: qaProcessEnv({ PLAYWRIGHT_BASE_URL: origin }),
+  });
   const exitCode = await new Promise((resolve, reject) => { runner.once("error", reject); runner.once("exit", (code) => resolve(code ?? 1)); });
   process.exitCode = timedOut ? 124 : interrupted ? 130 : exitCode;
 } catch (error) {

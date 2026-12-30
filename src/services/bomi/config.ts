@@ -23,5 +23,6 @@ export function readBomiStorefrontConfig(
 export function bomiStorefrontConfigured(
   env: Record<string, string | undefined> = process.env,
 ): boolean {
+  if (env.STOREFRONT_QA_DEMO === "1") return false;
   return readBomiStorefrontConfig(env) !== null;
 }

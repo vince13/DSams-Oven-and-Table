@@ -28,6 +28,8 @@ body:has([data-menu-mode="tv"]) > div > footer {
 /* TV Display sizing: balanced for 1280x720 and 1366x768 first, expanding cleanly at >= 1600x900 (1920x1080).
  * --tv-scale, --tv-display-font, --tv-body-font, --tv-display-weight, and --tv-price-weight are scoped strictly to TV mode. */
 [data-menu-tv-root="true"] {
+  max-width: 100vw;
+  overflow-x: hidden;
   --tv-scale: 1;
   --tv-display-font: var(--font-fraunces), Georgia, serif;
   --tv-body-font: var(--font-manrope), Arial, sans-serif;

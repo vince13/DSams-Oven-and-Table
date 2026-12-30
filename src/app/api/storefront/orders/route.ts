@@ -1,7 +1,8 @@
 import { cookies } from "next/headers";
 import { bomiStorefrontConfigured } from "@/services/bomi/config";
 import { BomiStorefrontError, requestBomiStorefront } from "@/services/bomi/client";
-import { bomiProductCatalogue } from "@/services/bomi/catalogue";
+import { CatalogueUnavailableError } from "@/services/bomi/catalogue";
+import { fetchLiveMappedCatalogue } from "@/services/bomi/catalogue-resilience";
 import { assertLiveCatalogueItems, StaleCatalogueError } from "@/services/bomi/order-guard";
 import type { BomiPolicy } from "@/services/bomi/types";
 import type { CreateOrderInput, Order } from "@/types";
@@ -61,7 +62,8 @@ export async function POST(request: Request) {
     );
   }
   try {
-    assertLiveCatalogueItems(await bomiProductCatalogue.listProducts(), items);
+    const { mapped: liveCatalogue } = await fetchLiveMappedCatalogue();
+    assertLiveCatalogueItems(liveCatalogue.products, items);
     const fulfilment =
       input.fulfilment === "delivery"
         ? {
@@ -131,7 +133,7 @@ export async function POST(request: Request) {
         maxAge: 30 * 24 * 60 * 60,
       });
     }
-    const mapped: Order = {
+    const placedOrder: Order = {
       id: order.id,
       reference: order.reference,
       status: order.status,
@@ -151,8 +153,18 @@ export async function POST(request: Request) {
       currency: "NGN",
       estimatedTime: "The business will confirm timing after the order is received.",
     };
-    return Response.json(mapped, { status: 201 });
+    return Response.json(placedOrder, { status: 201 });
   } catch (error) {
+    if (error instanceof CatalogueUnavailableError) {
+      return Response.json(
+        {
+          code: "catalogue_validation_unavailable",
+          message:
+            "We could not confirm current prices and availability. Please try again in a few minutes before placing your order.",
+        },
+        { status: 503 },
+      );
+    }
     if (error instanceof StaleCatalogueError) {
       return Response.json({ code: error.code, message: error.message }, { status: error.status });
     }

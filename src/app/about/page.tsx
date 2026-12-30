@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, CakeSlice, UtensilsCrossed, Wheat } from "lucide-react";
+import { ContentReviewBanner } from "@/components/layout/content-review-banner";
+import { aboutContentMeta } from "@/data/about-content";
 import { serverServices } from "@/services/server";
 import { pageMetadata } from "@/lib/seo";
 
@@ -31,6 +33,9 @@ export default async function AboutPage() {
   const business = await serverServices.businessInfo.getBusinessInfo();
   return (
     <>
+      {!aboutContentMeta.ownerApproved ? (
+        <ContentReviewBanner detail="Our story text is being finalised with the business owner. Wording here may change before publication." />
+      ) : null}
       <header className="container-page py-12 sm:py-16 lg:py-20">
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           <div>

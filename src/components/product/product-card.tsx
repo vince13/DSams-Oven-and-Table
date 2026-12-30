@@ -1,7 +1,7 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
+import { ProductResponsiveImage } from "@/components/product/product-responsive-image";
 import { Plus, ArrowRight, Clock3 } from "lucide-react";
 import type { Product } from "@/types";
 import { formatPrice } from "@/lib/format";
@@ -76,9 +76,8 @@ export function ProductCard({
           aria-hidden="true"
           className="absolute inset-0"
         >
-          <Image
-            src={product.image.src}
-            alt={product.image.alt}
+          <ProductResponsiveImage
+            image={product.image}
             fill
             priority={priority}
             sizes="(max-width: 640px) 92vw, (max-width: 1024px) 45vw, 300px"

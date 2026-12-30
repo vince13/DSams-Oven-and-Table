@@ -96,11 +96,17 @@ tests/                       Browser flows and screenshot/review helpers
 
 Money is integer **kobo**, displayed as Nigerian naira. Product prices, recipes, availability, delivery fees, hours and preparation times are not approved business facts. Replace data centrally rather than editing page components. The header and footer use the business-supplied logo variants; the surrounding colour/type system remains a design proposal.
 
-`docs/FUTURE-BOMI-INTEGRATION.md` maps each service to future capabilities, request/response expectations, errors, stock/fulfilment dependencies, authentication and payment boundaries.
+`docs/BOMI-INTEGRATION.md` documents connected operation, environment variables, status routes, and failure diagnosis. `docs/CATALOGUE-RESILIENCE.md` explains healthy, degraded, and unavailable catalogue states and checkout rules.
 
 When the four server-only BOMI variables in `.env.example` are set, the website reads the published BOMI catalogue and places guest orders through the signed Storefront Commerce API. The browser talks only to this origin. Signing secrets must never be prefixed with `NEXT_PUBLIC_`. Without those variables, the site stays on the demonstration catalogue and local checkout. After the variables are set, BOMI is the only catalogue: demonstration products are not mixed in, and a BOMI failure does not restore the demonstration catalogue. Existing `/products/[slug]` URLs, saved carts and local photographs are preserved where they can be matched unambiguously. `/api/storefront/status` reports configuration and catalogue health without returning secrets. Payments remain off; connected checkout uses `paymentMethod: not_required`. Demo status, local reset and success messaging still require explicit production review before live launch.
 
-`docs/QA-HANDOVER.md` records the latest verified checks, incomplete browser coverage and rerun instructions. `docs/PROJECT-REVIEW.md` records the initial codebase audit, research sources and design decisions. `docs/ASSETS.md` records image sources, illustrative use and required owner replacements. Font licensing is in `src/app/fonts/OFL.txt`.
+`docs/QA-HANDOVER.md` records test commands, new coverage, and manual follow-ups. `docs/PROJECT-REVIEW.md` summarises architecture and design decisions. Font licensing is in `src/app/fonts/OFL.txt`.
+
+Connected BOMI smoke tests (separate from demo QA):
+
+```sh
+RUN_CONNECTED_BOMI=1 npm run test:connected-bomi
+```
 
 ## Privacy and reset
 

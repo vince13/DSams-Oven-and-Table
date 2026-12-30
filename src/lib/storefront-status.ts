@@ -5,10 +5,17 @@ export type StorefrontConnectionState =
   | "connected"
   | "temporarily_unavailable";
 
+export type CatalogueHealthState = "healthy" | "degraded" | "unavailable" | "not_configured";
+
 export interface StorefrontStatusPayload {
   configured?: boolean;
   connected?: boolean;
   catalogueAvailable?: boolean;
+  catalogueHealth?: CatalogueHealthState;
+  catalogueBrowseable?: boolean;
+  lastCatalogueRefresh?: string | null;
+  probeLatencyMs?: number | null;
+  failureCategory?: string | null;
   state?: StorefrontConnectionState | string;
 }
 

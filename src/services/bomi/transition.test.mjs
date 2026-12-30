@@ -1,7 +1,13 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { mapBomiCatalogue, resolveMappedProduct } from "./map-catalogue.ts";
-import { resolveProductImages, isAllowedMediaTarget, GENERIC_PRODUCT_IMAGE } from "./images.ts";
+import {
+  resolveProductImages,
+  isAllowedMediaTarget,
+  normalizeBomiMediaUrl,
+  GENERIC_PRODUCT_IMAGE,
+} from "./images.ts";
+import { resetCatalogueResilienceCache } from "./catalogue-resilience.ts";
 import { migrateSavedCart, matchCatalogueProduct } from "../../lib/cart-migration.ts";
 import { storefrontIsConfigured } from "../../lib/storefront-status.ts";
 import { assertLiveCatalogueItems, StaleCatalogueError } from "./order-guard.ts";
@@ -220,6 +226,29 @@ test("generic fallback is used only when neither image exists", () => {
   assert.equal(images.image.src, GENERIC_PRODUCT_IMAGE.src);
 });
 
+test("relative BOMI media paths resolve against the configured API base", () => {
+  const original = {
+    BOMI_API_URL: process.env.BOMI_API_URL,
+    BOMI_STOREFRONT_KEY_PREFIX: process.env.BOMI_STOREFRONT_KEY_PREFIX,
+    BOMI_STOREFRONT_SIGNING_SECRET: process.env.BOMI_STOREFRONT_SIGNING_SECRET,
+    BOMI_MEDIA_BASE_URL: process.env.BOMI_MEDIA_BASE_URL,
+  };
+  try {
+    process.env.BOMI_API_URL = "https://api.bomi.example.test";
+    process.env.BOMI_STOREFRONT_KEY_PREFIX = "sf_test";
+    process.env.BOMI_STOREFRONT_SIGNING_SECRET = "secret";
+    assert.equal(
+      normalizeBomiMediaUrl("/media/public/loaf.jpg"),
+      "https://api.bomi.example.test/media/public/loaf.jpg",
+    );
+  } finally {
+    for (const [key, value] of Object.entries(original)) {
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
+    }
+  }
+});
+
 test("media proxy allowlist rejects unauthorised origins and credentials", () => {
   assert.equal(
     isAllowedMediaTarget(new URL("https://media.example.test/loaf.jpg"), ["https://media.example.test"]),
@@ -306,11 +335,14 @@ test("status diagnostics distinguish configuration and upstream failures without
     assert.equal(unavailable.state, "temporarily_unavailable");
 
     resetStorefrontStatusCache();
+    resetCatalogueResilienceCache();
     globalThis.fetch = async () => new Response(JSON.stringify({ products: [] }), { status: 200 });
     const connected = await diagnoseStorefrontConnection();
     assert.equal(connected.state, "connected");
     assert.equal(connected.catalogueAvailable, true);
+    assert.equal(connected.catalogueHealth, "healthy");
   } finally {
+    resetCatalogueResilienceCache();
     globalThis.fetch = originalFetch;
     for (const [key, value] of Object.entries(original)) {
       if (value === undefined) delete process.env[key];

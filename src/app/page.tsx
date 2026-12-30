@@ -16,6 +16,8 @@ import {
 } from "lucide-react";
 import type { Metadata } from "next";
 import { serverServices } from "@/services/server";
+import { CatalogueAvailabilityNotice } from "@/components/catalogue/catalogue-availability";
+import { catalogueIsBrowseable } from "@/lib/catalogue-availability";
 import { loadCatalogueSnapshot } from "@/services/bomi/safe-catalogue";
 import { formatPrice } from "@/lib/format";
 import { ProductGrid } from "@/components/product/product-grid";
@@ -50,6 +52,7 @@ export default async function HomePage() {
     loadStorefrontSiteContent(),
   ]);
   const { products, categories } = snapshot;
+  const browseable = catalogueIsBrowseable(snapshot.availability);
   const connected = bomiStorefrontConfigured();
   const confirmedHours = hoursAreConfirmed(siteContent.openingHoursNote)
     ? siteContent.openingHoursNote
@@ -98,9 +101,10 @@ export default async function HomePage() {
 
   return (
     <>
-    {!snapshot.available ? (
-      <p className="container-page pt-6 text-sm leading-7 text-muted">Online ordering is not open yet. The catalogue is temporarily unavailable — please try again later or contact us to enquire.</p>
-    ) : null}
+    <CatalogueAvailabilityNotice
+      availability={snapshot.availability}
+      refreshedAt={snapshot.refreshedAt}
+    />
       <section className="relative overflow-hidden bg-cream">
         <div
           aria-hidden
@@ -304,6 +308,7 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {browseable && bestsellers.length > 0 ? (
       <section className="border-y border-line bg-paper py-16 sm:py-20">
         <div className="container-page">
           <SectionHeading
@@ -327,6 +332,7 @@ export default async function HomePage() {
           />
         </div>
       </section>
+      ) : null}
 
       <section className="overflow-hidden bg-shell py-16 sm:py-20 lg:py-24">
         <div className="container-page grid items-center gap-12 lg:grid-cols-[0.92fr_1.08fr] lg:gap-20">
@@ -359,6 +365,7 @@ export default async function HomePage() {
               to make the everyday feel considered.
             </p>
 
+            {browseable && breads.length > 0 ? (
             <div className="mt-8 divide-y divide-line border-y border-line">
               {breads.map((bread) => (
                 <Link
@@ -393,6 +400,7 @@ export default async function HomePage() {
                 </Link>
               ))}
             </div>
+            ) : null}
 
             <Link
               href="/bread"
@@ -405,6 +413,7 @@ export default async function HomePage() {
         </div>
       </section>
 
+      {browseable && featuredDishes.length > 0 ? (
       <section className="bg-paper py-16 sm:py-20 lg:py-24">
         <div className="container-page">
           <SectionHeading
@@ -433,6 +442,7 @@ export default async function HomePage() {
           />
         </div>
       </section>
+      ) : null}
 
       <section className="overflow-hidden bg-cocoa py-16 text-white sm:py-20 lg:py-24">
         <div className="container-page grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
@@ -463,6 +473,7 @@ export default async function HomePage() {
               </Link>
             </div>
 
+            {browseable && cakes.length > 0 ? (
             <div className="mt-9 grid gap-3 border-t border-white/10 pt-6 sm:grid-cols-3">
               {cakes.map((cake) => (
                 <Link
@@ -490,6 +501,7 @@ export default async function HomePage() {
                 </Link>
               ))}
             </div>
+            ) : null}
           </div>
 
           <div className="relative mx-auto w-full max-w-[500px] lg:mx-0 lg:ml-auto">

@@ -1,5 +1,6 @@
 import type { ProductImage } from "../../types";
 import { resolveSiteEnvironment } from "../../lib/site";
+import { readBomiStorefrontConfig } from "./config";
 import { websiteIdentityBySlug } from "./website-identity";
 
 export const GENERIC_PRODUCT_IMAGE: ProductImage = {
@@ -24,11 +25,35 @@ export function siteImagePath(
   return null;
 }
 
-export function proxiedMediaUrl(url: string): string {
-  if (url.startsWith("/images/") || url.startsWith("/api/storefront/media/")) return url;
-  const localPath = siteImagePath(url);
+export function normalizeBomiMediaUrl(url: string): string {
+  const trimmed = url.trim();
+  if (!trimmed) return trimmed;
+  if (trimmed.startsWith("/images/") || trimmed.startsWith("/api/storefront/media/")) {
+    return trimmed;
+  }
+  const localPath = siteImagePath(trimmed);
   if (localPath) return localPath;
-  return `/api/storefront/media/${Buffer.from(url, "utf8").toString("base64url")}`;
+  if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) return trimmed;
+  if (trimmed.startsWith("/")) {
+    const config = readBomiStorefrontConfig();
+    const base = config?.mediaBaseUrl?.trim() || config?.apiUrl?.trim();
+    if (base) {
+      try {
+        return new URL(trimmed, base.replace(/\/+$/, "") + "/").toString();
+      } catch {
+        return trimmed;
+      }
+    }
+  }
+  return trimmed;
+}
+
+export function proxiedMediaUrl(url: string): string {
+  const normalized = normalizeBomiMediaUrl(url);
+  if (normalized.startsWith("/images/") || normalized.startsWith("/api/storefront/media/")) {
+    return normalized;
+  }
+  return `/api/storefront/media/${Buffer.from(normalized, "utf8").toString("base64url")}`;
 }
 
 /**

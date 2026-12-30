@@ -1,7 +1,6 @@
 import type { ProductCatalogService, MenuService } from "@/services/contracts";
-import { BomiStorefrontError, requestBomiStorefront } from "./client";
-import { mapBomiCatalogue, resolveMappedProduct } from "./map-catalogue";
-import type { BomiCatalogue } from "./types";
+import { loadBrowsableMappedCatalogue } from "./catalogue-resilience";
+import { resolveMappedProduct } from "./map-catalogue";
 import { websiteProductIdentities } from "./website-identity";
 
 export class CatalogueUnavailableError extends Error {
@@ -12,29 +11,8 @@ export class CatalogueUnavailableError extends Error {
 }
 
 async function loadMapped() {
-  try {
-    const products: BomiCatalogue["products"] = [];
-    for (let offset = 0; offset < 10_000; offset += 100) {
-      const page = await requestBomiStorefront<BomiCatalogue>(
-        `/api/v1/storefront/catalogue?limit=100&offset=${offset}`,
-      );
-      products.push(...page.products);
-      if (page.products.length < 100) break;
-    }
-    return mapBomiCatalogue({ products });
-  } catch (error) {
-    if (error instanceof CatalogueUnavailableError) throw error;
-    if (error instanceof BomiStorefrontError) {
-      throw new CatalogueUnavailableError(
-        error.status === 401
-          ? "The catalogue is temporarily unavailable. Please try again shortly."
-          : error.status === 404
-            ? "This storefront catalogue is not available."
-            : "The catalogue is temporarily unavailable. Please try again shortly.",
-      );
-    }
-    throw new CatalogueUnavailableError();
-  }
+  const { mapped } = await loadBrowsableMappedCatalogue();
+  return mapped;
 }
 
 export const bomiProductCatalogue: ProductCatalogService = {

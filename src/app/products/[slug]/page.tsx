@@ -97,7 +97,9 @@ export default async function ProductPage({
 
   const snapshot = await loadCatalogueSnapshot();
   const [related, business] = await Promise.all([
-    snapshot.available ? serverServices.catalogue.getRelatedProducts(product.id, 4) : Promise.resolve([]),
+    snapshot.availability !== "unavailable"
+      ? serverServices.catalogue.getRelatedProducts(product.id, 4)
+      : Promise.resolve([]),
     serverServices.businessInfo.getBusinessInfo(),
   ]);
   const categories = snapshot.categories;
@@ -157,6 +159,7 @@ export default async function ProductPage({
                 image={product.image}
                 gallery={product.gallery}
                 name={product.name}
+                showDemoBadge={!bomiStorefrontConfigured()}
               />
               {product.galleryNote && (
                 <p className="mt-3 rounded-xl border border-honey/40 bg-honey-light/20 p-3 text-xs leading-5 text-muted">
