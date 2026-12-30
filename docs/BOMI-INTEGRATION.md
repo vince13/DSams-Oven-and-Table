@@ -11,11 +11,27 @@ Set these **server-only** variables (never `NEXT_PUBLIC_*`):
 | `BOMI_API_URL` | BOMI API origin used for signed storefront requests |
 | `BOMI_STOREFRONT_KEY_PREFIX` | Storefront credential prefix for this hostname |
 | `BOMI_STOREFRONT_SIGNING_SECRET` | HMAC signing secret for storefront requests |
-| `BOMI_MEDIA_BASE_URL` | Optional media CDN/origin when BOMI returns relative `/media/...` paths |
+| `BOMI_PUBLIC_MEDIA_BASE_URL` | Optional media CDN/origin when BOMI returns relative media paths |
 
 See `.env.example` for shape and notes. Do not commit real values.
 
 Obtain the signing secret only through the approved BOMI storefront credential workflow for this hostname (Management → Storefront). Documentation placeholders such as `<issued-secret>` are rejected by `npm run test:connected-bomi`. Do not invent, commit, or log secrets.
+
+## Current D Sams registration (verified 30 December 2026)
+
+| Record | Value |
+| --- | --- |
+| BOMI API | `https://bomi-gtxf.onrender.com` |
+| Storefront | `127c440f-a853-4794-a00b-53dacaed8564` |
+| Tenant / business | `b98b020f-3696-4309-bf8d-30870d0890fa` / `4f7342ef-3379-48dc-94df-ec7c6329c752` |
+| Hostname | `dsamsovenandtable.com` (primary, active) |
+| Credential prefix | `sf_c27bf29d309daea4` |
+| Credential | Active, bound only to this storefront |
+| Publication | `published` / status `active` |
+| Catalogue | 35 published products on this storefront |
+| Capabilities | catalogue, delivery, collection, guest checkout, order tracking, consent enabled; online payment and registered accounts disabled |
+
+The local signing secret is held only in gitignored env files. It is not recorded here.
 
 ## Behaviour summary
 
@@ -33,6 +49,7 @@ Obtain the signing secret only through the approved BOMI storefront credential w
 | `/api/storefront/status` | Safe health summary (no secrets) |
 | `/api/storefront/orders` | Guest order placement with live validation |
 | `/api/storefront/media/*` | Proxied product media with allowlisting |
+| `/api/storefront/checkout-context` | Delivery, collection, geography and published policies |
 
 ## Connected verification
 
@@ -45,6 +62,10 @@ RUN_CONNECTED_BOMI=1 npm run test:connected-bomi
 
 This checks live catalogue load, status diagnostics, media URL normalisation, and confirms demo product IDs are absent. It does **not** place orders.
 
+Latest local result (30 December 2026): **passed**. 35 products, `catalogueHealth: healthy`, `browseMode: healthy`. HTTP success alone is not treated as proof; the returned product IDs, names, prices and availability were matched to the D Sams BOMI storefront records.
+
+Local HEAD BFF confirmation: `GET /api/storefront/catalogue` returned 35 healthy BOMI products; `GET /api/storefront/checkout-context` returned storefront `127c440f-a853-4794-a00b-53dacaed8564`; `POST /api/storefront/orders` with demonstration ID `prod-party-jollof` returned HTTP 409 `stale_catalogue`.
+
 ## Failure diagnosis
 
 | Symptom | Likely cause |
@@ -52,10 +73,15 @@ This checks live catalogue load, status diagnostics, media URL normalisation, an
 | 503 `catalogue_unavailable` | BOMI down, cold start, or auth/publish issues; no cache |
 | Degraded banner | Live fetch failed; last good cache served for browse |
 | `catalogue_validation_unavailable` on checkout | Live validation could not reach BOMI — order blocked |
+| `stale_catalogue` on checkout | Demo IDs, unknown products, or options that are no longer current |
+| 401 `storefront_unauthorized` | Missing/invalid signing headers, revoked credential, or placeholder secret |
+| 404 `storefront_not_published` | Storefront exists but is not published |
 | Media 404 via proxy | Wrong media base URL, unpublished asset, or allowlist mismatch |
-| Relative `/media/...` 404 in HTML | Set `BOMI_MEDIA_BASE_URL` or ensure `BOMI_API_URL` resolves media paths |
+| Relative media path 404 in HTML | Set `BOMI_PUBLIC_MEDIA_BASE_URL` or ensure `BOMI_API_URL` resolves media paths |
 
-Server logs use `[dsams.catalogue] live_fetch_failed` with a failure category (timeout, upstream_5xx, etc.).
+Server logs use `[dsams.catalogue] live_fetch_failed` with a failure category (timeout, upstream_5xx, etc.). Unsigned BOMI catalogue requests return HTTP 401.
+
+Current published product images are absolute `https://dsamsovenandtable.com/images/...` URLs (or the equivalent local `/images/...` path after mapping). `BOMI_PUBLIC_MEDIA_BASE_URL` remains optional until BOMI returns relative managed-media paths for published products.
 
 ## Future capabilities
 

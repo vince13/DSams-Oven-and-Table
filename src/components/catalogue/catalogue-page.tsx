@@ -149,7 +149,7 @@ export async function CataloguePage({ collection }: { collection: Collection }) 
         refreshedAt={snapshot.refreshedAt}
       />
       {browseable ? (
-        <CatalogueBrowser products={products} categories={categories} showMealPeriods={collection === "restaurant" || collection === "all"} title={content.catalogueTitle} />
+        <CatalogueBrowser products={products} categories={categories} showMealPeriods={collection === "restaurant" || collection === "all"} title={content.catalogueTitle} connected={connected} />
       ) : null}
 
       <section aria-labelledby="enquiry-heading" className="container-page pb-10 sm:pb-16">

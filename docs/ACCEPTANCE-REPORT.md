@@ -1,11 +1,11 @@
 # D Sams — consolidated acceptance report
 
 **Date:** 2026-12-30  
-**Technical recommendation:** **NO-GO** for technical acceptance (connected BOMI gate still blocked).  
-**Release recommendation:** **NO-GO** for push/deploy (also requires separate owner authorization).  
+**Technical recommendation:** **GO** for connected technical acceptance of the current D Sams storefront integration.  
+**Release recommendation:** **NO-GO** for push/deploy until the owner separately authorizes those actions.  
 **Repository:** `DSams Oven & Table/` only. Parent BOMI remains `?? DSams Oven & Table/` with no parent staging or commits.
 
-This report records evidence. Technical acceptance is not permission to deploy.
+This report records evidence. Technical acceptance is not permission to deploy. Payments were not activated. No successful live order was placed.
 
 ## Implementation commits
 
@@ -19,35 +19,116 @@ This report records evidence. Technical acceptance is not permission to deploy.
 | `cfaf98d` | BOMI credential guidance |
 | `bb7eec5` | Acceptance report commit list |
 | `1277696` | Full E2E evidence, remaining test corrections, documentation |
+| `07f5c35` | Close-out commit SHA in acceptance documentation |
 
-## WP01 — Connected BOMI verification
+Uncommitted working-tree corrections from this verification (not yet committed): connected-mode catalogue and product-purchase copy, plus this evidence update. `.env.local` remains gitignored.
 
-| Item | Status |
+## WP01 — Existing connection
+
+| Item | Finding |
 | --- | --- |
-| Placeholder detection | **Verified** — `placeholderSecret: true` |
-| Live authentication, publication, hostname, catalogue | **Blocked** — genuine signing secret not supplied |
-| Auth bypass / weakened controls | **Not introduced** |
+| `BOMI_API_URL` | `https://bomi-gtxf.onrender.com` |
+| `BOMI_STOREFRONT_KEY_PREFIX` | Valid shape; matches issued D Sams prefix `sf_c27bf29d309daea4` |
+| Local signing secret before this session | Present as placeholder `<issued-secret>` |
+| Local signing secret after this session | Genuine issued secret installed from the approved local credential file for storefront `127c440f-…`. Secret not printed or committed. |
+| Optional media base | Local placeholder. Current published product media resolve without it. |
+| Client / signing | Existing HMAC-SHA256 BFF client retained. Integration was not rebuilt. |
+| Production website | Already configured. `GET https://dsamsovenandtable.com/api/storefront/status` returned `configured: true`, `connected: true`, `catalogueAvailable: true`, `state: connected`. |
 
-Command:
+The signing secret was **valid and correctly associated with D Sams**. It was not missing on the production host, not associated with another storefront, and not left as a local placeholder after the approved credential file was applied.
 
-```sh
-RUN_CONNECTED_BOMI=1 npm run test:connected-bomi
-```
+## WP02 — BOMI-side configuration
 
-Result: **exit 2**. Output (no secrets):
+Read-only hosted inspection. No BOMI security settings were changed and no extra permissions were granted.
+
+| Check | Result |
+| --- | --- |
+| Storefront exists | `127c440f-a853-4794-a00b-53dacaed8564`, slug `dsams-oven-and-table` |
+| Tenant / business | `b98b020f-3696-4309-bf8d-30870d0890fa` / `4f7342ef-3379-48dc-94df-ec7c6329c752` |
+| Status / publication | `active` / `published` |
+| Hostname | `dsamsovenandtable.com`, primary, active. `www` redirects to the apex. |
+| Credential | `3b8f8b1e-d3ea-4c64-87af-e1d0749127f0`, prefix `sf_c27bf29d309daea4`, active, last used during this verification |
+| Catalogue permission | `catalogue` enabled; 35 published storefront catalogue rows |
+| Other capabilities | delivery, collection, guest checkout, order tracking, consent enabled; `online_payment` and `registered_accounts` disabled |
+| Media | 37 approved public media rows. Published products currently use approved D Sams website image URLs. Five withdrawn relative `commerce/...` objects are not on the live catalogue. |
+| BOMI API health | `/health` and `/health/ready` recovered after a free-plan cold start. Unsigned catalogue request: HTTP 401 `storefront_unauthorized`. |
+
+20 December 2026 reports recorded this storefront as unpublished with an empty catalogue. That historical state is superseded by the 30 December 2026 hosted inspection above.
+
+## WP03 — Connected verification
+
+Original local failure, preserved:
 
 ```text
-Connected verification blocked: BOMI env is missing or still uses placeholders.
-placeholderApiUrl: false
-placeholderKeyPrefix: false
+RUN_CONNECTED_BOMI=1 npm run test:connected-bomi
+exit 2
 placeholderSecret: true
 ```
 
-`.env.local` still contains `BOMI_STOREFRONT_SIGNING_SECRET=<issued-secret>`. Demo E2E results are **not** production integration evidence.
+After the genuine secret was installed through the approved local credential channel:
 
-**Owner action:** supply the genuine BOMI-issued signing secret through the approved secure channel, then re-run the connected verification command.
+```text
+Connected BOMI verification passed. {
+  products: 35,
+  catalogueHealth: 'healthy',
+  browseMode: 'healthy',
+  latencyMs: 1817
+}
+exit 0
+```
 
-## WP02 — Automated testing
+| Requirement | Evidence |
+| --- | --- |
+| Authentication | Signed catalogue requests succeed. Invalid/unsigned requests return 401. |
+| Storefront authorization | Checkout context `storefrontId` is `127c440f-a853-4794-a00b-53dacaed8564`. |
+| Catalogue retrieval | 35 products returned from BOMI through the D Sams BFF. |
+| Storefront identity | All 35 IDs match the D Sams tenant catalogue. |
+| Names and prices | Exact match to hosted BOMI rows. Example: Party Jollof Rice `8a6e75ee-8a92-4739-af69-3ba44246dfbe` is **₦8,000** / `800000` minor units. The demonstration catalogue price for the same dish is ₦6,500. |
+| Availability | 34 `available`, 1 `pre-order` (Wedding & Event Cake), matching BOMI `in_stock` / `made_to_order` / `preorder`. |
+| Media | Product images load. Mapped sources are `/images/...`. Local `/images/jollof-rice.jpg` returned HTTP 200 `image/jpeg`. |
+| Upstream errors | Unsigned BOMI 401. Demo product IDs rejected at checkout with 409 `stale_catalogue`. |
+| No demonstration substitution | Zero `prod-` IDs. Catalogue IDs are BOMI UUIDs. |
+
+### Local HEAD BFF confirmation
+
+Current D Sams HEAD, with the genuine credential, retrieved the live catalogue through its own BFF:
+
+| Check | Result |
+| --- | --- |
+| `GET /api/storefront/catalogue` | HTTP 200, `availability: healthy`, **35** products, **0** `prod-` IDs |
+| Party Jollof Rice | `8a6e75ee-8a92-4739-af69-3ba44246dfbe`, `800000` minor units, `available` |
+| `GET /api/storefront/status` | `configured: true`, `connected: true`, `state: connected`, `catalogueHealth: healthy` |
+| `GET /api/storefront/checkout-context` | HTTP 200, `storefrontId` `127c440f-a853-4794-a00b-53dacaed8564`, 5 delivery zones, privacy/returns/terms |
+| Demo product order | `POST /api/storefront/orders` with `prod-party-jollof` → **HTTP 409** `stale_catalogue`: “Demonstration products cannot be ordered on the connected storefront.” |
+| Unknown product order | HTTP 409 `stale_catalogue`: “A product is no longer in the current catalogue.” |
+
+No successful order was placed.
+
+## WP04 — Customer journey
+
+Verified against the live production site and the current local HEAD with the genuine credential.
+
+**Catalogue**
+- Production `/products` lists 35 items, including Party Jollof Rice at ₦8,000 and Weekend Bread Box at ₦11,000.
+- Product page `/products/party-jollof-rice` shows BOMI variant IDs and option deltas that match hosted prices.
+- Images load.
+- No duplicate or `prod-` demonstration products.
+
+**Resilience**
+- Live fetch of 35 products, then BOMI origin forced unreachable: browse mode `degraded`, 35 cached products retained, status `temporarily_unavailable` / `catalogueHealth: degraded`.
+- Live catalogue fetch used for orders failed with `CatalogueUnavailableError` in that condition, so cached browse data cannot authorize an order.
+- Unavailable and degraded copy remains in `catalogue-availability.tsx`.
+
+**Orders**
+- Production and local checkout retrieve live BOMI collection points, five delivery zones, and privacy/returns/terms policies.
+- Production checkout with Party Jollof Rice / Chicken / Regular showed **₦8,000**.
+- Demo ID `prod-party-jollof` → HTTP 409, order not confirmed.
+- Unknown UUID → HTTP 409, order not confirmed.
+- Payments remain off (`paymentMethod: not_required` only if a later authorized order is placed). No successful order was submitted in this verification.
+
+## Prior automated gates retained
+
+These earlier gates remain part of the acceptance trail. Demo E2E is not a substitute for the connected BOMI evidence above.
 
 | Gate | Result |
 | --- | --- |
@@ -55,78 +136,36 @@ placeholderSecret: true
 | `npm run test:checkout` | **7/7 pass** |
 | `npm run typecheck` | **Pass** |
 | `npm run build` | **Pass** |
-| Full E2E (207 tests, 3 viewports) | **198 passed, 9 skipped, 0 failed** in **19.7 min**, harness exit **0** |
-| Connected BOMI | **Blocked** (exit 2) |
+| Full demo E2E | **198 passed, 9 skipped, 0 failed**, 19.7 min, exit 0 |
+| Evidence | `docs/qa-evidence-e2e-2026-12-30/` |
 
-### First complete E2E run (not a timeout)
+## WP05 — Corrections
 
-- Duration: 28.0 min. Harness exit **1**.
-- Result: **196 passed, 3 failed, 8 skipped**.
-- Failures:
-  1. Mobile delivery checkout — Weekend Bread Box was not in the cart after a quick-add (cart showed 2 lines, not 3).
-  2. Tablet option merge — Regular jollof line was missing; Large quantity was 2.
-  3. Desktop mobile-nav test — `Open navigation menu` is hidden at 1440px; test waited 120s.
-- Evidence: `docs/qa-evidence-e2e-2026-12-30/full-suite-run.txt` and the three `error-context` copies in that folder.
-
-### Corrections
-
-- `tests/helpers.ts` — wait until demo cart storage reflects the expected quantity after add.
-- `tests/ordering.spec.ts` — wait after cinnamon, bread-box, and jollof option adds.
-- `tests/navigation-header.spec.ts` — skip the mobile-menu test on `desktop-1440` (desktop uses inline navigation; covered by the desktop header test).
-
-### Rerun
-
-- Affected files across all three projects: **15 passed, 3 skipped**.
-- Full suite: **198 passed, 9 skipped, 0 failed**, exit **0**.
-- Evidence: `docs/qa-evidence-e2e-2026-12-30/full-suite-rerun-pass.txt`.
-
-### Intentionally skipped E2E cases (replacement coverage)
-
-| Skip | Reason | Replacement |
-| --- | --- | --- |
-| TV display / typography tests on `mobile-375` and `tablet-768` | Those specs require landscape TV viewports | Same tests run on `desktop-1440` |
-| Desktop header “More” test on mobile/tablet | Inline desktop header is not shown below `lg` | `tests/navigation-header.spec.ts` desktop case on `desktop-1440` |
-| Mobile navigation keyboard tests on `desktop-1440` | Menu button is `lg:hidden` | Same tests on `mobile-375` and `tablet-768` |
-
-## WP03 — Resilience and order integrity
-
-Verified by unit tests and implementation review. **Not** verified against a live BOMI storefront.
-
-| Requirement | Evidence |
+| Defect | Correction |
 | --- | --- |
-| Storefront-key cache isolation | `catalogue-resilience.test.mjs` |
-| Failed refresh does not overwrite snapshot | same |
-| Orders use live catalogue only | `orders/route.ts` + `order-guard.ts` |
-| No demo substitution when configured | `safe-catalogue.ts`; QA uses `STOREFRONT_QA_DEMO` only |
-| In-process cache limits | `docs/CATALOGUE-RESILIENCE.md` |
+| Local `.env.local` still used placeholder signing secret | Installed the genuine issued secret from the approved local credential file. Not committed. |
+| Connected catalogue/product UI still used demonstration wording | Current HEAD now uses connected copy: published-catalogue pricing, “Loading your cart…”, and payment-not-taken wording. Demonstration wording remains for unconnected demo mode. |
 
-## WP04 — Customer-facing review (engineering, not owner sign-off)
+No authentication bypass, hardcoded credential, or mock catalogue was introduced. BOMI publication, credentials, hostname binding and permissions were already correct and were left unchanged.
 
-Demo-mode E2E covers homepage, catalogues, menu print/TV, product images, mobile/desktop navigation, enquiries with privacy consent, careers listing, checkout, and legal `noindex` routes.
+## Remaining owner items (not connection blockers)
 
-Still owner-gated:
-
-- About story (`ownerApproved: false`; review banner remains).
-- Final legal policy publication.
-- Production photography and approved business facts.
-- Live recruitment vacancies when BOMI publishes them.
-
-## WP05 — Operations
-
-Required production variables (values not recorded here): `BOMI_API_URL`, `BOMI_STOREFRONT_KEY_PREFIX`, `BOMI_STOREFRONT_SIGNING_SECRET`, optional `BOMI_PUBLIC_MEDIA_BASE_URL`, `NEXT_PUBLIC_SITE_URL`. Do not set `STOREFRONT_QA_DEMO` in production.
-
-Deploy and rollback: `docs/RELEASE-READINESS.md`.
+- About story still `ownerApproved: false`.
+- Website policy links and some BOMI product descriptions still contain demonstration/sample wording imported with the catalogue. That is business content, not a substitute catalogue.
+- Current production deployment still shows older demonstration UI copy. Current HEAD copy corrections are not deployed.
+- Push and production deploy remain unauthorized.
 
 ## Classification
 
 | Category | Items |
 | --- | --- |
-| **Completed and verified** | Unit, checkout, typecheck, build, full demo E2E after corrections |
-| **Implemented, not live-verified** | Connected catalogue, checkout revalidation against real BOMI, media fetch from BOMI |
-| **Blocked** | Genuine BOMI signing secret |
-| **Awaiting owner approval** | About content, legal publication, push/deploy authorization |
+| **Completed and verified** | BOMI registration, publication, hostname, credential binding, connected catalogue, live prices/availability, media load, checkout context, stale-order rejection, degraded browse, unit/typecheck |
+| **Corrected in this session** | Local signing secret installation; connected-mode customer copy |
+| **Awaiting owner approval** | About content, remaining sample catalogue wording, push/deploy authorization |
 | **Out of scope** | Payments, parent BOMI changes, new infrastructure |
 
 ## Final technical acceptance
 
-**NO-GO.** Full demo E2E now passes, but connected BOMI verification has not passed. Both technical gates are required.
+**GO** for technical acceptance of the connected D Sams × BOMI integration.
+
+**NO-GO** for push or deploy until the owner explicitly authorizes release. A successful connection test is not permission to deploy.

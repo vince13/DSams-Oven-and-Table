@@ -200,7 +200,7 @@ export default async function ProductPage({
 
               <div className="my-7 h-px bg-line" />
 
-              <ProductPurchase product={product} />
+              <ProductPurchase product={product} connected={bomiStorefrontConfigured()} />
 
               <div className="mt-8 grid gap-3 border-t border-line pt-6 sm:grid-cols-2">
                 <div className="flex gap-3 text-sm">

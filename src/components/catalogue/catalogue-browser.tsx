@@ -16,11 +16,13 @@ export function CatalogueBrowser({
   categories,
   showMealPeriods = false,
   title = "Find your favourite",
+  connected = false,
 }: {
   products: Product[];
   categories: ProductCategory[];
   showMealPeriods?: boolean;
   title?: string;
+  connected?: boolean;
 }) {
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("all");
@@ -115,12 +117,12 @@ export function CatalogueBrowser({
           <div className="rounded-3xl border border-dashed border-cocoa/20 bg-shell/50 px-6 py-16 text-center">
             <Search aria-hidden className="mx-auto mb-4 h-8 w-8 text-ember" />
             <h3 className="font-display text-3xl">Nothing on this table just yet.</h3>
-            <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-muted">Try another category, a different meal period or a shorter search. This is a sample catalogue, so some selections may be empty.</p>
+            <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-muted">Try another category, a different meal period or a shorter search.{connected ? "" : " This is a sample catalogue, so some selections may be empty."}</p>
             <button type="button" onClick={reset} className="mt-6 min-h-12 rounded-full bg-ember px-6 text-sm font-semibold text-white hover:bg-ember-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember">Show all items</button>
           </div>
         )}
       </div>
-      <p className="mt-7 text-xs leading-6 text-muted">Demonstration menu · Prices in NGN. “From” includes the lowest-priced required options. Photography, portions, prices and availability are illustrative, not confirmed business offerings.</p>
+      <p className="mt-7 text-xs leading-6 text-muted">{connected ? "Prices in NGN. “From” includes the lowest-priced required options. Prices and availability come from the published catalogue." : "Demonstration menu · Prices in NGN. “From” includes the lowest-priced required options. Photography, portions, prices and availability are illustrative, not confirmed business offerings."}</p>
     </section>
   );
 }
