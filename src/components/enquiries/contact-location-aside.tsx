@@ -50,7 +50,7 @@ export async function ContactLocationAside() {
         </li>
         <li className="flex gap-3">
           <Clock3 aria-hidden className="mt-0.5 h-5 w-5 shrink-0 text-ember" />
-          <span>{confirmedHours || business.hoursNote || "Call us to confirm today’s opening hours."}</span>
+          <span>{confirmedHours || business.hoursNote}</span>
         </li>
       </ul>
       <a

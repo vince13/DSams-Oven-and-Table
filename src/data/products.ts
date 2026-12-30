@@ -65,7 +65,7 @@ const sampleProducts: Product[] = [
     name: "Jollof & Grilled Fish",
     shortDescription: "Smoky rice with charred fish, vegetables and pepper sauce.",
     description:
-      "A generous plate of sample jollof rice paired with grilled fish, fresh vegetables and a bright pepper sauce. A composed dinner for a hungry appetite.",
+      "A generous plate our jollof rice paired with grilled fish, fresh vegetables and a bright pepper sauce. A composed dinner for a hungry appetite.",
     categoryId: "rice",
     kind: "restaurant",
     price: 950000,
@@ -87,7 +87,7 @@ const sampleProducts: Product[] = [
     name: "Vegetable & Egg Fried Rice",
     shortDescription: "A colourful pan of rice, vegetables and egg.",
     description:
-      "A colourful sample pan of fried rice tossed with vegetables and egg. A bright, satisfying addition to lunch or dinner.",
+      "A colourful pan of fried rice tossed with vegetables and egg. A bright, satisfying addition to lunch or dinner.",
     categoryId: "rice",
     kind: "restaurant",
     price: 850000,
@@ -108,7 +108,7 @@ const sampleProducts: Product[] = [
     name: "Grilled Chicken & Couscous",
     shortDescription: "Chicken, couscous and colourful vegetables in a bowl.",
     description:
-      "Grilled chicken with fluffy couscous, colourful vegetables and a fresh finish. A balanced sample bowl for a relaxed lunch.",
+      "Grilled chicken with fluffy couscous, colourful vegetables and a fresh finish. A balanced bowl for a relaxed lunch.",
     categoryId: "mains",
     kind: "restaurant",
     price: 900000,

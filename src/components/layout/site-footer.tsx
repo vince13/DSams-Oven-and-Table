@@ -3,6 +3,7 @@ import { Clock, MapPin, Mail, Phone } from "lucide-react";
 import { Logo } from "@/components/brand/logo";
 import { serverServices } from "@/services/server";
 import { bomiStorefrontConfigured } from "@/services/bomi/config";
+import { PAYMENT_FOOTER } from "@/lib/customer-messaging";
 import { hoursAreConfirmed, loadStorefrontSiteContent } from "@/services/bomi/site-content";
 
 const shopLinks = [
@@ -49,7 +50,7 @@ export async function SiteFooter() {
             <p className="mt-4 max-w-md text-sm leading-7 text-white/60">
               {connected
                 ? "Bakery, restaurant and celebration kitchen in Okposi, Ebonyi State."
-                : "A demonstration digital experience for a bakery, restaurant and celebration kitchen. Sample content will be replaced with approved business information."}
+                : "A preview of our bakery, restaurant and celebration kitchen in Okposi, Ebonyi State."}
             </p>
           </div>
 
@@ -110,7 +111,9 @@ export async function SiteFooter() {
                   <Clock aria-hidden className="mt-0.5 h-4 w-4 shrink-0 text-honey/80" />
                   <span>
                     {connected ? (
-                      <span className="block">{confirmedHours || "Hours to be confirmed"}</span>
+                      <span className="block">
+                        {confirmedHours || business.hoursNote || "See contact page for hours."}
+                      </span>
                     ) : (
                       <>
                         {business.openingHours.map((row) => <span key={row.days} className="block">{row.days}: {row.hours}</span>)}
@@ -143,11 +146,7 @@ export async function SiteFooter() {
                 </Link>
               ))}
             </nav>
-            <p>
-              {connected
-                ? "Payment is not taken on this website. Guest orders and enquiries are received by our team."
-                : "No orders, payments or enquiries are transmitted from this preview."}
-            </p>
+            <p>{connected ? PAYMENT_FOOTER : "No orders, payments or enquiries are transmitted from this preview."}</p>
           </div>
         </div>
       </div>

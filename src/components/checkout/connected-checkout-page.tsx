@@ -6,6 +6,7 @@ import { useCart } from "@/components/cart/cart-provider";
 import { Button } from "@/components/ui/button";
 import { clientServices } from "@/services/client";
 import type { FulfilmentType } from "@/types";
+import { PAYMENT_AT_CHECKOUT, PAYMENT_INTEGRATION_SHORT } from "@/lib/customer-messaging";
 import { EmptyCart, ItemSummary, OrderingHeader, OrderingLoading, Totals } from "./ordering-ui";
 
 interface CheckoutContext {
@@ -110,7 +111,7 @@ export function ConnectedCheckoutPage() {
       <OrderingHeader
         step={2}
         title="Guest checkout"
-        description="Place a real order with the business. Payment is not taken on this website."
+        description={PAYMENT_AT_CHECKOUT}
         confirmationLabel="Confirmation"
       />
       {!hydrated || (!context && !loadError) ? (
@@ -222,7 +223,7 @@ export function ConnectedCheckoutPage() {
             </label>
             {error ? <p role="alert" className="text-sm text-error">{error}</p> : null}
             <Button type="submit" disabled={busy}>{busy ? "Placing order…" : "Place order"}</Button>
-            <p className="text-xs text-muted">No card payment is requested. The business will confirm the order.</p>
+            <p className="text-xs text-muted">{PAYMENT_INTEGRATION_SHORT} We will confirm your order and contact you about payment.</p>
           </div>
           <aside className="rounded-3xl border border-line bg-paper p-5">
             <ItemSummary items={cart.items} />

@@ -18,7 +18,10 @@ test("four review drafts are complete and unpublished", () => {
     assert.doesNotMatch(draft.body, /Moniepoint/i);
   }
   assert.match(PRIVACY_POLICY_DRAFT.body, /careers\/privacy/);
-  assert.match(PRIVACY_POLICY_DRAFT.body, /Payment is not taken on this website/);
+  assert.match(PRIVACY_POLICY_DRAFT.body, /Online card payment is being connected/);
+  assert.match(PRIVACY_POLICY_DRAFT.body, /Guest checkout is open/);
+  assert.doesNotMatch(PRIVACY_POLICY_DRAFT.body, /Online ordering is not open yet/);
+  assert.doesNotMatch(TERMS_POLICY_DRAFT.body, /not yet offered for public ordering/);
   assert.match(TERMS_POLICY_DRAFT.body, /Submitting an order is a request/);
   assert.match(REFUNDS_POLICY_DRAFT.body, /automatic card reversal/);
   assert.match(ALLERGENS_POLICY_DRAFT.body, /absence of an allergen label does not mean the item is safe/);

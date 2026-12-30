@@ -9,6 +9,7 @@ import { formatPrice, unitPriceFor } from "@/lib/format";
 import { useCart } from "@/components/cart/cart-provider";
 import { QuantitySelector } from "@/components/ui/quantity-selector";
 import { productEnquiryHref, requiresEnquiry } from "@/components/product/product-options";
+import { PAYMENT_INTEGRATION_SHORT } from "@/lib/customer-messaging";
 import { cn } from "@/lib/utils";
 
 const action = "inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember";
@@ -21,7 +22,7 @@ export function ProductPurchase({ product, connected = false }: { product: Produ
   const soldOut = product.availability === "sold-out";
   const enquiryOnly = requiresEnquiry(product);
   const complete = (product.variations ?? []).every((variation) => !variation.required || selections.some((selection) => selection.variationId === variation.id && variation.options.some((option) => option.id === selection.optionId)));
-  const status = soldOut ? "Sold out" : enquiryOnly ? "By enquiry" : product.availability === "limited" ? "Limited availability" : connected ? "Available" : "Available in demo";
+  const status = soldOut ? "Sold out" : enquiryOnly ? "By enquiry" : product.availability === "limited" ? "Limited availability" : "Available";
 
   function selectOption(variationId: string, optionId: string) {
     const variation = product.variations?.find((item) => item.id === variationId);
@@ -46,7 +47,7 @@ export function ProductPurchase({ product, connected = false }: { product: Produ
         <div className="mt-6 rounded-3xl border border-line bg-shell/60 p-6">
           <p className="eyebrow text-ember">Made around your occasion</p>
           <h2 className="mt-3 font-display text-3xl tracking-tight">Price on enquiry</h2>
-          <p className="mt-3 text-sm leading-7 text-muted">Design, size, servings and finishing affect the final price. Share your date and ideas in {connected ? "an enquiry" : "a demonstration enquiry"}; this product cannot be added to the cart.</p>
+          <p className="mt-3 text-sm leading-7 text-muted">Design, size, servings and finishing affect the final price. Share your date and ideas in an enquiry; this product cannot be added to the cart.</p>
           <Link href={productEnquiryHref(product, selections)} className={cn(action, "mt-6 w-full bg-ember text-white hover:bg-ember-dark")}>Enquire about this {product.kind === "cake" ? "cake" : "product"}<ArrowUpRight aria-hidden className="h-4 w-4" /></Link>
         </div>
       ) : (
@@ -76,7 +77,7 @@ export function ProductPurchase({ product, connected = false }: { product: Produ
                         <span className="mt-1 text-xs text-muted">{option.priceDelta === 0 ? "No extra charge" : `${option.priceDelta > 0 ? "+" : "−"}${formatPrice(Math.abs(option.priceDelta))} to base`}</span>
                       </label>
                     ))}
-                    {variation.options.length === 0 && <p className="text-sm text-error">{connected ? "Options are not available right now. Please enquire instead." : "Options are not available in this sample. Please enquire instead."}</p>}
+                    {variation.options.length === 0 && <p className="text-sm text-error">Options are not available right now. Please enquire instead.</p>}
                   </div>
                 </fieldset>
               );
@@ -92,9 +93,9 @@ export function ProductPurchase({ product, connected = false }: { product: Produ
               </div>
             </div>
             <button type="submit" disabled={soldOut || !complete || !hydrated} className={cn(action, "mt-5 w-full bg-ember text-white hover:bg-ember-dark disabled:cursor-not-allowed disabled:bg-shell disabled:text-muted")}>
-              <ShoppingBag aria-hidden className="h-4 w-4" />{soldOut ? "Sold out" : !complete ? "Choose required options" : !hydrated ? (connected ? "Loading your cart…" : "Loading your demo cart…") : `Add to order · ${formatPrice(unitPrice * quantity)}`}
+              <ShoppingBag aria-hidden className="h-4 w-4" />{soldOut ? "Sold out" : !complete ? "Choose required options" : !hydrated ? "Loading your cart…" : `Add to order · ${formatPrice(unitPrice * quantity)}`}
             </button>
-            <p className="mt-3 text-center text-xs leading-5 text-muted">{connected ? "Payment is not taken on this website. Delivery, if selected, is calculated at checkout." : "Demonstration only. No payment or real order. Delivery, if selected, is calculated at checkout."}</p>
+            <p className="mt-3 text-center text-xs leading-5 text-muted">{connected ? `${PAYMENT_INTEGRATION_SHORT} Delivery, if selected, is calculated at checkout.` : "Preview mode. Delivery, if selected, is calculated at checkout."}</p>
           </div>
         </form>
       )}

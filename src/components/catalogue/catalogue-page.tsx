@@ -6,6 +6,7 @@ import { CatalogueBrowser } from "@/components/catalogue/catalogue-browser";
 import { CatalogueAvailabilityNotice } from "@/components/catalogue/catalogue-availability";
 import { catalogueIsBrowseable } from "@/lib/catalogue-availability";
 import { productsForCollection } from "@/lib/catalogue-collections";
+import { PAYMENT_INTEGRATION_SHORT } from "@/lib/customer-messaging";
 import { bomiStorefrontConfigured } from "@/services/bomi/config";
 
 export type Collection = "restaurant" | "bakery" | "bread" | "cakes" | "all";
@@ -119,7 +120,7 @@ export async function CataloguePage({ collection }: { collection: Collection }) 
             <div className="absolute inset-0 bg-linear-to-t from-cocoa/60 via-transparent to-transparent" />
             <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between gap-3 text-white sm:bottom-8 sm:left-8 sm:right-8">
               <p className="max-w-56 font-display text-2xl leading-tight">A little warmth.<br />A lot to love.</p>
-              <span className="rounded-full border border-white/50 bg-cocoa/40 px-3 py-2 text-[10px] font-bold uppercase tracking-wider">{connected ? "Website photograph" : "Sample imagery"}</span>
+              <span className="rounded-full border border-white/50 bg-cocoa/40 px-3 py-2 text-[10px] font-bold uppercase tracking-wider">{connected ? "From our kitchen" : "Preview imagery"}</span>
             </div>
           </div>
         </div>
@@ -154,7 +155,7 @@ export async function CataloguePage({ collection }: { collection: Collection }) 
         </div>
         <div className="mt-7 flex items-start gap-3 rounded-2xl border border-line p-5 text-sm text-muted">
           <ShoppingBag aria-hidden className="mt-0.5 h-5 w-5 shrink-0 text-ember" />
-          <p className="leading-6"><span className="font-semibold text-cocoa">Make yourself at home.</span> {connected ? "Add approved products to one cart, then choose collection or delivery at checkout. Payment is not taken on this website." : "Mix products in one demo cart, then explore collection or delivery at checkout. No payment is taken and no real order or enquiry is sent."}</p>
+          <p className="leading-6"><span className="font-semibold text-cocoa">Make yourself at home.</span> {connected ? `Add items to your cart, then choose collection or delivery at checkout. ${PAYMENT_INTEGRATION_SHORT}` : "Mix products in a preview cart, then explore collection or delivery at checkout."}</p>
         </div>
       </section>
     </>

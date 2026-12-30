@@ -5,6 +5,7 @@ import { demoBusinessInfoService } from "@/services/demo/business-info";
 import { bomiStorefrontConfigured } from "@/services/bomi/config";
 import { bomiMenuService, bomiProductCatalogue } from "@/services/bomi/catalogue";
 import { bomiCareersReadService } from "@/services/bomi/careers";
+import { bomiBusinessInfoService } from "@/services/bomi/business-info";
 
 const connected = bomiStorefrontConfigured();
 
@@ -16,6 +17,6 @@ const connected = bomiStorefrontConfigured();
 export const serverServices: ServerServiceContainer = {
   catalogue: connected ? bomiProductCatalogue : demoProductCatalogue,
   menu: connected ? bomiMenuService : demoMenuService,
-  businessInfo: demoBusinessInfoService,
+  businessInfo: connected ? bomiBusinessInfoService : demoBusinessInfoService,
   careers: bomiCareersReadService,
 };

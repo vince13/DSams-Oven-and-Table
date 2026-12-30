@@ -12,6 +12,7 @@ import { ProductPurchase } from "@/components/product/product-purchase";
 import { requiresEnquiry } from "@/components/product/product-options";
 import { ProductGrid } from "@/components/product/product-grid";
 import { JsonLd } from "@/components/seo/json-ld";
+import { PAYMENT_INTEGRATION_SHORT } from "@/lib/customer-messaging";
 import { pageMetadata } from "@/lib/seo";
 import { breadcrumbSchema, productSchema } from "@/lib/structured-data";
 import type { ProductKind } from "@/types";
@@ -174,7 +175,7 @@ export default async function ProductPage({
                   {category?.name ?? product.kind}
                 </span>
                 <span className="text-xs font-medium text-muted">
-                  {product.availabilityNote ?? (bomiStorefrontConfigured() ? "From the current catalogue" : "Sample product")}
+                  {product.availabilityNote ?? (bomiStorefrontConfigured() ? "From our menu" : "Preview listing")}
                 </span>
               </div>
 
@@ -208,7 +209,7 @@ export default async function ProductPage({
                   <div>
                     <p className="font-semibold text-cocoa">Collection available</p>
                     <p className="mt-0.5 text-xs leading-5 text-muted">
-                      {business.locationDisplay}. Collection times to be confirmed.
+                      {business.locationDisplay}. We confirm collection time when your order is accepted.
                     </p>
                   </div>
                 </div>
@@ -218,8 +219,8 @@ export default async function ProductPage({
                     <p className="font-semibold text-cocoa">Local delivery</p>
                     <p className="mt-0.5 text-xs leading-5 text-muted">
                       {bomiStorefrontConfigured()
-                        ? "Delivery timing is confirmed at checkout when published."
-                        : "Sample timing shown at checkout"}
+                        ? "Delivery areas and timing are confirmed at checkout."
+                        : "Delivery timing is shown at checkout in preview mode."}
                     </p>
                   </div>
                 </div>
@@ -228,8 +229,8 @@ export default async function ProductPage({
               <p className="mt-5 flex gap-2 text-[11px] leading-5 text-muted">
                 <ShieldCheck aria-hidden className="mt-0.5 h-4 w-4 shrink-0" />
                 {bomiStorefrontConfigured()
-                  ? "Price and availability come from the published catalogue. Payment is not taken on this website."
-                  : "Illustrative product, price and availability for this frontend demonstration. No payment is taken in this preview."}
+                  ? `Prices and availability come from our live menu. ${PAYMENT_INTEGRATION_SHORT}`
+                  : "Preview listing for layout and navigation testing."}
               </p>
             </div>
           </div>

@@ -9,6 +9,7 @@ import { Button, ButtonLink } from "@/components/ui/button";
 import { QuantitySelector } from "@/components/ui/quantity-selector";
 import { formatPrice } from "@/lib/format";
 import { storefrontIsConfigured, type StorefrontStatusPayload } from "@/lib/storefront-status";
+import { PAYMENT_INTEGRATION_SHORT } from "@/lib/customer-messaging";
 import { DemoWarning, EmptyCart, OrderingHeader, OrderingLoading, Totals } from "./ordering-ui";
 
 export function CartPage({ initialConnected = false }: { initialConnected?: boolean }) {
@@ -103,7 +104,7 @@ export function CartPage({ initialConnected = false }: { initialConnected?: bool
           )}
         </div>
       </section>
-      <aside aria-labelledby="cart-summary-heading" className="rounded-3xl border border-line bg-paper p-6 shadow-card sm:p-7 lg:sticky lg:top-28"><p className="eyebrow text-ember">Made for your moment</p><h2 id="cart-summary-heading" className="mb-6 mt-3 font-display text-3xl">Your order summary</h2><Totals subtotal={subtotal} /><p className="mt-4 text-xs leading-6 text-muted">{connected ? "Prices come from the published catalogue. Collection or delivery is confirmed at checkout." : "Illustrative prices. Select collection or delivery at checkout to see any configured demo charge."}</p>{unresolved.length > 0 ? <p className="mt-6 text-sm leading-6 text-error">Remove or reselect the unmatched items before checkout.</p> : <ButtonLink href="/checkout" className="mt-6 w-full">Continue to guest checkout<ArrowRight aria-hidden="true" className="h-4 w-4" /></ButtonLink>}<p className="mt-4 text-center text-xs leading-5 text-muted">{connected ? "No account. Payment is not taken on this website." : "No account. No payment. A local demonstration only."}</p></aside>
+      <aside aria-labelledby="cart-summary-heading" className="rounded-3xl border border-line bg-paper p-6 shadow-card sm:p-7 lg:sticky lg:top-28"><p className="eyebrow text-ember">Made for your moment</p><h2 id="cart-summary-heading" className="mb-6 mt-3 font-display text-3xl">Your order summary</h2><Totals subtotal={subtotal} /><p className="mt-4 text-xs leading-6 text-muted">{connected ? "Prices come from our live menu. Collection or delivery is confirmed at checkout." : "Preview prices. Select collection or delivery at checkout."}</p>{unresolved.length > 0 ? <p className="mt-6 text-sm leading-6 text-error">Remove or reselect the unmatched items before checkout.</p> : <ButtonLink href="/checkout" className="mt-6 w-full">Continue to guest checkout<ArrowRight aria-hidden="true" className="h-4 w-4" /></ButtonLink>}<p className="mt-4 text-center text-xs leading-5 text-muted">{connected ? `No account required. ${PAYMENT_INTEGRATION_SHORT}` : "No account. Preview checkout only."}</p></aside>
     </div>}</div>
   </div>;
 }

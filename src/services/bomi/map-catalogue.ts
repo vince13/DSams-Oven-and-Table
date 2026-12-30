@@ -2,6 +2,7 @@ import type { Availability, Product, ProductCategory, ProductKind } from "@/type
 import { resolveProductImages } from "./images";
 import { productKindForCategorySlug } from "./category-slug-kind";
 import type { BomiCatalogue, BomiCatalogueProduct } from "./types";
+import { approvedCatalogueCopy } from "../../lib/catalogue-approved-copy";
 import { isKnownWebsiteSlug, websiteIdentityById, websiteIdentityBySlug } from "./website-identity";
 
 const KINDS: ProductKind[] = ["restaurant", "bread", "cake", "pastry", "drink", "bundle"];
@@ -82,7 +83,11 @@ export function mapBomiProduct(
   const base = priced.reduce((lowest, variant) =>
     variant.amountMinor < lowest.amountMinor ? variant : lowest,
   );
-  const description = product.description?.trim() || product.name;
+  const approved = approvedCatalogueCopy(websiteSlug);
+  const description =
+    approved?.description?.trim() || product.description?.trim() || product.name;
+  const shortDescription =
+    approved?.shortDescription?.trim() || description.slice(0, 140);
   const images = resolveProductImages({
     slug: websiteSlug,
     name: product.name,
@@ -92,7 +97,7 @@ export function mapBomiProduct(
     id: product.id,
     slug: websiteSlug,
     name: product.name,
-    shortDescription: description.slice(0, 140),
+    shortDescription,
     description,
     categoryId: product.categorySlug ?? "menu",
     kind: kindFrom(product),
@@ -124,6 +129,9 @@ export function mapBomiProduct(
     featured: product.attributes.featured === true,
     bestseller: product.attributes.bestseller === true,
     enquiryOnly: product.attributes.enquiryOnly === true,
+    availabilityNote: approved?.availabilityNote?.trim() || undefined,
+    servingNote: approved?.servingNote?.trim() || undefined,
+    galleryNote: approved?.galleryNote?.trim() || undefined,
   };
 }
 

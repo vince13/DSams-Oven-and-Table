@@ -24,6 +24,7 @@ import { ProductGrid } from "@/components/product/product-grid";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { pageMetadata } from "@/lib/seo";
 import { bomiStorefrontConfigured } from "@/services/bomi/config";
+import { PAYMENT_INTEGRATION_SHORT } from "@/lib/customer-messaging";
 import { hoursAreConfirmed, loadStorefrontSiteContent } from "@/services/bomi/site-content";
 
 export const dynamic = "force-dynamic";
@@ -314,7 +315,11 @@ export default async function HomePage() {
           <SectionHeading
             eyebrow="Everyone's favourites"
             title="The ones people come back for."
-            description={connected ? "Approved dishes and bakes appear here after the catalogue is published." : "A small taste of the most-loved sample dishes and bakes across the business."}
+            description={
+              connected
+                ? "Dishes and bakes our guests order again and again."
+                : "A small taste of the most-loved dishes and bakes across the business."
+            }
             action={
               <Link
                 href="/restaurant"
@@ -454,8 +459,8 @@ export default async function HomePage() {
             </h2>
             <p className="mt-5 max-w-xl text-base leading-7 text-white/60">
               {connected
-                ? "Celebrations, birthdays, weddings, quiet wins. Approved cakes will appear after the catalogue is published, or you can tell us what you have in mind."
-                : "Celebrations, birthdays, weddings, quiet wins. Choose a sample cake to start with, or tell us what you have in mind and we'll show you how a personal order comes together."}
+                ? "Celebrations, birthdays, weddings, quiet wins. Browse the cake counter or tell us what you have in mind."
+                : "Celebrations, birthdays, weddings, quiet wins. Tell us what you have in mind and we will show you how a personal order comes together."}
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link
@@ -591,8 +596,8 @@ export default async function HomePage() {
             title="From our oven to your table."
             description={
               connected
-                ? "Ordering should feel as easy as pulling up a chair. Browse the approved catalogue, choose collection or delivery, and place a guest order. Payment is not taken on this website."
-                : "Ordering should feel as easy as pulling up a chair. Here is how the customer journey works in this demonstration."
+                ? `Ordering should feel as easy as pulling up a chair. Browse the menu, choose collection or delivery, and place a guest order. ${PAYMENT_INTEGRATION_SHORT}`
+                : "Ordering should feel as easy as pulling up a chair. Here is how the customer journey works in this preview."
             }
             align="center"
           />
@@ -609,16 +614,16 @@ export default async function HomePage() {
                 number: "02",
                 title: "Pick your moment",
                 body: connected
-                  ? "Choose collection or local delivery and a preferred time when those options are published."
-                  : "Choose collection or local delivery and a preferred demonstration time.",
+                  ? "Choose collection or local delivery and your preferred time."
+                  : "Choose collection or local delivery and a preferred time.",
               },
               {
                 icon: Truck,
                 number: "03",
                 title: "We bring it together",
                 body: connected
-                  ? "Review your order and complete guest checkout. Payment is not taken on this website."
-                  : "Review your order and complete the demonstration checkout. No real payment is taken.",
+                  ? `Review your order and complete guest checkout. ${PAYMENT_INTEGRATION_SHORT}`
+                  : "Review your order and complete the preview checkout.",
               },
             ].map((step) => (
               <div key={step.number} className="relative border-t border-line pt-6 text-center">
@@ -639,8 +644,8 @@ export default async function HomePage() {
           </div>
           <p className="mt-10 text-center text-[11px] text-muted">
             {connected
-              ? "Prices, availability and fulfilment details appear only after they are approved and published."
-              : "All prices, availability and timings are illustrative sample data."}
+              ? "Prices, availability and fulfilment options are shown in the catalogue and at checkout."
+              : "All prices, availability and timings are illustrative preview data."}
           </p>
         </div>
       </section>
@@ -708,8 +713,8 @@ export default async function HomePage() {
               Find us in {business.locationDisplay}. Call or email to speak
               with the team, or send an enquiry.{" "}
               {confirmedHours
-                ? `Opening hours: ${confirmedHours}. The exact map pin is still being confirmed.`
-                : "Opening hours and the exact map pin are still being confirmed."}
+                ? `Opening hours: ${confirmedHours}. For directions, see our contact page.`
+                : `Find us in ${business.locationDisplay}. Hours and directions are on our contact page.`}
             </p>
 
             <div className="mt-7 grid gap-5 sm:grid-cols-2">
@@ -720,7 +725,7 @@ export default async function HomePage() {
                 {confirmedHours ? (
                   <p className="mt-3 text-sm text-muted">{confirmedHours}</p>
                 ) : connected ? (
-                  <p className="mt-3 text-sm text-muted">Opening hours to be confirmed.</p>
+                  <p className="mt-3 text-sm text-muted">{business.hoursNote || "See our contact page for opening hours."}</p>
                 ) : (
                   <>
                     <dl className="mt-3 space-y-2 text-sm">

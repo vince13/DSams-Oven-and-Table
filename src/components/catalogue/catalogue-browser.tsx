@@ -122,7 +122,7 @@ export function CatalogueBrowser({
           </div>
         )}
       </div>
-      <p className="mt-7 text-xs leading-6 text-muted">{connected ? "Prices in NGN. “From” includes the lowest-priced required options. Prices and availability come from the published catalogue." : "Demonstration menu · Prices in NGN. “From” includes the lowest-priced required options. Photography, portions, prices and availability are illustrative, not confirmed business offerings."}</p>
+      <p className="mt-7 text-xs leading-6 text-muted">{connected ? "Prices in NGN. “From” includes the lowest-priced required options. Prices and availability come from our live menu." : "Preview menu · Prices in NGN. “From” includes the lowest-priced required options."}</p>
     </section>
   );
 }

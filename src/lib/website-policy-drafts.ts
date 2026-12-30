@@ -45,21 +45,21 @@ This notice covers customers and website visitors. Job applicants are covered by
 
 What this website currently does
 
-Online ordering is not open yet. The storefront and customer catalogue are not published for customer ordering. Payment is not taken on this website. Customer accounts are not offered. No analytics, advertising, or marketing tags are installed.
+Guest checkout is open for published catalogue items. Online card payment is being connected and will be available shortly; until then the business confirms orders and agrees payment with you directly. Customer accounts are not offered. No analytics, advertising, or marketing tags are installed.
 
-The website enquiry form currently saves details in the visitor’s browser. It does not send the enquiry to the D Sams inbox.
+Custom cake, catering and general enquiries are submitted through this website and stored securely for D Sams staff to respond.
 
-Careers vacancies are listed on this website. Genuine public applications are not open. A controlled owner-test path exists for checking recruitment. Applicant handling is described in the careers notice.
+Published careers vacancies can receive genuine applications. Applicant handling is described in the careers notice at https://dsamsovenandtable.com/careers/privacy.
 
-Information customers may provide when ordering opens
+Information customers may provide when ordering
 
-When guest checkout is published, an order can collect the customer’s full name, phone number, email address, order items, collection or delivery choice, delivery address where delivery is chosen, and any order notes. Checkout also records that the customer confirmed the privacy notice. There is no customer account login.
+A guest order can collect the customer’s full name, phone number, email address, order items, collection or delivery choice, delivery address where delivery is chosen, and any order notes. Checkout also records that the customer confirmed the privacy notice. There is no customer account login.
 
 The website does not ask for card details, because online payment is not enabled.
 
 Information used for custom cakes, catering and other enquiries
 
-The enquiry form can collect enquiry type, name, phone number, email address if given, preferred date, servings or guest numbers, occasion, indicative budget, product or option notes, and a message. At present those details stay in the visitor’s browser for up to 7 days unless the visitor clears them. If D Sams later connects the form to a business inbox, this notice will be updated before that change is treated as live.
+The enquiry form can collect enquiry type, name, phone number, email address if given, preferred date, servings or guest numbers, occasion, indicative budget, product or option notes, and a message. Those details are sent to D Sams for review and response.
 
 Why customer information is used
 
@@ -137,7 +137,7 @@ The website presents a bakery, restaurant, bread shop, cakes, pastries, drinks, 
 
 Current position
 
-Online ordering is not open. The customer catalogue is not published for ordering. Payment is not taken on this website. No card, transfer, or other online payment is collected at checkout. Customer accounts are not available. Orders are placed as a guest when ordering opens.
+Guest checkout is open for published catalogue items. Online card payment is being connected and will be available shortly. No card payment is collected at checkout today. Customer accounts are not available. Orders are placed as a guest.
 
 Using the website
 
@@ -149,7 +149,7 @@ Products, photographs and availability
 
 Product names, descriptions, photographs, options, prices and availability are shown only after they are approved and published. Photographs may be illustrative. A product may become unavailable even after it has been listed.
 
-BOMI currently holds 35 active catalogue products prepared for this storefront, including restaurant dishes, bread, cakes, pastries, drinks and bundles. Those products are not yet offered for public ordering.
+The published catalogue lists restaurant dishes, bread, cakes, pastries, drinks and bundles. Names, descriptions, photographs, options, prices and availability are those shown on the website at checkout.
 
 Prices and charges
 
@@ -163,7 +163,7 @@ Catalogue orders
 
 A catalogue order is an order for listed products with listed options. When ordering opens, the customer reviews the cart, chooses collection or delivery if those options are available, enters guest details, confirms the privacy notice, and submits the order.
 
-Submitting an order is a request. It is not accepted merely because the website shows a confirmation reference. D Sams accepts the order when the business confirms it. The current checkout message states that the business will confirm timing after the order is received. Payment is not taken on the website, and an order is not treated as paid online.
+Submitting an order is a request. It is not accepted merely because the website shows a confirmation reference. D Sams accepts the order when the business confirms it. The current checkout message states that the business will confirm timing after the order is received. Online card payment on the website is not yet live, and an order is not treated as paid online until D Sams confirms payment with you.
 
 If an item is unavailable after an order is submitted, D Sams will contact the customer. A substitute will be offered only with the customer’s agreement. If no suitable substitute is agreed, that item will be removed from the order.
 
@@ -229,7 +229,7 @@ For any cancellation, missing item, incorrect item or quality concern, contact $
 
 Current payment position
 
-Payment is not taken on this website. Online card payment, automatic refunds and payment reversals are not operational. No payment provider is processing customer website payments. Cash, transfer or any other settlement method, if used later, will be confirmed by D Sams when ordering or a booking is arranged.
+Online card payment on this website is being connected and will be available shortly. Automatic card refunds and payment reversals are not yet operational. Until online payment goes live, agreed payment methods are confirmed by D Sams when your order or booking is accepted.
 
 This draft does not promise a refund timetable, because no refund timetable has been confirmed.
 

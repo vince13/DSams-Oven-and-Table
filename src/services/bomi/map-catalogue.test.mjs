@@ -5,6 +5,35 @@ import { proxiedMediaUrl } from "./images.ts";
 import { signStorefrontRequest } from "./sign.ts";
 import { bomiStorefrontConfigured } from "./config.ts";
 
+test("uses approved website copy when BOMI description still has demonstration wording", () => {
+  const mapped = mapBomiProduct(
+    {
+      id: "8a6e75ee-8a92-4739-af69-3ba44246dfbe",
+      slug: "party-jollof-rice",
+      name: "Party Jollof Rice",
+      description: "Our sample party-style jollof is cooked with a rich tomato base.",
+      productType: "menu_item",
+      attributes: { legacyProductId: "prod-party-jollof" },
+      categorySlug: "rice",
+      categoryName: "Rice",
+      variants: [
+        {
+          id: "22222222-2222-4222-8222-222222222222",
+          sku: "P-1",
+          name: "Regular",
+          optionValues: {},
+          amountMinor: 800000,
+          availabilityStatus: "in_stock",
+        },
+      ],
+      media: [],
+    },
+    "party-jollof-rice",
+  );
+  assert.doesNotMatch(mapped?.description ?? "", /\bsample\b/i);
+  assert.match(mapped?.description ?? "", /party-style jollof/i);
+});
+
 test("maps menu_item bakery categories from commerce category slug, not as restaurant", () => {
   const croissants = mapBomiProduct({
     id: "11111111-1111-4111-8111-111111111111",

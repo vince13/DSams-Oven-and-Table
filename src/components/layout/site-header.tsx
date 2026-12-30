@@ -131,8 +131,8 @@ export function SiteHeader({ connected = false }: { connected?: boolean }) {
         <div className="container-page flex h-9 items-center justify-between gap-4 text-[11px] font-medium tracking-wide">
           <p className="truncate text-white/75">
             {connected
-              ? "Bakery, restaurant and celebrations · Online ordering"
-              : "Frontend demonstration · Sample menu, pricing and ordering"}
+              ? "Bakery, restaurant and celebrations · Order online"
+              : "Preview site · Menu and checkout for testing only"}
           </p>
           <span className="hidden shrink-0 rounded-full border border-honey/40 px-3 py-1 font-semibold uppercase tracking-[0.14em] text-honey sm:inline-flex">
             {connected ? "Okposi, Ebonyi State" : "Demo experience"}
@@ -274,8 +274,8 @@ export function SiteHeader({ connected = false }: { connected?: boolean }) {
             </button>
             <p className="mt-4 text-xs leading-relaxed text-muted">
               {connected
-                ? "Browse as a guest. Payment is not taken on this website."
-                : "Browse as a guest. No account or payment is required for this demonstration."}
+                ? "Browse as a guest. Online payment is being connected and will be available shortly."
+                : "Browse as a guest. No account is required in preview mode."}
             </p>
           </nav>
         </div>
