@@ -15,6 +15,8 @@ Set these **server-only** variables (never `NEXT_PUBLIC_*`):
 
 See `.env.example` for shape and notes. Do not commit real values.
 
+Obtain the signing secret only through the approved BOMI storefront credential workflow for this hostname (Management → Storefront). Documentation placeholders such as `<issued-secret>` are rejected by `npm run test:connected-bomi`. Do not invent, commit, or log secrets.
+
 ## Behaviour summary
 
 - When all three required variables are set, **only BOMI catalogue data** is shown. Demonstration products are not mixed in.

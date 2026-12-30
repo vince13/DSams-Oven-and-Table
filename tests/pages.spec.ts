@@ -30,8 +30,17 @@ test("business logos retain navbar sizing and use a compact transparent footer",
 test("confirmed business phone is displayed with tap-to-call links", async ({ page }) => {
   await page.goto("/contact");
   const number = "070 483 11757";
-  await expect(page.locator("main").getByRole("link", { name: number, exact: true })).toHaveAttribute("href", "tel:+2347048311757");
-  await expect(page.getByRole("contentinfo").getByRole("link", { name: number, exact: true })).toHaveAttribute("href", "tel:+2347048311757");
+  const mainTel = page.locator("main").getByRole("link", { name: number, exact: true });
+  await expect(mainTel.first()).toBeVisible();
+  const mainCount = await mainTel.count();
+  expect(mainCount).toBeGreaterThanOrEqual(1);
+  for (let index = 0; index < mainCount; index += 1) {
+    await expect(mainTel.nth(index)).toHaveAttribute("href", "tel:+2347048311757");
+  }
+  await expect(page.getByRole("contentinfo").getByRole("link", { name: number, exact: true })).toHaveAttribute(
+    "href",
+    "tel:+2347048311757",
+  );
   await expect(page.locator("main")).not.toContainText("Awaiting confirmation");
 });
 
@@ -165,7 +174,7 @@ test("mobile navigation opens by keyboard, escapes, restores focus, and navigate
   await expect(dialog).toHaveCount(0);
   await expect.soft(open, "Escape must return focus to the menu trigger").toBeFocused();
   await open.click();
-  await dialog.getByRole("link", { name: "Bread Shop", exact: true }).click();
+  await dialog.getByRole("link", { name: "Bread", exact: true }).click();
   await expect(page).toHaveURL(/\/bread$/);
   await expect(dialog).toHaveCount(0);
   expect(await page.evaluate(() => document.body.style.overflow)).not.toBe("hidden");

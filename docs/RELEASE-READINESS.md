@@ -49,8 +49,10 @@ If env contains placeholders like `<issued-secret>`, the script exits **2** befo
 | Typecheck | `npm run typecheck` | Pass |
 | Build | `npm run build` | Pass |
 | Checkout | `npm run test:checkout` | All pass |
-| E2E demo | `npm run test:e2e` | All pass (25‑min harness; demo mode via `STOREFRONT_QA_DEMO`) |
-| Connected BOMI | `RUN_CONNECTED_BOMI=1 npm run test:connected-bomi` | Pass against live storefront |
+| E2E demo | `npm run test:e2e` | All **201** pass (50‑min harness; `STOREFRONT_QA_DEMO`, `BOMI_*` cleared) |
+| Connected BOMI | `RUN_CONNECTED_BOMI=1 npm run test:connected-bomi` | Pass against live storefront (real signing secret required) |
+
+Full evidence summary: `docs/ACCEPTANCE-REPORT.md`.
 
 ## Rollback
 

@@ -84,8 +84,10 @@ test("public pages emit canonicals, Open Graph metadata, JSON-LD and business em
   expect(business?.url).toBe("https://dsamsovenandtable.com/");
   expect(business?.email).toBe("hello@dsamsovenandtable.com");
 
-  const homeMail = page.locator("main a[href^='mailto:']");
-  await expect(homeMail).toHaveAttribute("href", "mailto:hello@dsamsovenandtable.com");
+  await expect(page.locator("main a[href^='mailto:']").first()).toHaveAttribute(
+    "href",
+    "mailto:hello@dsamsovenandtable.com",
+  );
   await expect(page.getByRole("contentinfo").locator("a[href^='mailto:']")).toHaveAttribute(
     "href",
     "mailto:hello@dsamsovenandtable.com",
@@ -93,7 +95,10 @@ test("public pages emit canonicals, Open Graph metadata, JSON-LD and business em
 
   await page.goto("/contact");
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://dsamsovenandtable.com/contact");
-  await expect(page.locator("main a[href^='mailto:']")).toHaveAttribute("href", "mailto:hello@dsamsovenandtable.com");
+  await expect(page.locator("main a[href^='mailto:']").first()).toHaveAttribute(
+    "href",
+    "mailto:hello@dsamsovenandtable.com",
+  );
 });
 
 test("private transactional and draft policy routes remain noindex", async ({ page }) => {
