@@ -2,7 +2,7 @@
 
 Last updated: 2026-12-30 — connected BOMI verification passed against the published D Sams storefront. Demo E2E remains 198 passed / 9 skipped / 0 failed. Evidence: `docs/ACCEPTANCE-REPORT.md` and `docs/qa-evidence-e2e-2026-12-30/`.
 
-Technical acceptance of the connection is not permission to deploy.
+Owner authorized production deploy on 30 December 2026 (`7af4af4`). Follow-up content fixes are tracked in `docs/CONTENT-PLACEHOLDERS-INVENTORY.md`.
 
 ## Automated checks
 
@@ -33,7 +33,9 @@ Playwright projects: `mobile-375`, `tablet-768`, `desktop-1440` at `http://127.0
 | BOMI mapping, media URL, status | `src/services/bomi/transition.test.mjs` |
 | Header IA | `tests/navigation-header.spec.ts` |
 | Menu TV / print roots | `tests/menu-modes.spec.ts` |
-| About draft notice | `tests/about-content.spec.ts` |
+| About publication | `tests/about-content.spec.ts` |
+| Careers compensation label | `src/lib/careers-compensation.test.mjs` |
+| Collection product mapping | `src/lib/catalogue-collections.test.mjs`, `src/services/bomi/category-slug-kind.test.mjs` |
 | BFF status/catalogue (demo QA) | `tests/storefront-status.spec.ts` |
 | Live BOMI smoke | `scripts/verify-connected-bomi.mjs` |
 
@@ -52,12 +54,11 @@ Do not place a live paid order. Payments remain disabled.
 
 ## Manual checks still required
 
-- Owner approval of About story (`src/data/about-content.ts` → `ownerApproved`)
-- Owner review of remaining sample wording in published catalogue descriptions
+- BOMI content pass: remove **sample** wording from published catalogue descriptions (inventory doc lists counts)
+- BOMI content pass: refresh **published** privacy/terms to match live guest ordering
 - WCAG screen-reader pass on mobile menu (focus trap, Escape)
-- Owner review of degraded/unavailable copy on real devices
 - Print menu from Chrome (A4) after content changes
-- After any authorized deploy: smoke-check production connected copy and BOMI prices
+- After follow-up deploy: confirm `/about` has no review banner, careers compensation reads **Confirmed during recruitment**, bakery/bread/cakes collections show expected product counts
 
 ## Rerun screenshots
 

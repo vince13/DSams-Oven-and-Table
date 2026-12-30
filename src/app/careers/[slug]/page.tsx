@@ -405,7 +405,7 @@ export default async function RolePage({
                       Compensation
                     </dt>
                     <dd className="mt-0.5 text-sm font-medium text-cocoa">
-                      {role.salaryLabel || "Awaiting confirmation"}
+                      {role.salaryLabel || "Confirmed during recruitment"}
                     </dd>
                   </div>
                 </div>

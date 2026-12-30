@@ -30,7 +30,7 @@ export async function careersPrivacyNoticeVersion(): Promise<string> {
 export const CAREERS_PRIVACY_NOTICE = {
   title: "Applicant privacy notice",
   status:
-    "This notice explains how D Sams Oven & Table handles careers applications. The owner has approved this wording for the careers website. Update the notice text in the site repository (see below) and keep the notice version in BOMI in step when you publish changes.",
+    "This notice explains how D Sams Oven & Table handles careers applications.",
   assumptions: [
     "The recruiting business is D Sams Oven & Table as named on this website.",
     "Privacy requests may be sent using the published D Sams contact details until a dedicated recruitment contact is introduced.",

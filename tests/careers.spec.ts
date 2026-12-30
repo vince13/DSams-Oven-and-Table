@@ -55,7 +55,9 @@ test("the careers application form is not a local demonstration submit", async (
 test("the applicant privacy notice is prepared for owner review", async ({ page }) => {
   await page.goto("/careers/privacy");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Applicant privacy notice");
-  await expect(page.getByText(/owner has approved this wording/i)).toBeVisible();
+  await expect(page.getByText(/This notice explains how D Sams Oven & Table handles careers applications/i)).toBeVisible();
+  await expect(page.getByText(/site repository/i)).toHaveCount(0);
+  await expect(page.getByText(/BOMI → Management/i)).toHaveCount(0);
   await expect(page.getByText(/Who is recruiting and why this notice exists/i)).toBeVisible();
   await expect(page.getByText(/Retention and deletion/i)).toBeVisible();
 });

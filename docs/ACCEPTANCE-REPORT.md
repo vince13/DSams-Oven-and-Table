@@ -2,7 +2,7 @@
 
 **Date:** 2026-12-30  
 **Technical recommendation:** **GO** for connected technical acceptance of the current D Sams storefront integration.  
-**Release recommendation:** **NO-GO** for push/deploy until the owner separately authorizes those actions.  
+**Release recommendation:** **GO** — owner authorized push/deploy on 30 December 2026. Production deployed at `7af4af4`.  
 **Repository:** `DSams Oven & Table/` only. Parent BOMI remains `?? DSams Oven & Table/` with no parent staging or commits.
 
 This report records evidence. Technical acceptance is not permission to deploy. Payments were not activated. No successful live order was placed.
@@ -21,6 +21,7 @@ This report records evidence. Technical acceptance is not permission to deploy. 
 | `1277696` | Full E2E evidence, remaining test corrections, documentation |
 | `07f5c35` | Close-out commit SHA in acceptance documentation |
 | `2012574` | Connected BOMI acceptance evidence and honest connected-mode catalogue copy |
+| `7af4af4` | Record connected-acceptance commit SHA in release documentation |
 
 `.env.local` remains gitignored and is not part of this commit.
 
@@ -149,24 +150,33 @@ These earlier gates remain part of the acceptance trail. Demo E2E is not a subst
 
 No authentication bypass, hardcoded credential, or mock catalogue was introduced. BOMI publication, credentials, hostname binding and permissions were already correct and were left unchanged.
 
-## Remaining owner items (not connection blockers)
+## Post-deploy production verification (`7af4af4`)
 
-- About story still `ownerApproved: false`.
-- Website policy links and some BOMI product descriptions still contain demonstration/sample wording imported with the catalogue. That is business content, not a substitute catalogue.
-- Current production deployment still shows older demonstration UI copy. Current HEAD copy corrections are not deployed.
-- Push and production deploy remain unauthorized.
+| Check | Result |
+| --- | --- |
+| GitHub `main` | `7af4af4b066fe402f9c697aed2de85989be3b1fb` |
+| Vercel production | `dpl_7xZHh75ZND8Ay8z1YSAFyTmPjSj5` Ready on `https://dsamsovenandtable.com` |
+| Connected smoke | Status, catalogue (35), jollof ₦8,000, demo order HTTP 409 — pass |
+| Customer UI | Connected copy live; no demonstration site header on production pages |
+
+## Remaining content items (not connection blockers)
+
+- BOMI-published product descriptions still contain **sample** wording on many dishes (28/35 on 30 Dec 2026). See `docs/CONTENT-PLACEHOLDERS-INVENTORY.md`.
+- BOMI-published privacy/terms (v1.0) still describe ordering as not open and enquiries as browser-only in places. Policies are published but text needs a BOMI content refresh.
+- Careers compensation labels: empty BOMI `salaryLabel` showed **Awaiting confirmation** on production until the follow-up D Sams mapper fix (public wording: **Confirmed during recruitment**).
+- About review banner removed in repository (`ownerApproved: true`); awaits next deploy.
 
 ## Classification
 
 | Category | Items |
 | --- | --- |
-| **Completed and verified** | BOMI registration, publication, hostname, credential binding, connected catalogue, live prices/availability, media load, checkout context, stale-order rejection, degraded browse, unit/typecheck |
-| **Corrected in this session** | Local signing secret installation; connected-mode customer copy |
-| **Awaiting owner approval** | About content, remaining sample catalogue wording, push/deploy authorization |
-| **Out of scope** | Payments, parent BOMI changes, new infrastructure |
+| **Completed and verified** | BOMI registration, publication, hostname, credential binding, connected catalogue, deploy, production smoke, degraded browse, stale-order rejection |
+| **Owner approved** | Documentation set, About story, push/deploy authorization |
+| **Follow-up content** | BOMI catalogue copy, published policy bodies, optional recruitment compensation labels |
+| **Out of scope** | Payments, parent BOMI code commits unless separately authorized |
 
 ## Final technical acceptance
 
-**GO** for technical acceptance of the connected D Sams × BOMI integration.
+**GO** for technical acceptance of the connected D Sams × BOMI integration on production.
 
-**NO-GO** for push or deploy until the owner explicitly authorizes release. A successful connection test is not permission to deploy.
+**GO** for release at `7af4af4`. Further D Sams and BOMI content deploys are expected for placeholder cleanup documented in `docs/CONTENT-PLACEHOLDERS-INVENTORY.md`.

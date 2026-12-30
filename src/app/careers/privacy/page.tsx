@@ -3,8 +3,6 @@ import Link from "next/link";
 import { pageMetadata } from "@/lib/seo";
 import {
   CAREERS_PRIVACY_NOTICE,
-  CAREERS_PRIVACY_NOTICE_SOURCE,
-  CAREERS_PRIVACY_NOTICE_VERSION_BOMI,
   careersPrivacyNoticeVersion,
 } from "@/lib/careers-privacy";
 
@@ -33,15 +31,6 @@ export default async function CareersPrivacyPage() {
         <p className="mt-3 text-xs leading-5 text-muted">
           Notice version: {noticeVersion} · Published for careers applications
         </p>
-        <aside className="mt-6 rounded-2xl border border-line bg-cream/60 p-4 text-xs leading-6 text-muted">
-          <p className="font-semibold text-cocoa">Updating this notice</p>
-          <p className="mt-2">
-            <strong>Website wording:</strong> edit {CAREERS_PRIVACY_NOTICE_SOURCE}
-          </p>
-          <p className="mt-2">
-            <strong>Version for applications:</strong> {CAREERS_PRIVACY_NOTICE_VERSION_BOMI}
-          </p>
-        </aside>
         <div className="mt-10 space-y-8">
           {CAREERS_PRIVACY_NOTICE.sections.map((section) => (
             <article key={section.title}>

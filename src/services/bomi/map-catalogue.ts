@@ -1,5 +1,6 @@
 import type { Availability, Product, ProductCategory, ProductKind } from "@/types";
 import { resolveProductImages } from "./images";
+import { productKindForCategorySlug } from "./category-slug-kind";
 import type { BomiCatalogue, BomiCatalogueProduct } from "./types";
 import { isKnownWebsiteSlug, websiteIdentityById, websiteIdentityBySlug } from "./website-identity";
 
@@ -11,17 +12,27 @@ export interface MappedCatalogue {
   lookup: Map<string, Product>;
 }
 
-function kindFrom(product: BomiCatalogueProduct): ProductKind {
+/** BOMI menu_item rows use commerce category slugs; collection pages filter on mapped kind. */
+export function kindFromCatalogueProduct(product: BomiCatalogueProduct): ProductKind {
   const raw = product.attributes.kind;
   if (typeof raw === "string" && KINDS.includes(raw as ProductKind)) return raw as ProductKind;
-  if (product.productType === "menu_item") return "restaurant";
+  const categorySlug = product.categorySlug?.trim();
+  if (categorySlug) {
+    const fromCategory = productKindForCategorySlug(categorySlug);
+    if (fromCategory) return fromCategory;
+  }
   const slug = `${product.categorySlug ?? ""} ${product.slug}`.toLowerCase();
   if (slug.includes("cake")) return "cake";
   if (slug.includes("pastry") || slug.includes("dessert")) return "pastry";
   if (slug.includes("bread") || slug.includes("loaf")) return "bread";
   if (slug.includes("drink")) return "drink";
   if (slug.includes("bundle")) return "bundle";
+  if (product.productType === "menu_item") return "restaurant";
   return "restaurant";
+}
+
+function kindFrom(product: BomiCatalogueProduct): ProductKind {
+  return kindFromCatalogueProduct(product);
 }
 
 function availabilityFrom(status: string): Availability {

@@ -1,5 +1,6 @@
 import { cache } from "react";
 import type { CareersCatalogue, JobDepartment, JobPosition } from "@/types/careers";
+import { publicCompensationLabel } from "@/lib/careers-compensation";
 import { bomiStorefrontConfigured } from "@/services/bomi/config";
 import { requestBomiStorefront } from "@/services/bomi/client";
 
@@ -56,7 +57,7 @@ function mapOpening(opening: PublishedOpening): JobPosition {
     niceToHave: asList(opening.niceToHave),
     reportsTo: opening.reportsTo ?? "",
     openings: opening.openings,
-    salaryLabel: opening.salaryLabel ?? "",
+    salaryLabel: publicCompensationLabel(opening.salaryLabel),
     skills: asList(opening.skills),
     experienceRequirements: asList(opening.experienceRequirements),
     applyBy: opening.applicationDeadline ?? undefined,

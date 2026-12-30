@@ -1,8 +1,11 @@
 # Release readiness — D Sams Oven & Table
 
 **Technical status: GO** for connected integration acceptance.  
-**Release status: NO-GO** for push and deploy until the owner separately authorizes those actions.  
-Technical acceptance is not permission to deploy.
+**Release status: GO** — owner authorized push and deploy on 30 December 2026.  
+**Production deploy:** `7af4af4` (`dpl_7xZHh75ZND8Ay8z1YSAFyTmPjSj5` on Vercel project `d-sams-oven-and-table`).  
+**Follow-up commit:** pending in repository (About approval, careers compensation wording, bakery/bread/cakes collection mapping, placeholder inventory). Deploy after push when ready.
+
+Payments remain off. Do not activate payment providers as part of storefront release.
 
 ## Commits (implementation baseline)
 
@@ -17,10 +20,11 @@ Technical acceptance is not permission to deploy.
 | `1277696` | Full demo E2E close-out |
 | `07f5c35` | Close-out commit SHA in acceptance documentation |
 | `2012574` | Connected BOMI acceptance evidence and honest connected-mode catalogue copy |
+| `7af4af4` | Record connected-acceptance commit SHA in release documentation |
 
 `.env.local` is gitignored and must stay uncommitted.
 
-See `docs/ACCEPTANCE-REPORT.md` for the full evidence trail.
+See `docs/ACCEPTANCE-REPORT.md` for the full evidence trail and `docs/CONTENT-PLACEHOLDERS-INVENTORY.md` for remaining generic wording.
 
 ## Repository boundary
 
@@ -31,68 +35,58 @@ See `docs/ACCEPTANCE-REPORT.md` for the full evidence trail.
 
 | Item | Required | 30 Dec 2026 finding |
 | --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Production apex `https://dsamsovenandtable.com` | Present locally |
+| `NEXT_PUBLIC_SITE_URL` | Production apex `https://dsamsovenandtable.com` | Present |
 | `BOMI_API_URL` | Published BOMI API origin (HTTPS) | Hosted API healthy after cold start |
 | `BOMI_STOREFRONT_KEY_PREFIX` | `sf_` + 16 hex chars, matching issued credential | Matches D Sams credential |
-| `BOMI_STOREFRONT_SIGNING_SECRET` | Genuine issued secret — **not** documentation placeholders | Installed locally from the approved credential file; production host already authenticates |
-| `BOMI_PUBLIC_MEDIA_BASE_URL` | Optional; required when BOMI returns relative media paths | Not required for the current published D Sams image URLs |
-| Vercel / host env | Mirror server-only BOMI vars; never `NEXT_PUBLIC_*` for secrets | Production status is `connected` |
-| `STOREFRONT_QA_DEMO` | **Unset** in production (QA harness only) | Unset for connected verification |
+| `BOMI_STOREFRONT_SIGNING_SECRET` | Genuine issued secret — **not** documentation placeholders | On production host; not committed |
+| `BOMI_PUBLIC_MEDIA_BASE_URL` | Optional when relative media paths appear on catalogue | Not required for current published image URLs |
+| Vercel / host env | Server-only BOMI vars; never `NEXT_PUBLIC_*` for secrets | Production status is `connected` |
+| `STOREFRONT_QA_DEMO` | **Unset** in production | Unset |
 
 ```sh
 RUN_CONNECTED_BOMI=1 npm run test:connected-bomi
 ```
 
-Latest local result: **passed** — 35 products, healthy catalogue, exit 0. Local HEAD BFF also returned storefront `127c440f-a853-4794-a00b-53dacaed8564` and rejected demonstration product `prod-party-jollof` with **HTTP 409** `stale_catalogue`. Do not invent, log, or commit a secret.
-
-## Catalogue cache
-
-- In-memory per process. Restart, deploy, or serverless cold start drops degraded snapshots.
-- Browse cache is never used for order authorisation (`fetchLiveMappedCatalogue()` only).
-- Live unreachable-BOMI check: browse continued in **degraded** mode from the last good snapshot; live order validation failed closed.
+Latest connected result before production deploy: **passed** — 35 products, healthy catalogue, exit 0.
 
 ## Automated acceptance gates (latest)
 
 | Gate | Command | Result |
 | --- | --- | --- |
-| Unit | `npm test` | **82/82 pass** |
-| Checkout | `npm run test:checkout` | **7/7 pass** (previous close-out) |
+| Unit | `npm test` | **84/84 pass** (includes careers compensation and category mapping) |
+| Checkout | `npm run test:checkout` | **7/7 pass** |
 | Typecheck | `npm run typecheck` | **Pass** |
-| Build | `npm run build` | **Pass** (previous close-out) |
-| E2E demo | `npm run test:e2e` | **198 passed, 9 skipped, 0 failed** (19.7 min, exit 0) |
-| Connected BOMI | `RUN_CONNECTED_BOMI=1 npm run test:connected-bomi` | **Passed** (35 products, healthy, exit 0) |
+| Build | `npm run build` | **Pass** (prior close-out) |
+| E2E demo | `npm run test:e2e` | **198 passed, 9 skipped, 0 failed** |
+| Connected BOMI | `RUN_CONNECTED_BOMI=1 npm run test:connected-bomi` | **Passed** (35 products, healthy) |
 
-Demo E2E is not production integration evidence. Connected verification is.
+## Post-deploy smoke (completed for `7af4af4`)
 
-## Deployment checklist (only after owner authorization)
-
-Do not execute this list until the owner explicitly authorizes push and deploy.
-
-1. Confirm the D Sams working tree is clean and the release commit SHA is the one named in the release-preparation report.
-2. Confirm connected verification still passes with the genuine secret: `RUN_CONNECTED_BOMI=1 npm run test:connected-bomi`.
-3. Confirm production host env still has server-only `BOMI_API_URL`, `BOMI_STOREFRONT_KEY_PREFIX` and `BOMI_STOREFRONT_SIGNING_SECRET`. Never commit `.env.local`. Do not set `STOREFRONT_QA_DEMO` in production.
-4. Push only the authorized D Sams commit to `https://github.com/vince13/DSams-Oven-and-Table.git`.
-5. Deploy that same commit to the existing Vercel project `d-sams-oven-and-table`. Do not create a new project.
-6. Do not activate Paystack, Moniepoint or any other payment provider.
-7. Smoke-check `https://dsamsovenandtable.com/`, `/products`, `/products/party-jollof-rice`, `/menu`, `/checkout` and `/api/storefront/status` without exposing secrets.
-8. Confirm `/api/storefront/status` is `connected`, the catalogue still returns 35 BOMI products, Party Jollof Rice still prices at ₦8,000, and demonstration `prod-` IDs remain absent.
-9. Confirm a demonstration product ID is still rejected at checkout with HTTP 409.
+- `/api/storefront/status` → `connected`, catalogue healthy
+- Catalogue → 35 BOMI UUID products, Party Jollof at ₦8,000
+- Demonstration `prod-party-jollof` → HTTP 409 at orders API
+- Customer pages no longer show “Frontend demonstration” header copy
+- About still showed review banner until follow-up deploy (`ownerApproved: true` in pending commit)
+- Careers role pages showed **Awaiting confirmation** for compensation until follow-up deploy
 
 ## Rollback
 
-1. Redeploy the previous Vercel production release. Keep host env vars unchanged unless the rollback is credential-related.
-2. Or redeploy the prior D Sams Git commit from `DSams-Oven-and-Table`. The pre-release baseline on this branch is `07f5c35`. The connected-acceptance implementation commit is `2012574`.
-3. If BOMI is down after a bad catalogue deploy: connected mode shows **unavailable** browse, with no demo substitution, until BOMI recovers, or **degraded** browse if a same-process snapshot exists.
-4. Do not rotate or reprint the signing secret as part of rollback unless the owner separately authorizes a credential change.
+1. Redeploy previous Vercel production `dpl_9Nx8CGGQ7NkCtEcyHPBwqq5qEm1g` or an earlier ready deployment.
+2. Or redeploy Git commit `07f5c35` / `2012574` / `7af4af4` from `DSams-Oven-and-Table`.
+3. Keep host env vars unchanged unless rolling back credentials.
+4. Do not rotate the signing secret as part of rollback unless separately authorized.
 
-## Owner decisions
+## Owner decisions (30 December 2026)
 
-- [ ] About story: set `ownerApproved: true` in `src/data/about-content.ts` after sign-off.
-- [ ] Remaining sample wording in published catalogue descriptions and website policy presentation.
-- [ ] Explicit **GO** for `git push` and production deploy.
+- [x] Owner approved acceptance/release documentation set.
+- [x] Owner authorized push and production deploy (`7af4af4`).
+- [x] About story approved for publication (`ownerApproved: true` in pending commit).
+- [ ] Replace **sample** wording in BOMI-published catalogue descriptions (see placeholder inventory).
+- [ ] Refresh BOMI **published** privacy/terms copy so they match live guest ordering (see placeholder inventory).
+- [ ] Publish per-role compensation labels in BOMI when ready (`salaryLabel`).
 
 ## GO / NO-GO
 
-**Technical GO** for the connected D Sams × BOMI integration.
+**GO** for connected D Sams × BOMI integration on production.
 
-**Release NO-GO** until the owner explicitly approves push and deploy. Do not activate payments as part of this release preparation.
+**GO** for continued content and policy cleanup via BOMI and follow-up D Sams deploys. Payments remain **NO-GO** until separately authorized.

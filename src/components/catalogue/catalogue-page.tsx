@@ -1,11 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight, Check, ShoppingBag } from "lucide-react";
-import { serverServices } from "@/services/server";
 import { loadCatalogueSnapshot } from "@/services/bomi/safe-catalogue";
 import { CatalogueBrowser } from "@/components/catalogue/catalogue-browser";
 import { CatalogueAvailabilityNotice } from "@/components/catalogue/catalogue-availability";
 import { catalogueIsBrowseable } from "@/lib/catalogue-availability";
+import { productsForCollection } from "@/lib/catalogue-collections";
 import { bomiStorefrontConfigured } from "@/services/bomi/config";
 
 export type Collection = "restaurant" | "bakery" | "bread" | "cakes" | "all";
@@ -95,16 +95,7 @@ export async function CataloguePage({ collection }: { collection: Collection }) 
   const allProducts = snapshot.products;
   const allCategories = snapshot.categories;
   const browseable = catalogueIsBrowseable(snapshot.availability);
-  const menuProducts =
-    collection === "restaurant" && browseable ? await serverServices.menu.listMenuItems() : [];
-  const products = collection === "restaurant"
-    ? [...menuProducts, ...allProducts.filter((product) => product.kind === "bundle" && product.categoryId !== "bread-bundles")]
-    : allProducts.filter((product) => {
-        if (collection === "bakery") return ["bread", "cake", "pastry"].includes(product.kind) || product.categoryId === "bread-bundles";
-        if (collection === "bread") return product.kind === "bread" || product.categoryId === "bread-bundles";
-        if (collection === "cakes") return product.kind === "cake" || product.kind === "pastry";
-        return true;
-      });
+  const products = productsForCollection(collection, allProducts);
   const categoryKind = collection === "restaurant" ? "all" : collection === "cakes" ? "cake" : "bread";
   const categories = allCategories
     .filter((category) => collection === "all" || category.kind === categoryKind || products.some((product) => product.categoryId === category.id))

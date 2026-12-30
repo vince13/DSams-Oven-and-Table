@@ -5,6 +5,53 @@ import { proxiedMediaUrl } from "./images.ts";
 import { signStorefrontRequest } from "./sign.ts";
 import { bomiStorefrontConfigured } from "./config.ts";
 
+test("maps menu_item bakery categories from commerce category slug, not as restaurant", () => {
+  const croissants = mapBomiProduct({
+    id: "11111111-1111-4111-8111-111111111111",
+    slug: "butter-croissants",
+    name: "Butter Croissants",
+    description: "Pastry",
+    productType: "menu_item",
+    attributes: {},
+    categorySlug: "pastries",
+    categoryName: "Pastries",
+    variants: [
+      {
+        id: "22222222-2222-4222-8222-222222222222",
+        sku: "P-1",
+        name: "Regular",
+        optionValues: {},
+        amountMinor: 150000,
+        availabilityStatus: "in_stock",
+      },
+    ],
+    media: [],
+  });
+  assert.equal(croissants?.kind, "cake");
+  const loaf = mapBomiProduct({
+    id: "33333333-3333-4333-8333-333333333333",
+    slug: "classic-sandwich-loaf",
+    name: "Classic Sandwich Loaf",
+    description: "Loaf",
+    productType: "menu_item",
+    attributes: {},
+    categorySlug: "loaves",
+    categoryName: "Loaves",
+    variants: [
+      {
+        id: "44444444-4444-4444-8444-444444444444",
+        sku: "L-1",
+        name: "Regular",
+        optionValues: {},
+        amountMinor: 100000,
+        availabilityStatus: "in_stock",
+      },
+    ],
+    media: [],
+  });
+  assert.equal(loaf?.kind, "bread");
+});
+
 test("maps a published BOMI product onto the website product contract", () => {
   const product = mapBomiProduct({
     id: "11111111-1111-4111-8111-111111111111",
