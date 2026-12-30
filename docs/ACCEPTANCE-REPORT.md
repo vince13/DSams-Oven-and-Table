@@ -13,6 +13,7 @@
 | `2c154a7` | QA repairs, env diagnostics, demo enquiry routing, cache integrity tests |
 | `f0b5cdd` | Release readiness SHA documentation |
 | `48481ad` | E2E fixes, storefront status API tests, 50‑min QA harness, acceptance report |
+| `cfaf98d` | BOMI credential guidance in integration docs |
 
 ## WP01 — BOMI connected integration
 
