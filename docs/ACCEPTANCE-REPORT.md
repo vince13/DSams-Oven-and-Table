@@ -12,7 +12,7 @@
 | `1287104` | Connected verify ESM import |
 | `2c154a7` | QA repairs, env diagnostics, demo enquiry routing, cache integrity tests |
 | `f0b5cdd` | Release readiness SHA documentation |
-| *(pending commit)* | E2E fixes, storefront status API tests, 50‑min QA harness |
+| `48481ad` | E2E fixes, storefront status API tests, 50‑min QA harness, acceptance report |
 
 ## WP01 — BOMI connected integration
 
