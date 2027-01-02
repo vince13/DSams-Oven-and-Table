@@ -8,6 +8,8 @@ import { siteConfig, siteIndexable, siteUrl } from "@/lib/site";
 import { bomiStorefrontConfigured } from "@/services/bomi/config";
 import { businessSchema, websiteSchema } from "@/lib/structured-data";
 import { serverServices } from "@/services/server";
+import { loadAppDeployments } from "@/services/bomi/deployments";
+import { buildPlacementNavItems } from "@/lib/app-placement-contract";
 import "./globals.css";
 
 const fraunces = localFont({
@@ -110,8 +112,12 @@ export const viewport: Viewport = {
 export default async function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
-  const business = await serverServices.businessInfo.getBusinessInfo();
+  const [business, deployment] = await Promise.all([
+    serverServices.businessInfo.getBusinessInfo(),
+    loadAppDeployments(),
+  ]);
   const connected = bomiStorefrontConfigured();
+  const placementNavItems = buildPlacementNavItems(deployment);
 
   return (
     <html lang="en-NG" data-scroll-behavior="smooth" className={`${fraunces.variable} ${manrope.variable}`}>
@@ -125,7 +131,7 @@ export default async function RootLayout({
         </a>
         <CartProvider>
           <div className="flex min-h-screen flex-col">
-            <SiteHeader connected={connected} />
+            <SiteHeader connected={connected} placementNavItems={placementNavItems} />
             <main id="main-content" className="flex-1">
               {children}
             </main>

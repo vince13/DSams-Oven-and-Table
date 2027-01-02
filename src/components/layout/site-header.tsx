@@ -11,6 +11,7 @@ import {
   desktopHeaderNav,
   desktopMoreNav,
   mobileNav,
+  primaryShopNav,
   type SiteNavItem,
 } from "@/lib/site-navigation";
 
@@ -43,7 +44,13 @@ function NavLink({
   );
 }
 
-export function SiteHeader({ connected = false }: { connected?: boolean }) {
+export function SiteHeader({
+  connected = false,
+  placementNavItems = [],
+}: {
+  connected?: boolean;
+  placementNavItems?: readonly SiteNavItem[];
+}) {
   const pathname = usePathname();
   const [openPath, setOpenPath] = useState<string | null>(null);
   const [moreOpen, setMoreOpen] = useState(false);
@@ -119,6 +126,19 @@ export function SiteHeader({ connected = false }: { connected?: boolean }) {
 
   const closeMobile = () => setOpenPath(null);
 
+  const placementDesktop = placementNavItems.filter(
+    (item) => !desktopHeaderNav.some((existing) => existing.href === item.href),
+  );
+  const headerDesktopNav = [
+    ...primaryShopNav,
+    ...placementDesktop,
+    ...desktopHeaderNav.slice(primaryShopNav.length),
+  ];
+  const placementMobile = placementNavItems.filter(
+    (item) => !mobileNav.some((existing) => existing.href === item.href),
+  );
+  const headerMobileNav = [...mobileNav, ...placementMobile];
+
   const desktopLinkClass = (active: boolean) =>
     cn(
       "relative rounded-full px-2.5 py-2.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ember xl:px-3",
@@ -145,7 +165,7 @@ export function SiteHeader({ connected = false }: { connected?: boolean }) {
           <Logo />
 
           <nav aria-label="Main navigation" className="hidden min-w-0 flex-1 items-center justify-center gap-0.5 lg:flex">
-            {desktopHeaderNav.map((item) => {
+            {headerDesktopNav.map((item) => {
               const active = navIsActive(pathname, item.href);
               return (
                 <NavLink
@@ -229,7 +249,7 @@ export function SiteHeader({ connected = false }: { connected?: boolean }) {
           aria-label="Navigation menu"
         >
           <nav aria-label="Mobile navigation" className="container-page flex flex-col py-4">
-            {mobileNav.map((item, index) => {
+            {headerMobileNav.map((item, index) => {
               const active = navIsActive(pathname, item.href);
               return (
                 <Link
