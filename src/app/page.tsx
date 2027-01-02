@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -26,6 +27,10 @@ import { pageMetadata } from "@/lib/seo";
 import { bomiStorefrontConfigured } from "@/services/bomi/config";
 import { PAYMENT_INTEGRATION_SHORT } from "@/lib/customer-messaging";
 import { hoursAreConfirmed, loadStorefrontSiteContent } from "@/services/bomi/site-content";
+import { loadAppDeployments } from "@/services/bomi/deployments";
+import { defaultMomentsBasePath, publishedMomentsPlacements } from "@/lib/moments-placement";
+import { loadMomentsEvents } from "@/services/bomi/moments";
+import { renderApprovedPlacement } from "@/components/apps/app-placement-registry";
 
 export const dynamic = "force-dynamic";
 
@@ -47,11 +52,19 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default async function HomePage() {
-  const [snapshot, business, siteContent] = await Promise.all([
+  const [snapshot, business, siteContent, deployment] = await Promise.all([
     loadCatalogueSnapshot(),
     serverServices.businessInfo.getBusinessInfo(),
     loadStorefrontSiteContent(),
+    loadAppDeployments(),
   ]);
+  const momentsPlacements = [
+    ...publishedMomentsPlacements(deployment, "page_section"),
+    ...publishedMomentsPlacements(deployment, "embedded_component"),
+    ...publishedMomentsPlacements(deployment, "contextual_action"),
+  ];
+  const momentsBasePath = defaultMomentsBasePath(deployment);
+  const momentsResult = momentsPlacements.length > 0 ? await loadMomentsEvents() : null;
   const { products, categories } = snapshot;
   const browseable = catalogueIsBrowseable(snapshot.availability);
   const connected = bomiStorefrontConfigured();
@@ -308,6 +321,17 @@ export default async function HomePage() {
           ))}
         </div>
       </section>
+
+      {momentsResult
+        ? momentsPlacements.map((placement) => (
+            <Fragment key={placement.placementId}>
+              {renderApprovedPlacement(placement, {
+                result: momentsResult,
+                basePath: momentsBasePath,
+              })}
+            </Fragment>
+          ))
+        : null}
 
       {browseable && bestsellers.length > 0 ? (
       <section className="border-y border-line bg-paper py-16 sm:py-20">
