@@ -74,3 +74,48 @@ export async function requestBomiStorefront<T>(
   }
   return payload as T;
 }
+
+
+/** Server-only signed binary read (private media proxied through the D Sams BFF). */
+export async function requestBomiStorefrontBinary(
+  path: string,
+  options: { timeoutMs?: number; maxBytes?: number } = {},
+): Promise<{ bytes: Uint8Array; contentType: string | null }> {
+  const config = readBomiStorefrontConfig();
+  if (!config) {
+    throw new BomiStorefrontError(503, "storefront_not_configured", "This website is not connected to BOMI yet.");
+  }
+  const signed = signStorefrontRequest({
+    keyPrefix: config.keyPrefix,
+    signingSecret: config.signingSecret,
+    method: "GET",
+    path,
+    body: null,
+  });
+  const response = await fetch(`${config.apiUrl}${path}`, {
+    method: "GET",
+    headers: { accept: "image/*", ...signed.headers },
+    cache: "no-store",
+    signal: AbortSignal.timeout(options.timeoutMs ?? 15_000),
+  });
+  if (!response.ok) {
+    const payload = (await response.json().catch(() => null)) as { code?: string; message?: string } | null;
+    throw new BomiStorefrontError(
+      response.status,
+      payload && typeof payload.code === "string" ? payload.code : "upstream_rejected",
+      payload && typeof payload.message === "string"
+        ? payload.message
+        : "The media request could not be completed.",
+    );
+  }
+  const maxBytes = options.maxBytes ?? 30 * 1024 * 1024;
+  const declaredLength = Number(response.headers.get("content-length") ?? "0");
+  if (Number.isFinite(declaredLength) && declaredLength > maxBytes) {
+    throw new BomiStorefrontError(502, "media_too_large", "The media response was too large.");
+  }
+  const buffer = new Uint8Array(await response.arrayBuffer());
+  if (buffer.byteLength === 0 || buffer.byteLength > maxBytes) {
+    throw new BomiStorefrontError(502, "invalid_media_response", "The media response was not valid.");
+  }
+  return { bytes: buffer, contentType: response.headers.get("content-type") };
+}

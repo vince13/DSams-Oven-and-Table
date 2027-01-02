@@ -83,6 +83,17 @@ Server logs use `[dsams.catalogue] live_fetch_failed` with a failure category (t
 
 Current published product images are absolute `https://dsamsovenandtable.com/images/...` URLs (or the equivalent local `/images/...` path after mapping). `BOMI_PUBLIC_MEDIA_BASE_URL` remains optional until BOMI returns relative managed-media paths for published products.
 
+## BOMI Moments customer integration (WP04, local only)
+
+D Sams consumes the published BOMI Moments storefront contract through the same signed server-only BOMI client and the existing published App Hub deployment document. No BOMI credentials, internal IDs, storage paths or private object keys are sent to the browser.
+
+- **Deployment gate:** Moments pages, home sections and BFF routes render only when the signed deployment includes a published `bomi.moments` placement of an approved type (`dedicated_page`, `page_section`, `embedded_component` or `navigation_item`). The dedicated page path comes from the placement `publicConfig.path`; absent, suspended, unpublished or malformed deployment entries fail closed (404 / not rendered).
+- **Events discovery:** `/events` (or the published dedicated-page path) lists only events returned by BOMI's public storefront contract. Event cards show name, category, celebrant/organiser, date/time and approved cover preview.
+- **Event detail and gallery:** `${eventsPath}/${slug}` shows event information, only approved gallery media via the same-origin BFF media proxy, and an empty state until approved photos exist. Pending, rejected, hidden or removed media are never returned by BOMI or rendered by D Sams.
+- **Guest uploads:** the event page can request an event-specific guest upload link and QR from the D Sams BFF (`POST /api/apps/moments/events/:slug/upload-link`). The BFF calls the signed BOMI endpoint; the QR/link opens the stable BOMI guest upload route (`/moments/upload/:token`). Camera capture, upload validation, private storage and moderation remain entirely in BOMI; D Sams has no second upload system and requires no guest account.
+- **BFF routes:** `GET /api/apps/moments/events`, `GET /api/apps/moments/events/:slug`, `GET /api/apps/moments/events/:slug/media/:reference?derivative=thumbnail|original`, `POST /api/apps/moments/events/:slug/upload-link`. Responses are strictly validated, fail closed on malformed/auth/timeout/5xx responses, and use `Cache-Control: private, no-store`; binary media is proxied with allowlisted image content types and `X-Content-Type-Options: nosniff`.
+- **Local verification:** `node scripts/verify-moments-bff-integration.mjs` starts a local signed mock BOMI API and production D Sams server to verify placement gating, gallery rendering, media proxying, QR/upload-link flow, failure modes and mobile/tablet/desktop layout with Playwright. `npm test` includes strict contract and placement tests. All changes are local and not pushed or deployed.
+
 ## Future capabilities
 
 Payments, accounts, recruitment transmission, and kitchen routing remain separate authorised steps. This repository consumes the published Storefront Commerce API only.
